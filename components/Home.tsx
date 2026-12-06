@@ -33,233 +33,203 @@ import {
   Plus,
   Minus,
 } from "lucide-react";
-import FloatingBuilderCTA from "@/components/FloatingBuilderCTA";
+import FloatingBuilderCTA, { BuilderEnquiryCard } from "@/components/FloatingBuilderCTA";
 
-// =============================================================================
-// SECTION 1: HERO IMAGE CAROUSEL (3 Core Business Pillars with Autoplay)
-// =============================================================================
-interface HeroSlide {
-  id: number;
-  image: string;
-  badge: string;
-  title: string;
-  highlight: string;
-  description: string;
-  primaryCtaText: string;
-  primaryCtaHref: string;
-  secondaryCtaText: string;
-  secondaryCtaHref: string;
+interface EnterpriseClientLogo {
+  id: string;
+  name: string;
+  subtext: string;
+  logo: string;
 }
 
-const HERO_SLIDES: HeroSlide[] = [
+const ENTERPRISE_CLIENT_LOGOS: EnterpriseClientLogo[] = [
   {
-    id: 1,
-    image: "/images/ecosystem/enterprise-epc.webp",
-    badge: "EPC & General Contractors",
-    title: "India's Leading Construction",
-    highlight: "Workforce Platform",
-    description:
-      "Connecting EPCs, developers, and builders with over 3.5 Lakh pre-verified tradesmen across India with biometric attendance and statutory compliance.",
-    primaryCtaText: "Hire Manpower Now",
-    primaryCtaHref: "https://onboarding.digitallabourchowk.com/login",
-    secondaryCtaText: "Business Solutions",
-    secondaryCtaHref: "/business",
+    id: "godrej",
+    name: "Godrej Construction",
+    subtext: "Commercial & Residential",
+    logo: "/images/clients/logos/godrej.svg",
   },
   {
-    id: 2,
-    image: "/images/ecosystem/worker-tradesman.webp",
-    badge: "For Skilled Tradesmen & Craftsmen",
-    title: "Aaj Ka Rozgar, Zero Commission &",
-    highlight: "₹5 Lakhs Insurance",
-    description:
-      "Direct bank transfers (DBT), guaranteed daily wage rates, and dignified work opportunities without any middleman cuts.",
-    primaryCtaText: "Download Worker App",
-    primaryCtaHref: "https://play.google.com/store/apps/details?id=com.digitallabourchowk.dlc",
-    secondaryCtaText: "Worker Benefits",
-    secondaryCtaHref: "/worker",
+    id: "lnt",
+    name: "Larsen & Toubro",
+    subtext: "Heavy Civil & Metro",
+    logo: "/images/clients/logos/lnt.svg",
   },
   {
-    id: 3,
-    image: "/images/ecosystem/contractor-builder.webp",
-    badge: "For Subcontractors & Jamadars",
-    title: "15-Minute Site Manpower Dispatch",
-    highlight: "Across 6,000+ Towns",
-    description:
-      "Eliminate site idle time and project delays with on-demand allocation of certified masons, bar benders, shuttering carpenters, and helpers.",
-    primaryCtaText: "Request Workforce",
-    primaryCtaHref: "https://onboarding.digitallabourchowk.com/login",
-    secondaryCtaText: "Contact Support",
-    secondaryCtaHref: "/contact",
+    id: "tata",
+    name: "Tata Projects",
+    subtext: "Industrial & Infra",
+    logo: "/images/clients/logos/tata.svg",
+  },
+  {
+    id: "phoenix",
+    name: "The Phoenix Mills",
+    subtext: "Retail & Mixed-Use",
+    logo: "/images/clients/logos/phoenix.svg",
+  },
+  {
+    id: "sobha",
+    name: "Sobha Developers",
+    subtext: "Premium Townships",
+    logo: "/images/clients/logos/sobha.jpg",
+  },
+  {
+    id: "dlf",
+    name: "DLF Building India",
+    subtext: "Cyber City & Commercial",
+    logo: "/images/clients/logos/dlf.svg",
+  },
+  {
+    id: "shapoorji",
+    name: "Shapoorji Pallonji",
+    subtext: "Engineering EPC",
+    logo: "/images/clients/logos/shapoorji.svg",
+  },
+  {
+    id: "adani",
+    name: "Adani Infrastructure",
+    subtext: "Ports, Energy & Roads",
+    logo: "/images/clients/logos/adani.svg",
+  },
+  {
+    id: "lodha",
+    name: "Lodha Group",
+    subtext: "Luxury Real Estate",
+    logo: "/images/clients/logos/lodha.png",
+  },
+  {
+    id: "kalpataru",
+    name: "Kalpataru Limited",
+    subtext: "Urban Infrastructure",
+    logo: "/images/clients/logos/kalpataru.svg",
+  },
+  {
+    id: "oberoi",
+    name: "Oberoi Realty",
+    subtext: "Premium Commercial",
+    logo: "/images/clients/logos/oberoi.svg",
+  },
+  {
+    id: "prestige",
+    name: "Prestige Group",
+    subtext: "Integrated Townships",
+    logo: "/images/clients/logos/prestige.svg",
   },
 ];
 
+const HERO_SUPPORT_PARTNERS = [
+  {
+    id: "startup-india",
+    name: "Startup India Seed Fund Scheme",
+    logo: "/images/for-collaboration/collaborations/collab-6.webp",
+  },
+  {
+    id: "stpi",
+    name: "Software Technology Parks of India (STPI)",
+    logo: "/images/for-collaboration/collaborations/collab-11.webp",
+  },
+  {
+    id: "nasscom",
+    name: "NASSCOM 10,000 Startups",
+    logo: "/images/for-collaboration/collaborations/collab-1.webp",
+  },
+  {
+    id: "iitk",
+    name: "IIT Kanpur",
+    logo: "/images/for-collaboration/collaborations/collab-10.webp",
+  },
+];
+
+// =============================================================================
+// SECTION 1: LIGHT THEME HERO (Headline + Logo Marquee + Right Enquiry CTA Card)
+// =============================================================================
 export function Hero() {
-  const [activeSlide, setActiveSlide] = useState(0);
-  const [isPaused, setIsPaused] = useState(false);
-
-  // Automatic slide rotation every 5 seconds (pauses on hover)
-  useEffect(() => {
-    if (isPaused) return;
-    const interval = setInterval(() => {
-      setActiveSlide((prev) => (prev + 1) % HERO_SLIDES.length);
-    }, 5000);
-    return () => clearInterval(interval);
-  }, [isPaused]);
-
-  const prevSlide = () => {
-    setActiveSlide((prev) => (prev - 1 + HERO_SLIDES.length) % HERO_SLIDES.length);
-  };
-
-  const nextSlide = () => {
-    setActiveSlide((prev) => (prev + 1) % HERO_SLIDES.length);
-  };
-
   return (
-    <section className="relative w-full m-0 p-0 overflow-hidden bg-black">
-      {/* ========================================================================= */}
-      {/* 🛠️ CAROUSEL CONTAINER SIZE: ADAPTIVE ASPECT RATIO (Fiona Diamonds UX)     */}
-      {/* Mobile: Tall portrait hero (h-[76vh] min-h-[520px])                       */}
-      {/* Tablet: sm:h-[480px] md:h-[540px]                                         */}
-      {/* Desktop: Cinematic widescreen (lg:h-[580px] xl:h-[640px])                 */}
-      {/* ========================================================================= */}
+    <section className="relative w-full overflow-hidden bg-gradient-to-br from-[#F7F6FC] via-[#FAFAFC] to-[#EEF4FF] border-b border-slate-200/80">
+      {/* Subtle studio radial ambient glows */}
       <div
-        className="relative w-full h-[76vh] min-h-[520px] max-h-[660px] sm:h-[480px] sm:min-h-0 sm:max-h-none md:h-[540px] lg:h-[580px] xl:h-[640px] overflow-hidden bg-slate-950 flex items-center justify-center m-0 p-0 select-none"
-        onMouseEnter={() => setIsPaused(true)}
-        onMouseLeave={() => setIsPaused(false)}
-      >
-        {/* Slides */}
-        {HERO_SLIDES.map((slide, index) => {
-          const isActive = index === activeSlide;
-          return (
-            <div
-              key={slide.id}
-              className={`absolute inset-0 transition-opacity duration-700 ease-in-out ${
-                isActive ? "opacity-100 z-10 pointer-events-auto" : "opacity-0 z-0 pointer-events-none"
-              }`}
-            >
-              {/* Background Image */}
-              <Image
-                src={slide.image}
-                alt={slide.title}
-                fill
-                priority={index === 0}
-                sizes="100vw"
-                className="object-cover object-center"
-              />
+        className="pointer-events-none absolute -top-24 -left-24 w-80 h-80 rounded-full bg-indigo-400/[0.08] blur-3xl"
+        aria-hidden="true"
+      />
+      <div
+        className="pointer-events-none absolute -bottom-24 right-0 w-96 h-96 rounded-full bg-blue-500/[0.08] blur-3xl"
+        aria-hidden="true"
+      />
 
-              {/* Mobile Dual Gradient Vignette (Leaves center image subject clear like Fiona Diamonds) */}
-              <div className="sm:hidden absolute inset-0 bg-gradient-to-b from-black/85 via-black/20 to-black/90 z-10 pointer-events-none" />
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 lg:py-14">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-y-7 lg:gap-y-6 lg:gap-x-10 xl:gap-x-12 items-start">
+          {/* Row 1 Left: Eyebrow, Main Headline & Subtitle */}
+          <div className="lg:col-span-7 text-left">
+            <p className="text-[11px] sm:text-xs font-extrabold uppercase tracking-[0.14em] text-emerald-700 mb-2.5 sm:mb-3">
+              INDIA&apos;S #1 CONSTRUCTION WORKFORCE PLATFORM
+            </p>
 
-              {/* Desktop Left-to-Right Cinematic Gradient */}
-              <div className="hidden sm:block absolute inset-0 bg-gradient-to-r from-black/90 via-black/55 to-black/15 z-10 pointer-events-none" />
+            <h1 className="text-[32px] sm:text-4xl lg:text-[46px] xl:text-[50px] font-black text-slate-900 tracking-tight leading-[1.1]">
+              Your workforce search <span className="text-[#0C59D4] whitespace-nowrap">ends here</span>
+            </h1>
 
-              {/* Slide Content: Shuffled layout (Top title, middle image focus, bottom CTAs on mobile) */}
-              <div className="relative z-20 h-full max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 flex flex-col justify-between sm:justify-center py-6 sm:py-0">
-                
-                {/* TOP BLOCK: Eyebrow Badge & Main Headline */}
-                <div className="max-w-2xl sm:max-w-3xl pt-2 sm:pt-0">
-                  {/* Badge */}
-                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-600/30 border border-blue-400/30 text-blue-300 text-[11px] sm:text-xs font-semibold backdrop-blur-md mb-2 sm:mb-3">
-                    <Sparkles className="w-3.5 h-3.5 text-amber-300 flex-shrink-0" />
-                    <span>{slide.badge}</span>
-                  </span>
+            <p className="mt-3 sm:mt-4 text-sm sm:text-base lg:text-[17px] text-slate-600 leading-relaxed max-w-xl">
+              Discover 3.5 Lakh+ Aadhaar-verified masons, carpenters, bar benders &amp; helpers across 6,000+ cities.
+            </p>
+          </div>
 
-                  {/* Headline */}
-                  <h1 className="text-2xl sm:text-4xl lg:text-5xl font-black text-white tracking-tight leading-tight sm:leading-[1.15] drop-shadow-md sm:drop-shadow-none">
-                    {slide.title} <br className="hidden sm:inline" />
-                    <span className="text-[#3b82f6]">{slide.highlight}</span>
-                  </h1>
+          {/* Right Column (Spans both rows on Desktop; sits right below headline on Mobile) */}
+          <div className="lg:col-span-5 lg:row-span-2 lg:self-center w-full max-w-[440px] mx-auto lg:ml-auto lg:mr-0">
+            <BuilderEnquiryCard variant="embedded" source="Hero Builder Desk" />
+          </div>
 
-                  {/* Desktop Description & Action Buttons (Grouped in left column on desktop) */}
-                  <p className="hidden sm:block text-sm sm:text-base text-slate-200 line-clamp-2 sm:line-clamp-none max-w-xl mt-3 mb-6 leading-relaxed">
-                    {slide.description}
-                  </p>
-
-                  <div className="hidden sm:flex flex-wrap items-center gap-2.5 sm:gap-3.5">
-                    <a
-                      href={slide.primaryCtaHref}
-                      className="px-6 py-3 rounded-xl bg-[#0C59D4] hover:bg-[#0947AD] text-white font-bold text-xs sm:text-sm tracking-wider uppercase shadow-lg shadow-blue-900/40 transition-all duration-200 active:scale-95 flex items-center gap-2"
-                    >
-                      <span>{slide.primaryCtaText}</span>
-                      <ArrowRight className="w-4 h-4" />
-                    </a>
-                    <Link
-                      href={slide.secondaryCtaHref}
-                      className="px-5 py-3 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold text-xs sm:text-sm border border-white/20 backdrop-blur-md transition-all duration-200"
-                    >
-                      {slide.secondaryCtaText}
-                    </Link>
-                  </div>
-                </div>
-
-                {/* MOBILE BOTTOM BLOCK: Anchored above pagination dots (Fiona Diamonds UX) */}
-                <div className="sm:hidden flex flex-col pb-8">
-                  <p className="text-xs text-slate-200 line-clamp-2 mb-3.5 leading-relaxed drop-shadow-sm">
-                    {slide.description}
-                  </p>
-
-                  <div className="flex items-center gap-2.5">
-                    <a
-                      href={slide.primaryCtaHref}
-                      className="flex-1 py-3 px-4 rounded-xl bg-[#0C59D4] active:bg-[#0947AD] text-white font-bold text-xs tracking-wider uppercase shadow-lg shadow-blue-900/50 flex items-center justify-center gap-1.5"
-                    >
-                      <span>{slide.primaryCtaText}</span>
-                      <ArrowRight className="w-3.5 h-3.5" />
-                    </a>
-                    <Link
-                      href={slide.secondaryCtaHref}
-                      className="py-3 px-3.5 rounded-xl bg-white/15 active:bg-white/25 text-white font-semibold text-xs border border-white/25 backdrop-blur-md text-center"
-                    >
-                      {slide.secondaryCtaText}
-                    </Link>
-                  </div>
-                </div>
-
+          {/* Row 2 Left: Backed & Supported By + Logo-Only Companies Marquee */}
+          <div className="lg:col-span-7 min-w-0 text-center lg:text-left">
+            {/* Proud to Support / Backed By */}
+            <div>
+              <p className="text-xs sm:text-sm font-bold text-slate-800 mb-3">
+                Proud to Support &amp; Backed By
+              </p>
+              <div className="flex flex-wrap items-center justify-center lg:justify-start gap-5 sm:gap-7">
+                {HERO_SUPPORT_PARTNERS.map((partner, idx) => (
+                  <img
+                    key={partner.id}
+                    src={partner.logo}
+                    alt={partner.name}
+                    width={110}
+                    height={40}
+                    fetchPriority={idx < 2 ? "high" : undefined}
+                    className="h-8 sm:h-10 w-auto max-w-[110px] object-contain mix-blend-multiply opacity-90 hover:opacity-100 transition-opacity select-none"
+                  />
+                ))}
               </div>
             </div>
-          );
-        })}
 
-        {/* Previous Navigation Arrow */}
-        <button
-          type="button"
-          onClick={prevSlide}
-          aria-label="Previous slide"
-          className="absolute left-2 sm:left-6 top-1/2 -translate-y-1/2 z-30 p-2 sm:p-2.5 rounded-full bg-black/30 hover:bg-black/60 text-white border border-white/20 backdrop-blur-md transition-all active:scale-90"
-        >
-          <ChevronLeft className="w-4 h-4 sm:w-5 sm:h-5" />
-        </button>
+            {/* Trusted Companies Marquee — Logos Only */}
+            <div className="mt-6 sm:mt-7">
+              <p className="text-xs sm:text-sm font-bold text-slate-800 mb-3">
+                Trusted by 50+ EPC giants &amp; 20,000+ contractors for hiring
+              </p>
 
-        {/* Next Navigation Arrow */}
-        <button
-          type="button"
-          onClick={nextSlide}
-          aria-label="Next slide"
-          className="absolute right-2 sm:right-6 top-1/2 -translate-y-1/2 z-30 p-2 sm:p-2.5 rounded-full bg-black/30 hover:bg-black/60 text-white border border-white/20 backdrop-blur-md transition-all active:scale-90"
-        >
-          <ChevronRight className="w-4 h-4 sm:w-5 sm:h-5" />
-        </button>
+              <div className="relative w-full overflow-hidden py-1">
+                <div className="absolute left-0 top-0 bottom-0 w-8 sm:w-12 bg-gradient-to-r from-[#F9F9FC] to-transparent z-10 pointer-events-none" />
+                <div className="absolute right-0 top-0 bottom-0 w-8 sm:w-12 bg-gradient-to-l from-[#F5F8FE] to-transparent z-10 pointer-events-none" />
 
-        {/* Pagination Dots (Bottom Center - Fiona Diamonds style) */}
-        <div className="absolute bottom-3 sm:bottom-4 left-1/2 -translate-x-1/2 z-30 flex items-center gap-2">
-          {HERO_SLIDES.map((_, idx) => (
-            <button
-              key={idx}
-              type="button"
-              onClick={() => setActiveSlide(idx)}
-              aria-label={`Go to slide ${idx + 1}`}
-              className={`transition-all duration-300 rounded-full ${
-                idx === activeSlide
-                  ? "w-6 sm:w-8 h-1.5 sm:h-2 bg-[#0C59D4] shadow-xs"
-                  : "w-1.5 sm:w-2 h-1.5 sm:h-2 bg-white/60 hover:bg-white/90"
-              }`}
-            />
-          ))}
-        </div>
-
-        {/* Slide Counter (Bottom Right) */}
-        <div className="hidden sm:block absolute bottom-5 right-6 z-30 px-3 py-1 rounded-full bg-black/40 border border-white/15 text-white/80 font-mono text-xs backdrop-blur-md">
-          0{activeSlide + 1} / 0{HERO_SLIDES.length}
+                <div className="flex items-center w-max animate-[marquee-rtl_30s_linear_infinite] hover:[animation-play-state:paused]">
+                  {[...ENTERPRISE_CLIENT_LOGOS, ...ENTERPRISE_CLIENT_LOGOS].map((client, idx) => (
+                    <div
+                      key={`hero-logo-${client.id}-${idx}`}
+                      className="flex items-center justify-center shrink-0 mx-4 sm:mx-6"
+                      title={client.name}
+                    >
+                      <img
+                        src={client.logo}
+                        alt={client.name}
+                        width={108}
+                        height={36}
+                        className="h-7 sm:h-9 w-auto max-w-[108px] object-contain mix-blend-multiply rounded-sm opacity-85 hover:opacity-100 transition-opacity select-none"
+                      />
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -807,20 +777,6 @@ const STATS_METRICS: MetricItem[] = [
     label: "CITIES ACROSS INDIA",
     icon: <MapPin className="w-4 h-4 text-[#E65100]" />,
   },
-  {
-    id: "projects",
-    target: 15000,
-    suffix: "+",
-    label: "PROJECTS DELIVERED",
-    icon: <CheckCircle2 className="w-4 h-4 text-[#0C59D4]" />,
-  },
-  {
-    id: "rate",
-    target: 98,
-    suffix: "%",
-    label: "ON-TIME DEPLOYMENT RATE",
-    icon: <TrendingUp className="w-4 h-4 text-[#16A34A]" />,
-  },
 ];
 
 function AnimatedCounter({ target, suffix, isVisible }: { target: number; suffix: string; isVisible: boolean }) {
@@ -981,20 +937,12 @@ const TESTIMONIALS_DATA: TestimonialCard[] = [
   },
 ];
 
-export function StatsAndTestimonials() {
-  const [currentIndex, setCurrentIndex] = useState(0);
-  const [visibleCount, setVisibleCount] = useState(3);
-  const totalCards = TESTIMONIALS_DATA.length;
+// =============================================================================
+// SECTION 4: STATS MARQUEE (Stationary Responsive Grid with Scroll Count-Up Animation)
+// =============================================================================
+export function StatsMarqueeSection() {
   const statsRef = useRef<HTMLDivElement>(null);
   const [hasAnimated, setHasAnimated] = useState(false);
-
-  // Interactive Horizontal Drag / Touch Swipe State
-  const [dragOffset, setDragOffset] = useState(0);
-  const [isDragging, setIsDragging] = useState(false);
-  const dragStartX = useRef<number | null>(null);
-  const dragStartY = useRef<number | null>(null);
-  const isHorizontalSwipe = useRef<boolean | null>(null);
-  const wheelLock = useRef<boolean>(false);
 
   useEffect(() => {
     const el = statsRef.current;
@@ -1013,6 +961,61 @@ export function StatsAndTestimonials() {
     observer.observe(el);
     return () => observer.disconnect();
   }, []);
+
+  return (
+    <section className="w-full bg-[#FAFAFC] pt-0 pb-6 sm:pb-10 border-t-0 overflow-hidden">
+      <div ref={statsRef} className="w-full">
+        <div className="w-full bg-white border-y border-slate-200/90 py-6 sm:py-7 shadow-xs">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8 items-center">
+              {STATS_METRICS.map((metric, idx) => (
+                <div
+                  key={metric.id}
+                  className={`flex items-center justify-start lg:justify-center group cursor-default ${
+                    idx !== STATS_METRICS.length - 1 ? "lg:border-r lg:border-slate-200 lg:pr-4" : ""
+                  }`}
+                >
+                  <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-slate-50 border border-slate-200/80 flex items-center justify-center flex-shrink-0 shadow-xs group-hover:scale-105 group-hover:border-blue-300 transition-all">
+                    {metric.icon}
+                  </div>
+
+                  <div className="flex flex-col text-left ml-3 min-w-0">
+                    <span className="text-xl sm:text-2xl font-black text-slate-900 tracking-tight leading-none tabular-nums">
+                      <AnimatedCounter
+                        target={metric.target}
+                        suffix={metric.suffix}
+                        isVisible={hasAnimated}
+                      />
+                    </span>
+                    <span className="text-[10px] sm:text-[11px] font-bold text-slate-500 tracking-wider uppercase mt-1 leading-tight">
+                      {metric.label}
+                    </span>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+// =============================================================================
+// SECTION 8: TESTIMONIALS (Split Section with Auto-Carousel & Touch/Drag Swipe)
+// =============================================================================
+export function TestimonialsSection() {
+  const [currentIndex, setCurrentIndex] = useState(0);
+  const [visibleCount, setVisibleCount] = useState(3);
+  const totalCards = TESTIMONIALS_DATA.length;
+
+  // Interactive Horizontal Drag / Touch Swipe State
+  const [dragOffset, setDragOffset] = useState(0);
+  const [isDragging, setIsDragging] = useState(false);
+  const dragStartX = useRef<number | null>(null);
+  const dragStartY = useRef<number | null>(null);
+  const isHorizontalSwipe = useRef<boolean | null>(null);
+  const wheelLock = useRef<boolean>(false);
 
   useEffect(() => {
     const handleResize = () => {
@@ -1110,43 +1113,8 @@ export function StatsAndTestimonials() {
   }, [maxIndex, isDragging]);
 
   return (
-    <section className="w-full bg-[#FAFAFC] pt-0 pb-6 sm:pb-10 border-t-0 overflow-hidden">
-      {/* PART A: TOP HORIZONTAL STATS BAR (Stationary Responsive Grid with Scroll Count-Up Animation) */}
-      <div ref={statsRef} className="w-full mb-16 sm:mb-20">
-        <div className="w-full bg-white border-y border-slate-200/90 py-6 sm:py-7 shadow-xs">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-6 sm:gap-6 lg:gap-4 items-center">
-              {STATS_METRICS.map((metric, idx) => (
-                <div
-                  key={metric.id}
-                  className={`flex items-center justify-start lg:justify-center group cursor-default ${
-                    idx !== STATS_METRICS.length - 1 ? "lg:border-r lg:border-slate-200 lg:pr-4" : ""
-                  }`}
-                >
-                  <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-slate-50 border border-slate-200/80 flex items-center justify-center flex-shrink-0 shadow-xs group-hover:scale-105 group-hover:border-blue-300 transition-all">
-                    {metric.icon}
-                  </div>
-
-                  <div className="flex flex-col text-left ml-3 min-w-0">
-                    <span className="text-xl sm:text-2xl font-black text-slate-900 tracking-tight leading-none tabular-nums">
-                      <AnimatedCounter
-                        target={metric.target}
-                        suffix={metric.suffix}
-                        isVisible={hasAnimated}
-                      />
-                    </span>
-                    <span className="text-[10px] sm:text-[11px] font-bold text-slate-500 tracking-wider uppercase mt-1 leading-tight">
-                      {metric.label}
-                    </span>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* PART B: TESTIMONIALS SPLIT-SECTION LAYOUT */}
+    <section className="w-full bg-[#FAFAFC] py-12 sm:py-16 border-t border-slate-200/80 overflow-hidden">
+      {/* TESTIMONIALS SPLIT-SECTION LAYOUT */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
           
@@ -2030,6 +1998,44 @@ export function HowItWorksSection() {
   const [activeTab, setActiveTab] = useState<"worker" | "contractor" | "enterprise">("worker");
   const [videoModalOpen, setVideoModalOpen] = useState(false);
 
+  // Proportionally fit the 3-phone desktop blueprint inside mobile viewports in a single view
+  const blueprintOuterRef = useRef<HTMLDivElement>(null);
+  const blueprintInnerRef = useRef<HTMLDivElement>(null);
+  const [isMobileScale, setIsMobileScale] = useState(false);
+  const [mobileScale, setMobileScale] = useState(1);
+  const [scaledHeight, setScaledHeight] = useState<number | null>(null);
+
+  useEffect(() => {
+    const updateScale = () => {
+      const outer = blueprintOuterRef.current;
+      const inner = blueprintInnerRef.current;
+      if (!outer || !inner) return;
+
+      if (window.innerWidth < 640) {
+        const targetDesktopWidth = 740;
+        const availableWidth = outer.clientWidth;
+        const nextScale = Math.min(1, availableWidth / targetDesktopWidth);
+        setIsMobileScale(true);
+        setMobileScale(nextScale);
+        setScaledHeight(Math.ceil(inner.offsetHeight * nextScale));
+      } else {
+        setIsMobileScale(false);
+        setMobileScale(1);
+        setScaledHeight(null);
+      }
+    };
+
+    updateScale();
+    const observer = new ResizeObserver(updateScale);
+    if (blueprintOuterRef.current) observer.observe(blueprintOuterRef.current);
+    if (blueprintInnerRef.current) observer.observe(blueprintInnerRef.current);
+    window.addEventListener("resize", updateScale);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("resize", updateScale);
+    };
+  }, [activeTab]);
+
   // Close modal on Escape
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -2107,7 +2113,7 @@ export function HowItWorksSection() {
           
           {/* LEFT CONTAINER (Wide Blueprint Canvas with 3 Connected Phone Mockups) */}
           <div
-            className={`lg:col-span-8 rounded-3xl p-5 sm:p-7 relative overflow-hidden shadow-2xl border transition-all duration-500 flex flex-col justify-between ${
+            className={`lg:col-span-8 min-w-0 rounded-2xl sm:rounded-3xl p-3 sm:p-7 relative overflow-hidden shadow-2xl border transition-all duration-500 flex flex-col justify-between ${
               activeTab === "worker"
                 ? "bg-gradient-to-br from-[#0C59D4] via-[#0947A8] to-[#062F70] border-blue-400/30"
                 : activeTab === "contractor"
@@ -2124,71 +2130,90 @@ export function HowItWorksSection() {
                 backgroundSize: "20px 20px",
               }}
             />
-            {/* Top Step Progress Header */}
-            <div className="relative z-10 flex flex-wrap sm:flex-nowrap items-center justify-between gap-3 mb-6 pb-4 border-b border-white/15">
-              <div className="flex items-center gap-2 sm:gap-4 flex-1">
-                {/* Step 1 */}
-                <div className="flex flex-col">
-                  <span className="text-[10px] font-black uppercase tracking-widest px-2 py-0.5 rounded-full bg-white/20 text-white w-fit border border-white/20">
-                    STEP 01
-                  </span>
-                  <span className="text-xs sm:text-[13px] font-extrabold text-white mt-1">
-                    {activeTab === "worker"
-                      ? "1-Min Mobile Registration"
-                      : activeTab === "contractor"
-                      ? "Post Site Requirement"
-                      : "Multi-Site Requisition"}
-                  </span>
+
+            {/* Single-View Proportional Desktop Blueprint Container */}
+            <div
+              ref={blueprintOuterRef}
+              className="relative z-10 w-full min-w-0 overflow-visible"
+              style={isMobileScale && scaledHeight ? { height: `${scaledHeight}px` } : undefined}
+            >
+              <div
+                ref={blueprintInnerRef}
+                className={isMobileScale ? "absolute top-0 left-0 origin-top-left pr-3" : "w-full"}
+                style={
+                  isMobileScale
+                    ? {
+                        width: "740px",
+                        transform: `scale(${mobileScale})`,
+                      }
+                    : undefined
+                }
+              >
+                {/* Top Step Progress Header */}
+                <div className="relative z-10 flex items-center justify-between gap-3 mb-6 pb-4 border-b border-white/15">
+                  <div className="flex items-center gap-3 sm:gap-4 flex-1">
+                    {/* Step 1 */}
+                    <div className="flex flex-col">
+                      <span className="text-[10px] font-black uppercase tracking-widest px-2 py-0.5 rounded-full bg-white/20 text-white w-fit border border-white/20">
+                        STEP 01
+                      </span>
+                      <span className="text-xs sm:text-[13px] font-extrabold text-white mt-1">
+                        {activeTab === "worker"
+                          ? "1-Min Mobile Registration"
+                          : activeTab === "contractor"
+                          ? "Post Site Requirement"
+                          : "Multi-Site Requisition"}
+                      </span>
+                    </div>
+
+                    <ChevronRight className="w-4 h-4 text-white/40 shrink-0" />
+
+                    {/* Step 2 */}
+                    <div className="flex flex-col">
+                      <span className="text-[10px] font-black uppercase tracking-widest px-2 py-0.5 rounded-full bg-white/20 text-white w-fit border border-white/20">
+                        STEP 02
+                      </span>
+                      <span className="text-xs sm:text-[13px] font-extrabold text-white mt-1">
+                        {activeTab === "worker"
+                          ? "Zero-Cost Aadhaar KYC"
+                          : activeTab === "contractor"
+                          ? "2-Hour Algorithmic Match"
+                          : "24-48h Deployment SLA"}
+                      </span>
+                    </div>
+
+                    <ChevronRight className="w-4 h-4 text-white/40 shrink-0" />
+
+                    {/* Step 3 */}
+                    <div className="flex flex-col">
+                      <span className="text-[10px] font-black uppercase tracking-widest px-2 py-0.5 rounded-full bg-white/20 text-white w-fit border border-white/20">
+                        STEP 03
+                      </span>
+                      <span className="text-xs sm:text-[13px] font-extrabold text-white mt-1">
+                        {activeTab === "worker"
+                          ? "Work, Wages & Benefits"
+                          : activeTab === "contractor"
+                          ? "Site Attendance & GST"
+                          : "ERP Muster Roll & Compliance"}
+                      </span>
+                    </div>
+                  </div>
+
+                  {/* Status Badge */}
+                  <div className="inline-flex items-center gap-1.5 text-[10.5px] font-bold text-emerald-300 bg-emerald-500/20 border border-emerald-400/30 px-3 py-1 rounded-full shrink-0">
+                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                    <span>
+                      {activeTab === "worker"
+                        ? "Instant Verification"
+                        : activeTab === "contractor"
+                        ? "2-Hour SLA Active"
+                        : "PAN-India Bulk SLA"}
+                    </span>
+                  </div>
                 </div>
 
-                <ChevronRight className="w-4 h-4 text-white/40 shrink-0 hidden sm:block" />
-
-                {/* Step 2 */}
-                <div className="flex flex-col">
-                  <span className="text-[10px] font-black uppercase tracking-widest px-2 py-0.5 rounded-full bg-white/20 text-white w-fit border border-white/20">
-                    STEP 02
-                  </span>
-                  <span className="text-xs sm:text-[13px] font-extrabold text-white mt-1">
-                    {activeTab === "worker"
-                      ? "Zero-Cost Aadhaar KYC"
-                      : activeTab === "contractor"
-                      ? "2-Hour Algorithmic Match"
-                      : "24-48h Deployment SLA"}
-                  </span>
-                </div>
-
-                <ChevronRight className="w-4 h-4 text-white/40 shrink-0 hidden sm:block" />
-
-                {/* Step 3 */}
-                <div className="flex flex-col">
-                  <span className="text-[10px] font-black uppercase tracking-widest px-2 py-0.5 rounded-full bg-white/20 text-white w-fit border border-white/20">
-                    STEP 03
-                  </span>
-                  <span className="text-xs sm:text-[13px] font-extrabold text-white mt-1">
-                    {activeTab === "worker"
-                      ? "Work, Wages & Benefits"
-                      : activeTab === "contractor"
-                      ? "Site Attendance & GST"
-                      : "ERP Muster Roll & Compliance"}
-                  </span>
-                </div>
-              </div>
-
-              {/* Status Badge */}
-              <div className="inline-flex items-center gap-1.5 text-[10.5px] font-bold text-emerald-300 bg-emerald-500/20 border border-emerald-400/30 px-3 py-1 rounded-full shrink-0">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                <span>
-                  {activeTab === "worker"
-                    ? "Instant Verification"
-                    : activeTab === "contractor"
-                    ? "2-Hour SLA Active"
-                    : "PAN-India Bulk SLA"}
-                </span>
-              </div>
-            </div>
-
-            {/* THREE PHONE MOCKUPS (Side by Side in 3 Columns) */}
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5 relative z-10 items-stretch">
+                {/* THREE PHONE MOCKUPS (Always Side by Side in 3 Columns like Desktop) */}
+                <div className="grid grid-cols-3 gap-3.5 relative z-10 items-stretch">
               
               {/* ==================== PHONE 1 ==================== */}
               <div className="relative bg-slate-950 rounded-[2.2rem] p-2.5 border-2 border-slate-700/80 shadow-2xl flex flex-col justify-between overflow-hidden min-h-[460px]">
@@ -2676,11 +2701,13 @@ export function HowItWorksSection() {
                 </div>
               </div>
 
+                </div>
+              </div>
             </div>
           </div>
 
           {/* RIGHT CONTAINER: Vertical Video Guide Card (Exact Match to Mockup) */}
-          <div className="lg:col-span-4 rounded-3xl overflow-hidden shadow-2xl flex flex-col justify-between p-6 sm:p-7 min-h-[460px] relative border border-slate-800 group">
+          <div className="lg:col-span-4 rounded-2xl sm:rounded-3xl overflow-hidden shadow-2xl flex flex-col justify-between p-5 sm:p-7 min-h-[280px] sm:min-h-[380px] lg:min-h-[460px] relative border border-slate-800 group">
             {/* Background Construction Image */}
             <Image
               src="/images/hero/construction_crew.jpg"
@@ -2900,88 +2927,6 @@ const LOWER_ROW_PARTNERS: EnterprisePartner[] = [
   },
 ];
 
-interface EnterpriseClientLogo {
-  id: string;
-  name: string;
-  subtext: string;
-  logo: string;
-}
-
-const ENTERPRISE_CLIENT_LOGOS: EnterpriseClientLogo[] = [
-  {
-    id: "godrej",
-    name: "Godrej Construction",
-    subtext: "Commercial & Residential",
-    logo: "/images/clients/logos/godrej.svg",
-  },
-  {
-    id: "lnt",
-    name: "Larsen & Toubro",
-    subtext: "Heavy Civil & Metro",
-    logo: "/images/clients/logos/lnt.svg",
-  },
-  {
-    id: "tata",
-    name: "Tata Projects",
-    subtext: "Industrial & Infra",
-    logo: "/images/clients/logos/tata.svg",
-  },
-  {
-    id: "phoenix",
-    name: "The Phoenix Mills",
-    subtext: "Retail & Mixed-Use",
-    logo: "/images/clients/logos/phoenix.svg",
-  },
-  {
-    id: "sobha",
-    name: "Sobha Developers",
-    subtext: "Premium Townships",
-    logo: "/images/clients/logos/sobha.jpg",
-  },
-  {
-    id: "dlf",
-    name: "DLF Building India",
-    subtext: "Cyber City & Commercial",
-    logo: "/images/clients/logos/dlf.svg",
-  },
-  {
-    id: "shapoorji",
-    name: "Shapoorji Pallonji",
-    subtext: "Engineering EPC",
-    logo: "/images/clients/logos/shapoorji.svg",
-  },
-  {
-    id: "adani",
-    name: "Adani Infrastructure",
-    subtext: "Ports, Energy & Roads",
-    logo: "/images/clients/logos/adani.svg",
-  },
-  {
-    id: "lodha",
-    name: "Lodha Group",
-    subtext: "Luxury Real Estate",
-    logo: "/images/clients/logos/lodha.png",
-  },
-  {
-    id: "kalpataru",
-    name: "Kalpataru Limited",
-    subtext: "Urban Infrastructure",
-    logo: "/images/clients/logos/kalpataru.svg",
-  },
-  {
-    id: "oberoi",
-    name: "Oberoi Realty",
-    subtext: "Premium Commercial",
-    logo: "/images/clients/logos/oberoi.svg",
-  },
-  {
-    id: "prestige",
-    name: "Prestige Group",
-    subtext: "Integrated Townships",
-    logo: "/images/clients/logos/prestige.svg",
-  },
-];
-
 function ClientLogoMarqueeCard({ client }: { client: EnterpriseClientLogo }) {
   return (
     <div className="h-16 sm:h-20 px-5 sm:px-7 bg-white rounded-2xl border border-slate-200/90 shadow-xs flex items-center gap-3.5 sm:gap-4 mx-3 sm:mx-4 shrink-0 hover:border-blue-400 hover:shadow-md transition-all group cursor-default">
@@ -3097,10 +3042,6 @@ export function EnterprisePartnerWall() {
 
       {/* Triple Row Infinite Marquee Container (Row 1: RTL | Row 2: LTR | Row 3: RTL Logos) */}
       <div className="relative w-full space-y-6 sm:space-y-8">
-        {/* Subtle Edge Gradient Masks */}
-        <div className="absolute left-0 top-0 bottom-0 w-16 sm:w-28 bg-gradient-to-r from-[#FAFAFC] via-[#FAFAFC]/80 to-transparent z-10 pointer-events-none" />
-        <div className="absolute right-0 top-0 bottom-0 w-16 sm:w-28 bg-gradient-to-l from-[#FAFAFC] via-[#FAFAFC]/80 to-transparent z-10 pointer-events-none" />
-
         {/* ROW 1: UPPER PROJECT CARDS (Right to Left) */}
         <div className="flex w-max animate-[marquee-rtl_35s_linear_infinite] hover:[animation-play-state:paused]">
           {[...UPPER_ROW_PARTNERS, ...UPPER_ROW_PARTNERS].map((partner, idx) => (
@@ -3328,7 +3269,7 @@ export function ContractorSavingsCalculator() {
 }
 
 // =============================================================================
-// SECTION 8: FREQUENTLY ASKED QUESTIONS (FAQ Accordion)
+// SECTION 9: FREQUENTLY ASKED QUESTIONS (Compact 4-Item FAQ Accordion)
 // =============================================================================
 const FAQ_ITEMS = [
   {
@@ -3347,18 +3288,10 @@ const FAQ_ITEMS = [
     q: "What statutory compliance is provided for large enterprise and EPC projects?",
     a: "For registered enterprises and developers, DLC provides complete statutory compliance management, including Provident Fund (PF), Employee State Insurance (ESIC), Building & Other Construction Workers (BOCW) welfare compliance, and GST-compliant invoicing.",
   },
-  {
-    q: "What is the ₹5,00,000 Suraksha Accident Insurance coverage?",
-    a: "Active craftsmen working on verified DLC project sites are covered under our complimentary ₹5 Lakh accidental insurance scheme, protecting workers and their families against on-site occupational hazards.",
-  },
-  {
-    q: "Which cities across India is Digital Labour Chowk available in?",
-    a: "Digital Labour Chowk is active in over 6,000+ cities, towns, and construction corridors across 20+ states in India, spanning major metros (Delhi-NCR, Mumbai, Bangalore, Hyderabad) and tier-2/tier-3 construction hubs.",
-  },
 ];
 
 export function HomeFAQSection() {
-  const [openIndex, setOpenIndex] = useState<number | null>(0);
+  const [openIndex, setOpenIndex] = useState<number | null>(null);
   const [askQuery, setAskQuery] = useState("");
   const [aiResponse, setAiResponse] = useState<string | null>(null);
   const [promptIdx, setPromptIdx] = useState(0);
@@ -3401,62 +3334,62 @@ export function HomeFAQSection() {
   };
 
   return (
-    <section className="w-full bg-[#08090C] py-20 sm:py-28 border-t border-white/[0.08] relative overflow-hidden font-sans">
+    <section className="w-full bg-[#08090C] py-10 sm:py-14 border-t border-white/[0.08] relative overflow-hidden font-sans">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
-        {/* Top Header: Badge + Split Title & Subtitle */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12 sm:mb-16">
+        {/* Top Header: Compact Badge + Split Title & Subtitle */}
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-6 sm:mb-8">
           <div>
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/5 border border-white/10 text-white/80 text-xs font-semibold uppercase tracking-wider mb-4">
+            <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/5 border border-white/10 text-white/80 text-[11px] font-semibold uppercase tracking-wider mb-2.5">
               <span className="text-blue-400">✦</span>
               <span>FAQ</span>
             </div>
-            <h2 className="text-4xl sm:text-5xl lg:text-6xl font-black text-white tracking-tight leading-[1.05]">
-              Questions,<br />
-              <span className="text-white/40">answered.</span>
+            <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-black text-white tracking-tight leading-[1.08]">
+              Questions, <span className="text-white/40">answered.</span>
             </h2>
           </div>
 
-          <p className="text-slate-400 text-sm sm:text-base leading-relaxed max-w-md lg:pb-1 font-normal">
-            Everything you need to know about hiring, deployment, KYC verification, and statutory compliance with Digital Labour Chowk. Can&apos;t find an answer? Ask our assistant or team directly.
+          <p className="text-slate-400 text-xs sm:text-sm leading-relaxed max-w-md font-normal">
+            Quick answers on hiring, deployment SLAs, KYC verification, and statutory compliance. Ask our assistant or support desk directly.
           </p>
         </div>
 
-        {/* 2-Column Main Layout: Accordion (Left) + Blue Video Card (Right) */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+        {/* 2-Column Main Layout: Compact Accordion (Left) + Compact Assistant Card (Right) */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-8 items-start">
           
-          {/* Left Column: Numbered Minimalist Accordion List */}
-          <div className="lg:col-span-7 space-y-3">
+          {/* Left Column: Compact 4-Item Accordion List */}
+          <div className="lg:col-span-7 space-y-2.5">
             {FAQ_ITEMS.map((item, idx) => {
               const isOpen = openIndex === idx;
               const num = String(idx + 1).padStart(2, "0");
               return (
                 <div
                   key={idx}
-                  className={`rounded-2xl border transition-all duration-200 overflow-hidden ${
+                  className={`rounded-xl sm:rounded-2xl border transition-all duration-200 overflow-hidden ${
                     isOpen
-                      ? "bg-[#14151B] border-white/15 shadow-xl"
+                      ? "bg-[#14151B] border-white/15 shadow-lg"
                       : "bg-[#0F1015]/80 border-white/5 hover:border-white/10 hover:bg-[#121319]"
                   }`}
                 >
                   <button
                     type="button"
                     onClick={() => toggle(idx)}
-                    className="w-full py-4.5 sm:py-5 px-5 sm:px-6 text-left flex items-center justify-between gap-4 focus:outline-none cursor-pointer"
+                    aria-expanded={isOpen}
+                    className="w-full py-3 sm:py-3.5 px-4 sm:px-5 text-left flex items-center justify-between gap-3 focus:outline-none cursor-pointer"
                   >
-                    <div className="flex items-center gap-3.5 sm:gap-4 flex-1">
+                    <div className="flex items-center gap-3 flex-1">
                       <span className="text-xs font-mono font-medium text-slate-500 shrink-0">
                         {num}
                       </span>
                       <span
                         style={{ color: isOpen ? "#ffffff" : "#cbd5e1" }}
-                        className="text-sm sm:text-base font-bold transition-colors"
+                        className="text-xs sm:text-sm font-bold transition-colors"
                       >
                         {item.q}
                       </span>
                     </div>
 
-                    <div className={`w-7 h-7 rounded-lg flex items-center justify-center shrink-0 border transition-all ${
+                    <div className={`w-6 h-6 rounded-lg flex items-center justify-center shrink-0 border transition-all ${
                       isOpen
                         ? "bg-white/10 border-white/20 text-white"
                         : "bg-white/5 border-white/5 text-slate-400"
@@ -3468,7 +3401,7 @@ export function HomeFAQSection() {
                   {isOpen && (
                     <div
                       style={{ color: "#94a3b8" }}
-                      className="px-5 sm:px-6 pb-5 pt-1 pl-12 sm:pl-14 text-xs sm:text-sm leading-relaxed border-t border-white/5 animate-in fade-in duration-200"
+                      className="px-4 sm:px-5 pb-3.5 pt-2 pl-10 sm:pl-11 text-xs sm:text-[13px] leading-relaxed border-t border-white/5 animate-in fade-in duration-200"
                     >
                       {item.a}
                     </div>
@@ -3478,11 +3411,11 @@ export function HomeFAQSection() {
             })}
           </div>
 
-          {/* Right Column: Blue Fluid Video Card with Frosted Glass Search Assistant */}
-          <div className="lg:col-span-5 lg:sticky lg:top-28">
-            <div className="relative rounded-3xl sm:rounded-[2rem] overflow-hidden border border-white/10 shadow-2xl min-h-[460px] sm:min-h-[500px] flex items-center justify-center p-5 sm:p-7 bg-[#05060A]">
+          {/* Right Column: Compact Blue Fluid Video Card with Frosted Glass Search Assistant */}
+          <div className="lg:col-span-5">
+            <div className="relative rounded-2xl sm:rounded-3xl overflow-hidden border border-white/10 shadow-2xl flex items-center justify-center p-3.5 sm:p-4 bg-[#041335]">
               
-              {/* Blue Pattern Fluid Loop Video */}
+              {/* Blue Pattern Fluid Loop Video (blur + saturate dissolves baked-in 1px hairline artifacts while preserving smooth animated blue aurora waves) */}
               <video
                 src="/videos/faq-blue-pattern.mp4"
                 poster="/images/faq-blue-poster.jpg"
@@ -3490,47 +3423,47 @@ export function HomeFAQSection() {
                 loop
                 muted
                 playsInline
-                className="absolute inset-0 w-full h-full object-cover select-none pointer-events-none"
+                className="absolute inset-0 w-full h-full object-fill scale-[1.20] blur-[10px] saturate-125 brightness-110 select-none pointer-events-none"
               />
 
-              {/* Ambient Glow */}
-              <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-black/20 pointer-events-none" />
+              {/* Subtle ambient vignette blend */}
+              <div className="absolute inset-0 bg-gradient-to-t from-[#030B1E]/35 via-transparent to-[#030B1E]/20 pointer-events-none" />
 
-              {/* Interactive Frosted Glass Assistant Box */}
-              <div className="relative z-10 w-full rounded-2xl bg-[#080A12]/92 backdrop-blur-2xl border border-white/15 p-5 sm:p-6 shadow-2xl">
-                <div className="flex items-center gap-2.5 mb-2.5">
-                  <div className="w-8 h-8 rounded-xl bg-blue-500/20 border border-blue-400/30 flex items-center justify-center shrink-0">
-                    <Sparkles className="w-4 h-4 text-blue-400" />
+              {/* Interactive Frosted Glass Assistant Box (solid dark fill cleanly masks inner video frame) */}
+              <div className="relative z-10 w-full rounded-xl sm:rounded-2xl bg-[#080A12] border border-white/15 p-4 sm:p-5 shadow-2xl">
+                <div className="flex items-center gap-2 mb-2">
+                  <div className="w-7 h-7 rounded-lg bg-blue-500/20 border border-blue-400/30 flex items-center justify-center shrink-0">
+                    <Sparkles className="w-3.5 h-3.5 text-blue-400" />
                   </div>
-                  <h4 className="text-base sm:text-lg font-bold text-white tracking-tight">
+                  <h4 className="text-sm sm:text-base font-bold text-white tracking-tight">
                     Still have questions?
                   </h4>
                 </div>
 
-                <p className="text-xs sm:text-[13px] text-slate-300 leading-relaxed mb-4">
-                  Ask DLC anything about workforce mobilization, worker KYC, attendance, or billing — or reach our team directly.
+                <p className="text-xs text-slate-300 leading-relaxed mb-3">
+                  Ask DLC about workforce mobilization, worker KYC, attendance, or billing — or reach our team directly.
                 </p>
 
                 {/* Interactive Search / Ask Form */}
-                <form onSubmit={handleAskSubmit} className="relative mb-3.5">
+                <form onSubmit={handleAskSubmit} className="relative mb-2.5">
                   <input
                     type="text"
                     value={askQuery}
                     onChange={(e) => setAskQuery(e.target.value)}
                     placeholder={PROMPTS[promptIdx]}
-                    className="w-full pl-3.5 pr-11 py-2.5 sm:py-3 rounded-xl bg-white/10 border border-white/15 text-xs sm:text-sm text-white placeholder-slate-400 focus:outline-none focus:border-[#0C59D4] focus:bg-white/15 transition-all"
+                    className="w-full pl-3 pr-10 py-2 rounded-xl bg-white/10 border border-white/15 text-xs text-white placeholder-slate-400 focus:outline-none focus:border-[#0C59D4] focus:bg-white/15 transition-all"
                   />
                   <button
                     type="submit"
-                    className="absolute right-1.5 top-1.5 bottom-1.5 w-8 rounded-lg bg-white hover:bg-slate-200 text-slate-950 flex items-center justify-center transition-colors cursor-pointer"
+                    className="absolute right-1.5 top-1.5 bottom-1.5 w-7 rounded-lg bg-white hover:bg-slate-200 text-slate-950 flex items-center justify-center transition-colors cursor-pointer"
                     aria-label="Submit question"
                   >
-                    <ArrowRight className="w-4 h-4" />
+                    <ArrowRight className="w-3.5 h-3.5" />
                   </button>
                 </form>
 
                 {/* Quick Prompt Pill Chips */}
-                <div className="flex flex-wrap gap-1.5 mb-4">
+                <div className="flex flex-wrap gap-1.5 mb-3">
                   {[
                     "Deployment SLA?",
                     "Aadhaar KYC?",
@@ -3550,13 +3483,13 @@ export function HomeFAQSection() {
 
                 {/* AI / Instant Response Box */}
                 {aiResponse && (
-                  <div className="mb-4 p-3 rounded-xl bg-blue-950/70 border border-blue-500/30 text-xs text-blue-200 animate-in fade-in duration-200 leading-relaxed">
+                  <div className="mb-3 p-2.5 rounded-xl bg-blue-950/70 border border-blue-500/30 text-xs text-blue-200 animate-in fade-in duration-200 leading-relaxed">
                     {aiResponse}
                   </div>
                 )}
 
                 {/* Support Contact Footer */}
-                <div className="flex items-center justify-between pt-3 border-t border-white/10 text-xs">
+                <div className="flex items-center justify-between pt-2.5 border-t border-white/10 text-xs">
                   <Link
                     href="/contact"
                     className="inline-flex items-center gap-1.5 text-white hover:text-blue-300 font-semibold transition-colors group"
@@ -3572,7 +3505,6 @@ export function HomeFAQSection() {
                   </a>
                 </div>
               </div>
-
             </div>
           </div>
 
@@ -3808,9 +3740,9 @@ export function NewsAndMediaSection() {
         </p>
       </div>
 
-      {/* 3D Tilted Perspective Carousel Track Viewport (Zoomed out panoramic perspective) */}
+      {/* Straight Horizontal Carousel Track Viewport */}
       <div
-        className="relative w-full overflow-hidden py-10 sm:py-14 md:py-16 cursor-grab active:cursor-grabbing"
+        className="relative w-full overflow-hidden py-6 sm:py-8 cursor-grab active:cursor-grabbing"
         onMouseDown={(e) => handleDragStart(e.clientX)}
         onMouseMove={(e) => handleDragMove(e.clientX)}
         onMouseUp={handleDragEnd}
@@ -3819,10 +3751,10 @@ export function NewsAndMediaSection() {
         onTouchEnd={handleDragEnd}
         onWheel={handleWheel}
       >
-        {/* Tilted Angled Track Wrapper (Zoomed-out -9deg/-10deg Angle) */}
-        <div className="transform -rotate-[7deg] sm:-rotate-[9deg] md:-rotate-[10deg] -mx-16 sm:-mx-28 md:-mx-36 origin-center transition-transform duration-300">
+        {/* Straight Horizontal Track Wrapper */}
+        <div className="w-full">
           <div
-            className={`flex items-start gap-5 sm:gap-6 lg:gap-7 px-8 sm:px-16 ${
+            className={`flex items-start gap-5 sm:gap-6 lg:gap-7 px-4 sm:px-8 ${
               isDragging || !isTransitioning
                 ? "transition-none"
                 : "transition-transform duration-700 ease-out"
@@ -4111,32 +4043,35 @@ export default function HomeContent() {
       {/* SECTION 3: Curtain Reveal Scroll Animation (3 Stacking Interactive Cards) */}
       <CurtainRevealSection />
 
-      {/* SECTION 4: Stats Marquee & Testimonials Split Section */}
-      <StatsAndTestimonials />
+      {/* SECTION 4: Stats Marquee */}
+      <StatsMarqueeSection />
 
-      {/* SECTION 5: How It Works (Dual-Persona Interactive Stepper: Worker vs Contractor) */}
-      <HowItWorksSection />
-
-      {/* SECTION 6: Enterprise Builder & EPC Partner Wall */}
+      {/* SECTION 5: Enterprise Builder & EPC Partner Wall */}
       <EnterprisePartnerWall />
 
-      {/* SECTION 7: Contractor Savings & ROI Calculator */}
+      {/* SECTION 6: Contractor Savings & ROI Calculator */}
       <ContractorSavingsCalculator />
 
-      {/* SECTION 8: App Download CTA (3D Phone Mockup, QR Box & Floating Stat Badges) */}
-      <AppDownloadSection />
+      {/* SECTION 7: How It Works (Dual-Persona Interactive Stepper: Worker vs Contractor) */}
+      <HowItWorksSection />
+
+      {/* SECTION 8: Testimonials */}
+      <TestimonialsSection />
 
       {/* SECTION 9: Frequently Asked Questions (FAQ Accordion) */}
       <HomeFAQSection />
 
-      {/* SECTION 10: News & Media Strip (National Recognition & Press Coverage) */}
+      {/* SECTION 10: App Download CTA (3D Phone Mockup, QR Box & Floating Stat Badges) */}
+      <AppDownloadSection />
+
+      {/* SECTION 11: News & Media Strip (National Recognition & Press Coverage) */}
       <NewsAndMediaSection />
 
-      {/* SECTION 11: Quick Enterprise Lead Capture (Pre-Footer Dispatch Box) */}
-      <QuickLeadCapture />
+      {/* TEMPORARILY COMMENTED OUT: Quick Enterprise Lead Capture (Pre-Footer Dispatch Box) */}
+      {/* <QuickLeadCapture /> */}
 
       {/* FLOATING ACTION WIDGET: Builder & Contractor Quick Callback / QR Lead Capture */}
-      <FloatingBuilderCTA />
+      <FloatingBuilderCTA defaultOpen={false} />
     </>
   );
 }

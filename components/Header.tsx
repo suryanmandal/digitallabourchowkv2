@@ -20,6 +20,7 @@ import {
   Handshake,
   FileText,
   Briefcase,
+  Calculator,
 } from "lucide-react";
 import LanguageSwitcher from "@/components/LanguageSwitcher";
 
@@ -552,12 +553,20 @@ export default function Header() {
 
           </nav>
 
-          {/* Right Header Actions (Language Switcher + Get in Touch + Mobile Burger) */}
+          {/* Right Header Actions (Cost Estimator + Get in Touch + Mobile Burger) */}
           <div className="flex items-center gap-2 sm:gap-3 flex-shrink-0">
-            {/* Desktop Language Switcher */}
-            <div className="hidden lg:block">
-              <LanguageSwitcher variant="navbar" />
-            </div>
+            {/* Desktop Cost Estimator Link */}
+            <Link
+              href="/cost-estimator"
+              className={`hidden lg:inline-flex items-center gap-1.5 px-4 py-2 sm:py-2.5 rounded-xl border text-[11px] sm:text-xs font-bold tracking-wide transition-all duration-200 whitespace-nowrap ${
+                pathname.startsWith("/cost-estimator")
+                  ? "bg-blue-50 text-[#0C59D4] border-blue-200 shadow-xs"
+                  : "bg-slate-50 hover:bg-blue-50 text-slate-700 hover:text-[#0C59D4] border-slate-200 hover:border-blue-200"
+              }`}
+            >
+              <Calculator className="w-3.5 h-3.5 text-[#0C59D4]" />
+              <span>Cost Estimator</span>
+            </Link>
 
             {/* Get in Touch CTA Button */}
             <a
@@ -838,13 +847,6 @@ export default function Header() {
             </div>
 
           </div>
-        </div>
-      )}
-
-      {/* Floating Accessible Language Pill for Mobile Workers (hidden when mobile menu is open) */}
-      {!isMobileMenuOpen && (
-        <div className="lg:hidden">
-          <LanguageSwitcher variant="floating" />
         </div>
       )}
     </header>
