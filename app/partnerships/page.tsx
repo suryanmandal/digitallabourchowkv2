@@ -21,11 +21,11 @@ export default function PartnershipsPage() {
   useEffect(() => {
     const ctx = gsap.context(() => {
       gsap.from(".partner-card", {
-        opacity: 0,
-        y: 20,
-        stagger: 0.05,
-        duration: 0.6,
+        y: 12,
+        stagger: 0.03,
+        duration: 0.35,
         ease: "power2.out",
+        clearProps: "transform",
       });
     }, containerRef);
 

@@ -22,11 +22,11 @@ export default function MediaCoveragePage() {
   useEffect(() => {
     const ctx = gsap.context(() => {
       gsap.from(".media-card", {
-        opacity: 0,
-        y: 25,
-        stagger: 0.08,
-        duration: 0.6,
+        y: 12,
+        stagger: 0.03,
+        duration: 0.35,
         ease: "power2.out",
+        clearProps: "transform",
       });
     }, containerRef);
 
@@ -177,7 +177,7 @@ export default function MediaCoveragePage() {
             </p>
 
             {/* Filter Tabs */}
-            <div className="flex items-center gap-2 pt-6">
+            <div className="flex flex-wrap items-center gap-2 pt-6">
               <button
                 type="button"
                 onClick={() => setActiveTab("all")}
