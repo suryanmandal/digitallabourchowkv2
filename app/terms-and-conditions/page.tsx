@@ -39,7 +39,7 @@ export default function TermsAndConditionsPage() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Breadcrumb */}
         <nav className="flex items-center gap-2 text-xs text-slate-500 mb-6">
-          <Link href="/" className="hover:text-[#0C59D4] transition-colors">
+          <Link href="/" className="hover:text-[#2120EA] transition-colors">
             Home
           </Link>
           <ChevronRight className="w-3 h-3 text-slate-400" />
@@ -52,11 +52,11 @@ export default function TermsAndConditionsPage() {
         <div className="bg-white rounded-2xl border border-slate-200/90 p-6 sm:p-8 mb-8 shadow-xs">
           <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-100 pb-5 mb-5">
             <div className="flex items-center gap-3">
-              <div className="w-12 h-12 rounded-xl bg-blue-50 text-[#0C59D4] flex items-center justify-center font-bold">
+              <div className="w-12 h-12 rounded-xl bg-blue-50 text-[#2120EA] flex items-center justify-center font-bold">
                 <FileText className="w-6 h-6" />
               </div>
               <div>
-                <span className="text-[11px] font-black tracking-widest text-[#0C59D4] uppercase block">
+                <span className="text-[11px] font-black tracking-widest text-[#2120EA] uppercase block">
                   Master User Agreement
                 </span>
                 <h1 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
@@ -80,7 +80,7 @@ export default function TermsAndConditionsPage() {
               <a
                 key={s.id}
                 href={`#${s.id}`}
-                className="text-xs font-semibold px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-blue-50 text-slate-700 hover:text-[#0C59D4] border border-slate-200/80 transition-colors"
+                className="text-xs font-semibold px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-blue-50 text-slate-700 hover:text-[#2120EA] border border-slate-200/80 transition-colors"
               >
                 {s.label}
               </a>
@@ -96,7 +96,7 @@ export default function TermsAndConditionsPage() {
             {/* A. Acceptance */}
             <section id="acceptance" className="bg-white rounded-2xl border border-slate-200/90 p-6 sm:p-7 shadow-xs scroll-mt-24">
               <h2 className="text-lg font-bold text-slate-900 mb-3 flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-[#0C59D4]"></span>
+                <span className="w-2 h-2 rounded-full bg-[#2120EA]"></span>
                 A. Acceptance of Terms & Digital Platform Scope
               </h2>
               <div className="space-y-3 text-sm text-slate-600 leading-relaxed">
@@ -115,7 +115,7 @@ export default function TermsAndConditionsPage() {
             {/* B. Accessibility & Eligibility */}
             <section id="accessibility" className="bg-white rounded-2xl border border-slate-200/90 p-6 sm:p-7 shadow-xs scroll-mt-24">
               <h2 className="text-lg font-bold text-slate-900 mb-3 flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-[#0C59D4]"></span>
+                <span className="w-2 h-2 rounded-full bg-[#2120EA]"></span>
                 B. License to Access & Prohibited Activities
               </h2>
               <div className="space-y-3 text-sm text-slate-600 leading-relaxed">
@@ -135,7 +135,7 @@ export default function TermsAndConditionsPage() {
             {/* C. Member Conduct */}
             <section id="conduct" className="bg-white rounded-2xl border border-slate-200/90 p-6 sm:p-7 shadow-xs scroll-mt-24">
               <h2 className="text-lg font-bold text-slate-900 mb-3 flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-[#0C59D4]"></span>
+                <span className="w-2 h-2 rounded-full bg-[#2120EA]"></span>
                 C. Member Conduct & Content Standards
               </h2>
               <div className="space-y-3 text-sm text-slate-600 leading-relaxed">
@@ -151,7 +151,7 @@ export default function TermsAndConditionsPage() {
             {/* D. Rules for Service Providers */}
             <section id="providers" className="bg-white rounded-2xl border border-slate-200/90 p-6 sm:p-7 shadow-xs scroll-mt-24">
               <div className="flex items-center gap-2 mb-3">
-                <Users className="w-5 h-5 text-[#0C59D4]" />
+                <Users className="w-5 h-5 text-[#2120EA]" />
                 <h2 className="text-lg font-bold text-slate-900">
                   D. Rules for Service Providers (Mistris, Workers & Tradespeople)
                 </h2>
@@ -200,7 +200,7 @@ export default function TermsAndConditionsPage() {
             {/* E. Rules for Service Seekers */}
             <section id="seekers" className="bg-white rounded-2xl border border-slate-200/90 p-6 sm:p-7 shadow-xs scroll-mt-24">
               <div className="flex items-center gap-2 mb-3">
-                <Briefcase className="w-5 h-5 text-[#0C59D4]" />
+                <Briefcase className="w-5 h-5 text-[#2120EA]" />
                 <h2 className="text-lg font-bold text-slate-900">
                   E. Rules for Service Seekers (Builders, Contractors & Clients)
                 </h2>
@@ -221,7 +221,7 @@ export default function TermsAndConditionsPage() {
             {/* F. Intellectual Property */}
             <section id="ip" className="bg-white rounded-2xl border border-slate-200/90 p-6 sm:p-7 shadow-xs scroll-mt-24">
               <h2 className="text-lg font-bold text-slate-900 mb-3 flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-[#0C59D4]"></span>
+                <span className="w-2 h-2 rounded-full bg-[#2120EA]"></span>
                 F. Intellectual Property & Brand Rights
               </h2>
               <div className="space-y-3 text-sm text-slate-600 leading-relaxed">
@@ -237,7 +237,7 @@ export default function TermsAndConditionsPage() {
             {/* G. Taxation */}
             <section id="taxation" className="bg-white rounded-2xl border border-slate-200/90 p-6 sm:p-7 shadow-xs scroll-mt-24">
               <h2 className="text-lg font-bold text-slate-900 mb-3 flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-[#0C59D4]"></span>
+                <span className="w-2 h-2 rounded-full bg-[#2120EA]"></span>
                 G. Taxation & Statutory Invoicing
               </h2>
               <div className="space-y-3 text-sm text-slate-600 leading-relaxed">
@@ -250,7 +250,7 @@ export default function TermsAndConditionsPage() {
             {/* H. Dispute Resolution */}
             <section id="disputes" className="bg-white rounded-2xl border border-slate-200/90 p-6 sm:p-7 shadow-xs scroll-mt-24">
               <div className="flex items-center gap-2 mb-3">
-                <Gavel className="w-5 h-5 text-[#0C59D4]" />
+                <Gavel className="w-5 h-5 text-[#2120EA]" />
                 <h2 className="text-lg font-bold text-slate-900">
                   H. Governing Law & Dispute Resolution
                 </h2>
@@ -271,7 +271,7 @@ export default function TermsAndConditionsPage() {
             {/* I. Limitation of Liability */}
             <section id="liability" className="bg-white rounded-2xl border border-slate-200/90 p-6 sm:p-7 shadow-xs scroll-mt-24">
               <h2 className="text-lg font-bold text-slate-900 mb-3 flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-[#0C59D4]"></span>
+                <span className="w-2 h-2 rounded-full bg-[#2120EA]"></span>
                 I. Limitation of Platform Liability
               </h2>
               <div className="space-y-3 text-sm text-slate-600 leading-relaxed">
@@ -287,7 +287,7 @@ export default function TermsAndConditionsPage() {
             {/* J. Contact & Notice */}
             <section id="general" className="bg-white rounded-2xl border border-slate-200/90 p-6 sm:p-7 shadow-xs scroll-mt-24">
               <h2 className="text-lg font-bold text-slate-900 mb-3 flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-[#0C59D4]"></span>
+                <span className="w-2 h-2 rounded-full bg-[#2120EA]"></span>
                 J. Official Notice & Grievance Officer
               </h2>
               <div className="space-y-3 text-sm text-slate-600 leading-relaxed">
@@ -298,7 +298,7 @@ export default function TermsAndConditionsPage() {
                   <div><strong>Attn:</strong> Legal & Grievance Department</div>
                   <div><strong>Entity:</strong> Gaudrika Digital Labour Chowk (OPC) Private Limited</div>
                   <div><strong>Address:</strong> 1st Floor, Software Technology Park of India, Sector 29, Noida - 201301 (U.P.)</div>
-                  <div><strong>Email:</strong> <a href="mailto:info@digitallabourchowk.com" className="text-[#0C59D4] underline font-semibold">info@digitallabourchowk.com</a></div>
+                  <div><strong>Email:</strong> <a href="mailto:info@digitallabourchowk.com" className="text-[#2120EA] underline font-semibold">info@digitallabourchowk.com</a></div>
                 </div>
               </div>
             </section>

@@ -1,89 +1,82 @@
-# Digital Labour Chowk (DLC) V2 — Design System & Style Guide
+# Digital Labour Chowk (DLC) V2 — Visual Identity & Design System (`Design.md`)
+
+**Source of Truth**: Manager-approved *DLC Social Media Visual Identity System* & *600-Family Color Scale*  
+**Status**: Enforced across `app/layout.tsx`, `app/globals.css`, `tailwind.config.ts`, and `app/**` + `components/**`.
 
 ---
 
-## 1. Color Palette & Theme Tokens
+## 1. Brand Palette & 600-Family Color System
 
-The DLC design language blends trust, authority, and modern digital construction efficiency. The primary brand anchor is **DLC Signature Blue (`#0C59D4`)**.
+The DLC V2 visual identity is anchored by **Primary 600 (`#2120EA`)**, paired with crisp **Base White (`#FFFFFF`)**, **Light 600 (`#F1F4F9`)**, **Dark 600 (`#1E1926`)**, **Muted 600 (`#78787C`)**, **Supporting Black (`#00000A`)**, and semantic **600-family** highlights.
 
-```
-  ┌───────────────────────────────────────────────────────────────┐
-  │  DLC Signature Blue: #0C59D4   (Primary Action & Accent)       │
-  │  DLC Deep Navy:      #0947AD   (Hover & Active States)        │
-  │  Slate Dark:         #0F172A   (Headings & High-Contrast Text) │
-  │  Slate Body:         #1E293B   (Body Text & Menu Items)       │
-  │  Border Gray:        #E5E7EB   (Horizontal Dividers & Cards)  │
-  │  Surface Pure:       #FFFFFF   (Clean Backgrounds & Cards)    │
-  └───────────────────────────────────────────────────────────────┘
-```
+### 1.1 Approved 600-Family Token Matrix
 
-### 1.1 Brand Palette
-| Token Name | Hex Code | Tailwind Equivalent | Usage |
-| :--- | :--- | :--- | :--- |
-| **Primary Brand Blue** | `#0C59D4` | `bg-[#0C59D4]` / `text-[#0C59D4]` | Logos, primary CTA buttons, active links, 3px dropdown top borders, column headers |
-| **Primary Blue Hover** | `#0947AD` | `hover:bg-[#0947AD]` | Button hover states, active transitions |
-| **Secondary Tint Blue**| `#EFF6FF` | `bg-blue-50` / `border-blue-100` | Subtle badge backgrounds, hover card pills |
-| **Dark Navy / Slate** | `#0F172A` | `text-slate-900` / `bg-slate-900` | Section headings, dark signature quote cards |
-| **Body Charcoal** | `#1E293B` | `text-slate-800` | Primary navigation links, dropdown menu items |
-| **Muted Slate** | `#64748B` | `text-slate-500` | Subtitles, helper text, utility links |
-| **Light Divider Gray** | `#E5E7EB` | `border-gray-200` | Dropdown horizontal row dividers, table borders |
-| **Surface White** | `#FFFFFF` | `bg-white` | Main containers, dropdown popups, cards |
+| Semantic Token | Family Step | Hex Code | Contrast Grade | CSS Variable | Approved Usage |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Base White** | Base | `#FFFFFF` | `AAA` (vs Dark/Primary) | `--dlc-white` | Main page backgrounds, cards, light headers, high-whitespace rhythm |
+| **Supporting Black** | Support | `#00000A` | `AAA` | `--dlc-black` | Maximum-contrast copy, print/monochrome brand marks |
+| **Primary** | **Primary 600** | `#2120EA` | `AAA` | `--dlc-primary` | Brand anchor, primary CTAs, active nav states, dropdown 3px top accents, statistics |
+| **Primary Hover** *(step)* | Primary 700 | `#1A1ABB` | `AAA` | `--dlc-primary-hover` | Button `:hover` / focus-visible darkened interaction step |
+| **Primary Deep** *(step)* | Primary 800 | `#14138C` | `AAA` | `--dlc-primary-dark` | Deep hero/banner blue surfaces and active borders |
+| **Light** | **Light 600** | `#F1F4F9` | `AAA` (with `#1E1926`) | `--dlc-light` | Subtle container backgrounds, table headers, hover fills, soft pills |
+| **Muted** | **Muted 600** | `#78787C` | `AAA` (on dark) / `AA+` (on white) | `--dlc-muted` | Long-form descriptions, secondary subtitles, metadata captions |
+| **Dark** | **Dark 600** | `#1E1926` | `AAA` | `--dlc-dark` | Primary headlines, dark architectural sections, footer/hero dark panels |
+| **Info** | **Info 600** | `#00A2FF` | `APCA 58` (bright accent) | `--dlc-info` | Informational badges, live telemetry highlights, interactive accents |
+| **Danger** | **Danger 600** | `#FF0008` | `AA` | `--dlc-danger` | Alerts, error messages, urgent notices, validation feedback |
+| **Warning** | **Warning 600** | `#FFBB3D` | `AA` (with Dark `#1E1926` text) | `--dlc-warning` | Star ratings, secondary emphasis, caution notices |
+| **Success** | **Success 600** | `#00CA98` | `AA` (with Dark `#1E1926` text) | `--dlc-success` | Verified checkmarks, 0% commission indicators, growth stats |
+| **Secondary** | **Secondary 600** | `#FF0076` | `AA` | `--dlc-secondary` | High-energy campaign highlights, featured callout accents |
 
-### 1.2 Functional Accents
-* **Success / Verified**: `#10B981` (Emerald 500) — Used for 0% commission badges, active verification, and safety tags.
-* **Warning / Star Ratings**: `#F59E0B` (Amber 500) — Used for 4.5★ app ratings and recognition medals.
-* **Urgent / Fast Dispatch**: `#EF4444` (Red 500) — Used for the "2-Hr Dispatch" tag.
+> [!IMPORTANT]
+> **WCAG Contrast Rule for Bright 600 Accents**: `#00A2FF` (`Info 600`), `#FFBB3D` (`Warning 600`), and `#00CA98` (`Success 600`) carry high luminance. Avoid placing `#FFFFFF` text on `#FFBB3D` or `#00CA98` backgrounds; pair them with **Dark 600 (`#1E1926`) / Black (`#00000A`)** text or use tinted light pills (`bg-[#00CA98]/15 text-[#1E1926]`) with `#00CA98` icons/accents.
 
 ---
 
-## 2. Typography & Hierarchy
+## 2. Typography System (`Poppins` + `Roboto`)
 
-### 2.1 Font Family
-* **Primary Sans-Serif**: Modern clean geometric sans-serif (Inter / System UI font stack: `-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif`).
+DLC uses a clean dual-typeface system: **Poppins leads, Roboto supports**.
 
-### 2.2 Typographic Hierarchy
-| Style | Size | Weight | Tracking & Case | Usage |
+### 2.1 Typeface Assignment
+
+| Role | Font Family | CSS Variable / Tailwind Class | Weights Loaded | Elements Covered |
 | :--- | :--- | :--- | :--- | :--- |
-| **Display Heading** | `28px – 44px` | Black (`font-black`) | `tracking-tight` | Hero headlines, primary section titles |
-| **Section Heading** | `20px – 28px` | ExtraBold (`font-extrabold`) | `tracking-normal` | Popular searches, Curtain cards, App CTA |
-| **Nav Primary Links**| `13.5px` | Bold (`font-bold`) | `tracking-wider uppercase` | Header top-level links (`ABOUT US`, `HIRE MANPOWER`) |
-| **Mega Menu Headers** | `16px – 17px` | Bold (`font-bold`) | `tracking-tight` (Title Case) | Column titles in mega dropdowns (e.g. `Civil & Finishing Trades`) |
-| **Dropdown Items** | `14.5px – 15px`| Medium / Normal (`font-medium`) | Normal (Title Case) | Submenu row links (e.g. `Our History`, `Masons & Bricklayers`) |
-| **Body Text** | `14px – 16px` | Normal (`font-normal`) | Normal | Descriptive paragraphs, review content |
-| **Sub-labels & Badges**| `10px – 12px` | Bold / Black (`font-bold`) | `uppercase tracking-wider` | Metric labels, status pills, category tags |
+| **Headlines, Stats & CTAs** | **Poppins** | `--font-poppins` / `font-heading` (`font-display`) | `500`, `600`, `700`, `800` | `h1`–`h6`, campaign headlines, subheadings, KPI numbers & stats (`.tabular-nums`), action CTA buttons (`button`), section eyebrows |
+| **Descriptions, Body & UI Data** | **Roboto** | `--font-roboto` / `font-sans` | `400`, `500`, `700` | `body` default, descriptive paragraphs (`p`), list items (`li`), data tables (`th`/`td`), form labels/inputs, meta captions |
+
+*(Engineering Reconciliation Note: Within the manager's PDF, Page 1 & the primary creative specification assign CTAs to **Poppins**, whereas two summary tables mention **Roboto** for CTAs. To preserve brand consistency across the web UI, web buttons/CTAs enforce **Poppins SemiBold (`600`)** alongside headings and stats, while all descriptions, tables, and form inputs use **Roboto**.)*
+
+### 2.2 Responsive Web Scale (Adapted from `1080px` Brand Creative Spec)
+
+| Element | Creative Spec (`1080px`) | Web Responsive Tailwind Scale | Font | Weight |
+| :--- | :--- | :--- | :--- | :--- |
+| **Main Heading (`H1`)** | `70px`, `1.1x` | `text-3xl sm:text-5xl lg:text-[56px]` (`leading-[1.1]`) | **Poppins** | Bold / ExtraBold (`700–800`) |
+| **Subheading (`H2/H3`)** | `30px`, `1.25x` | `text-xl sm:text-2xl lg:text-[30px]` (`leading-[1.25]`) | **Poppins** | SemiBold / Bold (`600–700`) |
+| **Key Numbers / Stats** | `50–65px` | `text-3xl sm:text-5xl` (`tabular-nums`) | **Poppins** | Bold (`700–800`) |
+| **Call to Action (CTA)** | `20–24px`, `1.2x` | `text-sm sm:text-base` | **Poppins** | SemiBold (`600–700`) |
+| **Normal Body / Descriptions** | `25px`, `1.4x` | `text-base sm:text-[17px]` (`leading-relaxed`) | **Roboto** | Regular (`400`) |
+| **Bullet Pointers / Tables / Inputs** | `18px`, `1.35x` | `text-sm sm:text-[15px]` | **Roboto** | Regular / Medium (`400–500`) |
 
 ---
 
-## 3. Navigation & Dropdown UI Specification
+## 3. Logo Usage & Clear Space Standards
 
-The navigation system strictly adheres to the editorial corporate aesthetic provided in user design references:
-
-### 3.1 Single-Column Dropdown (Image 1 Style)
-* **Applied to**: `ABOUT US` and `RESOURCES`.
-* **Width**: Fixed `w-72` (288px).
-* **Top Accent**: Crisp `3px solid #0C59D4` line (`border-t-[3px] border-t-[#0C59D4]`).
-* **Container**: Pure white background with soft drop shadow (`shadow-xl`) and subtle border (`border-x border-b border-gray-100`).
-* **Rows**: Each item is styled with `py-3.5 text-[15px] text-slate-800 hover:text-[#0C59D4] border-b border-gray-200 transition-colors`.
-* **Dividers**: Clean horizontal divider line (`border-b border-gray-200`) under every row with consistent side padding (`px-6`).
-
-### 3.2 Multi-Column Mega Menu (Image 2 Style)
-* **Applied to**: `HIRE MANPOWER` (3 columns) and `FOR WORKERS` (2 columns).
-* **Width**: `w-[820px]` (3 cols) and `w-[600px]` (2 cols).
-* **Top Accent**: Full-width `3px solid #0C59D4` line along the top of the dropdown card.
-* **Column Titles**: Prominent `text-[17px] font-bold text-[#0C59D4] mb-3` in Title Case.
-* **Row Items**: Individual links rendered with `py-3 text-[14.5px] text-slate-800 hover:text-[#0C59D4] border-b border-gray-200 transition-colors`.
-* **Prohibited**: Bulky icon boxes, colored background chips, and multi-line paragraph descriptions are strictly excluded from dropdown menus.
+Always preserve at least **`1×` height of the DLC symbol** as minimum clear space on all four sides:
+- **Blue with ™ (`#2120EA`)**: Primary variation on `#FFFFFF` or `#F1F4F9` light backgrounds.
+- **White with ™ (`#FFFFFF`)**: Primary variation on Dark (`#1E1926` / `#00000A`) or Primary Blue (`#2120EA` / `#14138C`) overlays.
+- **Black with ™ (`#00000A`)**: Secondary variation for monochrome, grayscale print, or high-contrast documents.
 
 ---
 
-## 4. Elevation, Radii & Layout Rhythm
+## 4. Imagery & Iconography Standards
 
-* **Card Elevation**:
-  * Default Cards: `shadow-sm hover:shadow-md transition-shadow`
-  * Mega Menus: `shadow-xl border-x border-b border-gray-100`
-  * Modal Lightbox: `shadow-2xl ring-1 ring-black/10`
-* **Border Radii**:
-  * Action Buttons: `rounded-lg` (8px)
-  * Interactive Cards: `rounded-xl` (12px) to `rounded-2xl` (16px)
-  * Stat Badges: `rounded-full`
-* **Container Max Width**: `max-w-7xl` (1280px) centered with responsive padding (`px-4 sm:px-8 lg:px-12`).
+- **Authentic Real-World Photography Only**: Showcase real construction sites, real civil teams, real skilled tradesmen at work, and inclusive workforce environments.
+- **Strict Prohibitions**: Avoid 3D cartoon renders, stylized cartoon worker characters, or synthetic AI workforce scenes in new photography slots.
+- **Iconography**: Flat 2D monoline stroke icons with uniform geometric stroke (`strokeWidth={1.5}`–`2.0`), colored `#2120EA` (Primary 600), `#1E1926` (Dark 600), or semantic 600-series accents on clean white/light (`#F1F4F9`) containers.
+
+---
+
+## 5. Layout, Elevation & Borders
+
+- **Container Max Width**: `max-w-7xl` (`1280px`) centered with `px-4 sm:px-8 lg:px-12`.
+- **Nav Top Accent Border**: `border-t-[3px] border-t-[#2120EA]` on dropdown containers; surface `#FFFFFF` with subtle `#F1F4F9` hover rows.
+- **Border Radii**: Buttons `rounded-lg` / `rounded-full` pill CTAs; feature cards `rounded-xl`–`rounded-2xl`; stat badges `rounded-full`.

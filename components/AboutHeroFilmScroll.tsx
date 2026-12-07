@@ -437,13 +437,13 @@ export default function AboutHeroFilmScroll() {
                 opacity: scene1TextOpacity,
               }}
             >
-              <div className="inline-flex items-center gap-1 sm:gap-2 px-2 sm:px-3.5 py-0.5 sm:py-1 rounded-full bg-white/95 backdrop-blur-md border border-blue-200/80 text-[#0C59D4] text-[8px] sm:text-xs font-black uppercase tracking-wider mb-1 sm:mb-3.5 shadow-sm w-fit">
-                <Sparkles className="w-2.5 h-2.5 sm:w-3.5 sm:h-3.5 text-[#0C59D4]" />
+              <div className="inline-flex items-center gap-1 sm:gap-2 px-2 sm:px-3.5 py-0.5 sm:py-1 rounded-full bg-white/95 backdrop-blur-md border border-blue-200/80 text-[#2120EA] text-[8px] sm:text-xs font-black uppercase tracking-wider mb-1 sm:mb-3.5 shadow-sm w-fit">
+                <Sparkles className="w-2.5 h-2.5 sm:w-3.5 sm:h-3.5 text-[#2120EA]" />
                 <span>One Nation • One Labour Chowk</span>
               </div>
 
               <h1 className="text-base sm:text-5xl lg:text-7xl font-black text-slate-900 tracking-tight leading-[1.08] mb-0.5 sm:mb-3 drop-shadow-sm">
-                Digital Labour <span className="text-[#0C59D4]">Chowk</span>
+                Digital Labour <span className="text-[#2120EA]">Chowk</span>
               </h1>
 
               {/* Short Single Punchline */}
@@ -451,7 +451,7 @@ export default function AboutHeroFilmScroll() {
                 India&apos;s 1st Digital Construction Workforce Platform.
               </p>
 
-              <div className="mt-1.5 sm:mt-6 inline-flex items-center gap-1 sm:gap-2 text-[8px] sm:text-xs font-bold text-[#0C59D4] bg-white/95 backdrop-blur-sm px-2 sm:px-4 py-0.5 sm:py-2 rounded-md sm:rounded-xl border border-blue-200 shadow-sm w-fit">
+              <div className="mt-1.5 sm:mt-6 inline-flex items-center gap-1 sm:gap-2 text-[8px] sm:text-xs font-bold text-[#2120EA] bg-white/95 backdrop-blur-sm px-2 sm:px-4 py-0.5 sm:py-2 rounded-md sm:rounded-xl border border-blue-200 shadow-sm w-fit">
                 <span>Scroll down to explore</span>
                 <ChevronDown className="w-3 h-3 sm:w-3.5 sm:h-3.5 animate-bounce" />
               </div>
@@ -485,7 +485,7 @@ export default function AboutHeroFilmScroll() {
                     href="https://play.google.com/store/apps"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 sm:gap-1.5 px-3 sm:px-4 py-1.5 sm:py-2 rounded-lg sm:rounded-xl bg-[#0C59D4] hover:bg-blue-700 text-white font-bold text-[10px] sm:text-[11px] uppercase tracking-wider shadow-sm transition-all active:scale-95"
+                    className="inline-flex items-center gap-1 sm:gap-1.5 px-3 sm:px-4 py-1.5 sm:py-2 rounded-lg sm:rounded-xl bg-[#2120EA] hover:bg-blue-700 text-white font-bold text-[10px] sm:text-[11px] uppercase tracking-wider shadow-sm transition-all active:scale-95"
                   >
                     <Download className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
                     <span>GET APP</span>
@@ -545,7 +545,7 @@ export default function AboutHeroFilmScroll() {
               <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
               DLC Platform Scale
             </span>
-            <span className="text-[9px] font-bold text-[#0C59D4] bg-blue-50 px-2 py-0.5 rounded-full border border-blue-100 uppercase tracking-wider">
+            <span className="text-[9px] font-bold text-[#2120EA] bg-blue-50 px-2 py-0.5 rounded-full border border-blue-100 uppercase tracking-wider">
               Live Network
             </span>
           </div>
@@ -560,10 +560,10 @@ export default function AboutHeroFilmScroll() {
                   className="flex flex-col justify-between bg-gradient-to-br from-slate-50 to-blue-50/40 rounded-2xl p-3.5 border border-blue-100/80 shadow-xs h-full"
                 >
                   <div className="flex items-center justify-between">
-                    <span className="text-3xl font-black text-[#0C59D4] tracking-tight leading-none">
+                    <span className="text-3xl font-black text-[#2120EA] tracking-tight leading-none">
                       {s.value}
                     </span>
-                    <div className="w-7 h-7 rounded-xl bg-blue-100/80 flex items-center justify-center text-[#0C59D4] shrink-0">
+                    <div className="w-7 h-7 rounded-xl bg-blue-100/80 flex items-center justify-center text-[#2120EA] shrink-0">
                       <IconComp className="w-4 h-4" />
                     </div>
                   </div>
@@ -582,13 +582,13 @@ export default function AboutHeroFilmScroll() {
 
           {/* Trust Highlights & Scroll Prompt */}
           <div className="pt-2 border-t border-slate-100 flex items-center justify-between text-[10px] text-slate-500 font-medium shrink-0">
-            <div className="flex items-center gap-1 text-[#0C59D4] font-bold">
+            <div className="flex items-center gap-1 text-[#2120EA] font-bold">
               <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
               <span>0% Fee • Aadhaar KYC Verified</span>
             </div>
             <div className="flex items-center gap-1 font-bold text-slate-400">
               <span>Scroll down</span>
-              <ChevronDown className="w-3.5 h-3.5 animate-bounce text-[#0C59D4]" />
+              <ChevronDown className="w-3.5 h-3.5 animate-bounce text-[#2120EA]" />
             </div>
           </div>
         </div>

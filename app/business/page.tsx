@@ -324,7 +324,7 @@ export default function BusinessPage() {
             <div className="flex flex-wrap items-center gap-4 mb-10">
               <a
                 href={PORTAL_ORDER_URL}
-                className="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-xl bg-[#0C59D4] hover:bg-blue-500 text-white font-bold text-sm sm:text-base shadow-lg shadow-blue-600/25 transition-all"
+                className="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-xl bg-[#2120EA] hover:bg-[#1A1ABB] text-white font-heading font-bold text-sm sm:text-base shadow-lg shadow-[#2120EA]/25 transition-all"
               >
                 <span>Place Worker Order</span>
                 <ArrowRight className="w-4 h-4" />
@@ -332,9 +332,9 @@ export default function BusinessPage() {
 
               <a
                 href="#estimator-pricing"
-                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/20 text-white font-semibold text-sm sm:text-base transition-colors"
+                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/20 text-white font-heading font-semibold text-sm sm:text-base transition-colors"
               >
-                <Calculator className="w-4 h-4 text-amber-300" />
+                <Calculator className="w-4 h-4 text-[#FFBB3D]" />
                 <span>Quick Cost Estimate</span>
               </a>
             </div>
@@ -373,7 +373,7 @@ export default function BusinessPage() {
               <div className="absolute bottom-0 left-0 w-[86%] sm:w-[360px] bg-white text-slate-900 rounded-2xl p-5 shadow-2xl border border-slate-200/90">
                 <div className="flex items-center justify-between pb-3 mb-3 border-b border-slate-100">
                   <div>
-                    <span className="text-[10px] font-bold uppercase tracking-widest text-[#0C59D4]">
+                    <span className="text-[10px] font-bold uppercase tracking-widest text-[#2120EA]">
                       Live Order Queue
                     </span>
                     <h3 className="text-sm font-black text-slate-900">Delhi NCR · Commercial EPC</h3>
@@ -388,7 +388,7 @@ export default function BusinessPage() {
                 <div className="flex items-center justify-between gap-4 mb-3">
                   <div className="space-y-1 text-xs">
                     <div className="flex items-center gap-2 font-semibold text-slate-800">
-                      <span className="w-2 h-2 rounded-full bg-[#0C59D4]" />
+                      <span className="w-2 h-2 rounded-full bg-[#2120EA]" />
                       <span>25 Civil Masons &middot; 15 Helpers</span>
                     </div>
                     <div className="text-[11px] text-slate-500">
@@ -399,7 +399,7 @@ export default function BusinessPage() {
                     <path
                       d="M2 28 C16 26, 22 18, 36 19 C48 20, 56 8, 70 9 L86 4"
                       fill="none"
-                      stroke="#0C59D4"
+                      stroke="#2120EA"
                       strokeWidth="2.5"
                       strokeLinecap="round"
                     />
@@ -409,7 +409,7 @@ export default function BusinessPage() {
 
                 <a
                   href={PORTAL_ORDER_URL}
-                  className="w-full py-2.5 px-4 rounded-xl bg-slate-900 hover:bg-[#0C59D4] text-white text-xs font-bold flex items-center justify-between transition-colors"
+                  className="w-full py-2.5 px-4 rounded-xl bg-slate-900 hover:bg-[#2120EA] text-white text-xs font-bold flex items-center justify-between transition-colors"
                 >
                   <span>Open Order Dashboard</span>
                   <ArrowRight className="w-3.5 h-3.5" />
@@ -450,7 +450,7 @@ export default function BusinessPage() {
 
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
             <div>
-              <span className="text-xs font-black tracking-widest uppercase text-[#0C59D4]">
+              <span className="text-xs font-black tracking-widest uppercase text-[#2120EA]">
                 Site Operational Benchmarks
               </span>
               <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black tracking-tight text-slate-900 mt-1">
@@ -497,21 +497,21 @@ export default function BusinessPage() {
                 {/* DLC Fast Curve (Blue) */}
                 <path
                   d="M10 95 C 40 94, 55 86, 95 85 C 155 84, 215 83, 290 82 L 290 95 L 10 95 Z"
-                  fill="#0C59D4"
+                  fill="#2120EA"
                   fillOpacity="0.12"
                 />
                 <path
                   d="M10 95 C 40 94, 55 86, 95 85 C 155 84, 215 83, 290 82"
                   fill="none"
-                  stroke="#0C59D4"
+                  stroke="#2120EA"
                   strokeWidth="3"
                   strokeLinecap="round"
                 />
-                <circle cx="290" cy="82" r="4" fill="#0C59D4" />
+                <circle cx="290" cy="82" r="4" fill="#2120EA" />
                 <text x="198" y="15" fontSize="9.5" fill="#64748b" fontWeight="600">
                   Manual (5–7d)
                 </text>
-                <text x="206" y="75" fontSize="9.5" fill="#0C59D4" fontWeight="700">
+                <text x="206" y="75" fontSize="9.5" fill="#2120EA" fontWeight="700">
                   DLC (2 Hrs)
                 </text>
               </svg>
@@ -524,7 +524,7 @@ export default function BusinessPage() {
                   <span className="text-xs font-bold uppercase tracking-wider text-slate-500">
                     Trade Pool Mix
                   </span>
-                  <span className="px-2.5 py-0.5 rounded-full bg-blue-50 text-[#0C59D4] text-xs font-bold">
+                  <span className="px-2.5 py-0.5 rounded-full bg-blue-50 text-[#2120EA] text-xs font-bold">
                     3,50,000+ Pool
                   </span>
                 </div>
@@ -536,7 +536,7 @@ export default function BusinessPage() {
 
               <div className="space-y-3">
                 {[
-                  { name: "Civil Masons & Plasterers", share: "34%", width: "w-[85%]", color: "bg-[#0C59D4]" },
+                  { name: "Civil Masons & Plasterers", share: "34%", width: "w-[85%]", color: "bg-[#2120EA]" },
                   { name: "Helpers & Shuttering Crew", share: "28%", width: "w-[72%]", color: "bg-blue-500" },
                   { name: "MEP (Electricians / Plumbers)", share: "22%", width: "w-[58%]", color: "bg-indigo-500" },
                   { name: "Welders, Fitters & Painters", share: "16%", width: "w-[44%]", color: "bg-slate-700" },
@@ -579,7 +579,7 @@ export default function BusinessPage() {
                     cy="55"
                     r="44"
                     fill="none"
-                    stroke="#0C59D4"
+                    stroke="#2120EA"
                     strokeWidth="11"
                     strokeLinecap="round"
                     strokeDasharray="276"
@@ -633,7 +633,7 @@ export default function BusinessPage() {
 
         <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12">
           <div className="max-w-2xl mb-10">
-            <span className="text-xs font-black tracking-widest uppercase text-[#0C59D4]">
+            <span className="text-xs font-black tracking-widest uppercase text-[#2120EA]">
               Tailored By Business Role
             </span>
             <h2 className="text-2xl sm:text-4xl font-black tracking-tight text-slate-900 mt-1.5">
@@ -659,7 +659,7 @@ export default function BusinessPage() {
                   onClick={() => selectSegment(seg.id)}
                   className={`relative shrink-0 px-4 py-3.5 text-sm font-bold transition-colors whitespace-nowrap ${
                     selected
-                      ? "text-[#0C59D4] after:content-[''] after:absolute after:inset-x-0 after:bottom-0 after:h-[3px] after:bg-[#0C59D4]"
+                      ? "text-[#2120EA] after:content-[''] after:absolute after:inset-x-0 after:bottom-0 after:h-[3px] after:bg-[#2120EA]"
                       : "text-slate-600 hover:text-slate-900"
                   }`}
                 >
@@ -677,7 +677,7 @@ export default function BusinessPage() {
           >
             {/* Left Details — Minimal Copy */}
             <div className="lg:col-span-6">
-              <span className="inline-block text-xs font-bold uppercase tracking-widest text-[#0C59D4] mb-3">
+              <span className="inline-block text-xs font-bold uppercase tracking-widest text-[#2120EA] mb-3">
                 {activeSegment.roleTag}
               </span>
 
@@ -701,7 +701,7 @@ export default function BusinessPage() {
               <div className="flex flex-wrap items-center gap-4">
                 <a
                   href={PORTAL_ORDER_URL}
-                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-slate-900 hover:bg-[#0C59D4] text-white text-sm font-bold transition-colors shadow-xs"
+                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-slate-900 hover:bg-[#2120EA] text-white text-sm font-bold transition-colors shadow-xs"
                 >
                   <span>Place Order for {activeSegment.shortLabel}</span>
                   <ArrowRight className="w-4 h-4" />
@@ -709,7 +709,7 @@ export default function BusinessPage() {
 
                 <Link
                   href="/contact"
-                  className="text-sm font-bold text-[#0C59D4] hover:underline inline-flex items-center gap-1"
+                  className="text-sm font-bold text-[#2120EA] hover:underline inline-flex items-center gap-1"
                 >
                   <span>Request Enterprise SLA</span>
                   <ExternalLink className="w-3.5 h-3.5" />
@@ -746,7 +746,7 @@ export default function BusinessPage() {
                         </span>
                         <div className="w-full h-16 rounded-md bg-white/10 flex items-end overflow-hidden p-1">
                           <div
-                            className="w-full rounded-sm bg-gradient-to-t from-[#0C59D4] to-blue-400 transition-all duration-300"
+                            className="w-full rounded-sm bg-gradient-to-t from-[#2120EA] to-blue-400 transition-all duration-300"
                             style={{ height: `${bar.pct}%` }}
                           />
                         </div>
@@ -772,13 +772,13 @@ export default function BusinessPage() {
                   onClick={() => selectSegment(seg.id)}
                   className={`text-left rounded-2xl p-5 border transition-all flex flex-col justify-between ${
                     isSelected
-                      ? "bg-white border-[#0C59D4] ring-2 ring-blue-600/15 shadow-sm"
+                      ? "bg-white border-[#2120EA] ring-2 ring-blue-600/15 shadow-sm"
                       : "bg-white/80 hover:bg-white border-slate-200"
                   }`}
                 >
                   <div>
                     <div className="flex items-center justify-between mb-2">
-                      <span className="text-[11px] font-bold uppercase tracking-wider text-[#0C59D4]">
+                      <span className="text-[11px] font-bold uppercase tracking-wider text-[#2120EA]">
                         {seg.metricBadge}
                       </span>
                       <span className="text-xs font-black text-slate-900 tabular-nums">
@@ -788,7 +788,7 @@ export default function BusinessPage() {
                     <h4 className="text-base font-bold text-slate-900 mb-1">{seg.shortLabel}</h4>
                     <p className="text-xs text-slate-500 line-clamp-2">{seg.roleTag}</p>
                   </div>
-                  <span className="mt-4 text-xs font-bold text-[#0C59D4] inline-flex items-center gap-1">
+                  <span className="mt-4 text-xs font-bold text-[#2120EA] inline-flex items-center gap-1">
                     <span>Inspect Solution</span>
                     <ArrowRight className="w-3 h-3" />
                   </span>
@@ -871,7 +871,7 @@ export default function BusinessPage() {
       <section id="estimator-pricing" className="scroll-mt-24 py-20 sm:py-24 lg:py-28 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12">
           <div className="max-w-2xl mb-12">
-            <span className="text-xs font-black tracking-widest uppercase text-[#0C59D4]">
+            <span className="text-xs font-black tracking-widest uppercase text-[#2120EA]">
               Transparent Economics
             </span>
             <h2 className="text-2xl sm:text-4xl font-black tracking-tight text-slate-900 mt-1.5">
@@ -919,7 +919,7 @@ export default function BusinessPage() {
                       className={`text-xs font-bold px-2.5 py-1 rounded-full shrink-0 ${
                         plan.highlight
                           ? "bg-blue-500/20 text-blue-300"
-                          : "bg-white border border-slate-200 text-[#0C59D4]"
+                          : "bg-white border border-slate-200 text-[#2120EA]"
                       }`}
                     >
                       {plan.price}
@@ -935,7 +935,7 @@ export default function BusinessPage() {
                   <a
                     href={PORTAL_ORDER_URL}
                     className={`inline-flex items-center gap-1.5 text-xs font-bold ${
-                      plan.highlight ? "text-amber-300 hover:text-amber-200" : "text-[#0C59D4] hover:underline"
+                      plan.highlight ? "text-amber-300 hover:text-amber-200" : "text-[#2120EA] hover:underline"
                     }`}
                   >
                     <span>{plan.cta}</span>
@@ -950,7 +950,7 @@ export default function BusinessPage() {
               <div>
                 <div className="flex items-center justify-between gap-3 mb-6">
                   <div>
-                    <span className="text-[11px] font-bold uppercase tracking-wider text-[#0C59D4]">
+                    <span className="text-[11px] font-bold uppercase tracking-wider text-[#2120EA]">
                       Interactive Estimator
                     </span>
                     <h3 className="text-xl font-black text-slate-900">
@@ -959,7 +959,7 @@ export default function BusinessPage() {
                   </div>
                   <Link
                     href="/cost-estimator"
-                    className="text-xs font-bold text-[#0C59D4] hover:underline shrink-0"
+                    className="text-xs font-bold text-[#2120EA] hover:underline shrink-0"
                   >
                     Full Sq.Ft. Calculator &rarr;
                   </Link>
@@ -976,7 +976,7 @@ export default function BusinessPage() {
                         onClick={() => setSelectedCrew(crew.id)}
                         className={`px-3 py-2.5 rounded-xl text-left border transition-all ${
                           active
-                            ? "bg-[#0C59D4] text-white border-[#0C59D4] shadow-xs"
+                            ? "bg-[#2120EA] text-white border-[#2120EA] shadow-xs"
                             : "bg-white text-slate-700 border-slate-200 hover:border-blue-300"
                         }`}
                       >
@@ -998,7 +998,7 @@ export default function BusinessPage() {
                   <div>
                     <div className="flex justify-between text-xs font-bold text-slate-700 mb-2">
                       <span>Crew Headcount</span>
-                      <span className="text-[#0C59D4] tabular-nums">{workerCount} Workers</span>
+                      <span className="text-[#2120EA] tabular-nums">{workerCount} Workers</span>
                     </div>
                     <input
                       type="range"
@@ -1008,14 +1008,14 @@ export default function BusinessPage() {
                       value={workerCount}
                       onChange={(e) => setWorkerCount(Number(e.target.value))}
                       aria-label="Crew headcount"
-                      className="w-full accent-[#0C59D4] cursor-pointer"
+                      className="w-full accent-[#2120EA] cursor-pointer"
                     />
                   </div>
 
                   <div>
                     <div className="flex justify-between text-xs font-bold text-slate-700 mb-2">
                       <span>Deployment Window</span>
-                      <span className="text-[#0C59D4] tabular-nums">{durationDays} Days</span>
+                      <span className="text-[#2120EA] tabular-nums">{durationDays} Days</span>
                     </div>
                     <div className="flex gap-2">
                       {[15, 30, 60, 90].map((d) => (
@@ -1041,7 +1041,7 @@ export default function BusinessPage() {
                     type="checkbox"
                     checked={includeCompliancePack}
                     onChange={(e) => setIncludeCompliancePack(e.target.checked)}
-                    className="w-4 h-4 rounded accent-[#0C59D4]"
+                    className="w-4 h-4 rounded accent-[#2120EA]"
                   />
                   <span>Include Statutory PF, ESIC &amp; Biometric Compliance Pack (~8.5%)</span>
                 </label>
@@ -1061,7 +1061,7 @@ export default function BusinessPage() {
 
                   <a
                     href={PORTAL_ORDER_URL}
-                    className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#0C59D4] hover:bg-blue-700 text-white text-xs sm:text-sm font-bold transition-colors shrink-0"
+                    className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#2120EA] hover:bg-[#1A1ABB] text-white font-heading text-xs sm:text-sm font-bold transition-colors shrink-0"
                   >
                     <span>Place Order Now</span>
                     <ArrowRight className="w-4 h-4" />
@@ -1071,7 +1071,7 @@ export default function BusinessPage() {
                 {/* Visual Ratio Bar */}
                 <div className="h-2.5 w-full rounded-full bg-slate-100 overflow-hidden flex mb-2.5">
                   <div
-                    className="h-full bg-[#0C59D4] transition-all duration-300"
+                    className="h-full bg-[#2120EA] transition-all duration-300"
                     style={{ width: `${estimate.wageSharePct}%` }}
                   />
                   {includeCompliancePack && (
@@ -1084,7 +1084,7 @@ export default function BusinessPage() {
 
                 <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] font-semibold text-slate-600">
                   <span className="inline-flex items-center gap-1.5">
-                    <span className="w-2 h-2 rounded-full bg-[#0C59D4]" />
+                    <span className="w-2 h-2 rounded-full bg-[#2120EA]" />
                     Direct Worker Wages: {formatINR(estimate.baseWages)}
                   </span>
                   {includeCompliancePack && (
@@ -1122,7 +1122,7 @@ export default function BusinessPage() {
             <div className="relative z-10 flex flex-col sm:flex-row gap-3 shrink-0">
               <a
                 href={PORTAL_ORDER_URL}
-                className="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-xl bg-[#0C59D4] hover:bg-blue-500 text-white font-bold text-sm shadow-lg transition-colors"
+                className="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-xl bg-[#2120EA] hover:bg-[#1A1ABB] text-white font-heading font-bold text-sm shadow-lg transition-colors"
               >
                 <span>Go to Order Portal</span>
                 <ArrowRight className="w-4 h-4" />

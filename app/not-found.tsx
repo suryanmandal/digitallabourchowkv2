@@ -18,7 +18,7 @@ export default function NotFound() {
         {/* 3D CONSTRUCTION 404 ANIMATION */}
         <div className="relative w-full max-w-[540px] sm:max-w-[620px] aspect-[16/9] mb-6 sm:mb-8 transition-transform duration-300 hover:scale-[1.02]">
           <Image
-            src="/general/404.gif"
+            src="/general/404.webp"
             alt="404 - Site Under Construction - Digital Labour Chowk"
             fill
             priority
@@ -48,7 +48,7 @@ export default function NotFound() {
         <div className="flex flex-col sm:flex-row items-center justify-center gap-3.5 w-full max-w-md mx-auto">
           <Link
             href="/"
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-xl bg-[#0C59D4] hover:bg-[#0947AD] text-white font-extrabold text-sm sm:text-base shadow-[0_10px_25px_rgba(12,89,212,0.3)] transition-all hover:scale-105 active:scale-95 group cursor-pointer"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-xl bg-[#2120EA] hover:bg-[#1A1ABB] text-white font-extrabold text-sm sm:text-base shadow-[0_10px_25px_rgba(12,89,212,0.3)] transition-all hover:scale-105 active:scale-95 group cursor-pointer"
           >
             <Home className="w-4 h-4 transition-transform group-hover:-translate-y-0.5" />
             <span>Return to Home Page</span>
@@ -69,7 +69,7 @@ export default function NotFound() {
           <span>Need direct assistance? Call toll-free: </span>
           <a
             href="tel:+917070999175"
-            className="font-bold text-[#0C59D4] hover:underline"
+            className="font-bold text-[#2120EA] hover:underline"
           >
             +91-7070999175
           </a>

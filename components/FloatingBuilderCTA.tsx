@@ -96,12 +96,12 @@ export function BuilderEnquiryCard({
       {/* Header Strip */}
       <div className="flex items-start justify-between gap-2 mb-3">
         <div className="flex items-center gap-2.5">
-          <div className="w-8 h-8 rounded-xl bg-blue-50 border border-blue-200/80 text-[#0C59D4] flex items-center justify-center shrink-0">
-            <HardHat className="w-4 h-4 text-[#0C59D4]" />
+          <div className="w-8 h-8 rounded-xl bg-blue-50 border border-blue-200/80 text-[#2120EA] flex items-center justify-center shrink-0">
+            <HardHat className="w-4 h-4 text-[#2120EA]" />
           </div>
           <div>
             <div className="flex items-center gap-1.5">
-              <span className="text-[10px] font-extrabold uppercase tracking-wider text-[#0C59D4] bg-blue-50 px-2 py-0.5 rounded-full border border-blue-200/60">
+              <span className="text-[10px] font-extrabold uppercase tracking-wider text-[#2120EA] bg-blue-50 px-2 py-0.5 rounded-full border border-blue-200/60">
                 BUILDER &amp; CONTRACTOR DESK
               </span>
               <span className="inline-flex items-center gap-1 text-[9px] font-bold text-emerald-600">
@@ -120,7 +120,7 @@ export function BuilderEnquiryCard({
           <button
             type="button"
             onClick={onClose}
-            className="w-7 h-7 rounded-full hover:bg-slate-100 text-slate-400 hover:text-slate-700 flex items-center justify-center transition-colors cursor-pointer shrink-0 focus-visible:outline-2 focus-visible:outline-[#0C59D4]"
+            className="w-7 h-7 rounded-full hover:bg-slate-100 text-slate-400 hover:text-slate-700 flex items-center justify-center transition-colors cursor-pointer shrink-0 focus-visible:outline-2 focus-visible:outline-[#2120EA]"
             aria-label="Close builder CTA"
           >
             <X className="w-4 h-4" />
@@ -135,13 +135,13 @@ export function BuilderEnquiryCard({
           role="tab"
           aria-selected={activeTab === "form"}
           onClick={() => setActiveTab("form")}
-          className={`flex-1 py-1.5 rounded-lg text-[11px] font-extrabold transition-all cursor-pointer flex items-center justify-center gap-1.5 focus-visible:outline-2 focus-visible:outline-[#0C59D4] ${
+          className={`flex-1 py-1.5 rounded-lg text-[11px] font-extrabold transition-all cursor-pointer flex items-center justify-center gap-1.5 focus-visible:outline-2 focus-visible:outline-[#2120EA] ${
             activeTab === "form"
-              ? "bg-white text-[#0C59D4] shadow-xs"
+              ? "bg-white text-[#2120EA] shadow-xs"
               : "text-slate-600 hover:text-slate-900"
           }`}
         >
-          <Sparkles className="w-3 h-3 text-[#0C59D4]" />
+          <Sparkles className="w-3 h-3 text-[#2120EA]" />
           <span>Instant Site Callback</span>
         </button>
 
@@ -150,9 +150,9 @@ export function BuilderEnquiryCard({
           role="tab"
           aria-selected={activeTab === "app"}
           onClick={() => setActiveTab("app")}
-          className={`flex-1 py-1.5 rounded-lg text-[11px] font-extrabold transition-all cursor-pointer flex items-center justify-center gap-1.5 focus-visible:outline-2 focus-visible:outline-[#0C59D4] ${
+          className={`flex-1 py-1.5 rounded-lg text-[11px] font-extrabold transition-all cursor-pointer flex items-center justify-center gap-1.5 focus-visible:outline-2 focus-visible:outline-[#2120EA] ${
             activeTab === "app"
-              ? "bg-white text-[#0C59D4] shadow-xs"
+              ? "bg-white text-[#2120EA] shadow-xs"
               : "text-slate-600 hover:text-slate-900"
           }`}
         >
@@ -178,7 +178,7 @@ export function BuilderEnquiryCard({
               <div className="pt-2">
                 <a
                   href="tel:+917070999175"
-                  className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0C59D4] hover:underline"
+                  className="inline-flex items-center gap-1.5 text-xs font-bold text-[#2120EA] hover:underline"
                 >
                   <PhoneCall className="w-3.5 h-3.5" />
                   <span>Direct Site Operations: +91-7070999175</span>
@@ -209,9 +209,9 @@ export function BuilderEnquiryCard({
                       key={t}
                       onClick={() => setTrade(t)}
                       aria-pressed={trade === t}
-                      className={`text-[10.5px] font-bold px-2.5 py-1 rounded-lg border transition-all cursor-pointer focus-visible:outline-2 focus-visible:outline-[#0C59D4] ${
+                      className={`text-[10.5px] font-bold px-2.5 py-1 rounded-lg border transition-all cursor-pointer focus-visible:outline-2 focus-visible:outline-[#2120EA] ${
                         trade === t
-                          ? "bg-[#0C59D4] text-white border-[#0C59D4] shadow-xs"
+                          ? "bg-[#2120EA] text-white border-[#2120EA] shadow-xs"
                           : "bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100"
                       }`}
                     >
@@ -233,7 +233,7 @@ export function BuilderEnquiryCard({
                       key={h}
                       onClick={() => setHeadcount(h)}
                       aria-pressed={headcount === h}
-                      className={`text-[10.5px] font-bold py-1 rounded-lg border text-center transition-all cursor-pointer focus-visible:outline-2 focus-visible:outline-[#0C59D4] ${
+                      className={`text-[10.5px] font-bold py-1 rounded-lg border text-center transition-all cursor-pointer focus-visible:outline-2 focus-visible:outline-[#2120EA] ${
                         headcount === h
                           ? "bg-amber-500 text-white border-amber-500 shadow-xs"
                           : "bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100"
@@ -274,7 +274,7 @@ export function BuilderEnquiryCard({
                     aria-describedby={error ? errorId : undefined}
                     placeholder="Enter 10-digit mobile number"
                     maxLength={10}
-                    className="w-full min-h-[42px] pl-11 pr-3 py-2 text-sm sm:text-xs rounded-xl bg-slate-50 border border-slate-200 text-slate-900 placeholder-slate-400 focus:outline-none focus:border-[#0C59D4] focus:bg-white focus-visible:ring-2 focus-visible:ring-[#0C59D4]/20 transition-all font-semibold"
+                    className="w-full min-h-[42px] pl-11 pr-3 py-2 text-sm sm:text-xs rounded-xl bg-slate-50 border border-slate-200 text-slate-900 placeholder-slate-400 focus:outline-none focus:border-[#2120EA] focus:bg-white focus-visible:ring-2 focus-visible:ring-[#2120EA]/20 transition-all font-semibold"
                   />
                 </div>
 
@@ -287,7 +287,7 @@ export function BuilderEnquiryCard({
                     name="city"
                     value={city}
                     onChange={(e) => setCity(e.target.value)}
-                    className="w-full min-h-[42px] px-3 py-2 text-sm sm:text-xs rounded-xl bg-slate-50 border border-slate-200 text-slate-700 focus:outline-none focus:border-[#0C59D4] focus:bg-white transition-all font-semibold"
+                    className="w-full min-h-[42px] px-3 py-2 text-sm sm:text-xs rounded-xl bg-slate-50 border border-slate-200 text-slate-700 focus:outline-none focus:border-[#2120EA] focus:bg-white transition-all font-semibold"
                   >
                     {CITIES.map((c) => (
                       <option key={c} value={c}>
@@ -308,7 +308,7 @@ export function BuilderEnquiryCard({
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="w-full min-h-[44px] py-2.5 px-4 rounded-xl bg-[#0C59D4] hover:bg-[#0947AD] disabled:opacity-70 text-white font-extrabold text-xs uppercase tracking-wider shadow-md shadow-blue-600/30 flex items-center justify-center gap-2 transition-all active:scale-98 cursor-pointer focus-visible:outline-2 focus-visible:outline-[#0C59D4]"
+                className="w-full min-h-[44px] py-2.5 px-4 rounded-xl bg-[#2120EA] hover:bg-[#1A1ABB] disabled:opacity-70 text-white font-extrabold text-xs uppercase tracking-wider shadow-md shadow-blue-600/30 flex items-center justify-center gap-2 transition-all active:scale-98 cursor-pointer focus-visible:outline-2 focus-visible:outline-[#2120EA]"
               >
                 <span>{isSubmitting ? "Dispatching..." : "Request Priority Callback"}</span>
                 <ArrowRight className="w-3.5 h-3.5" />
@@ -345,32 +345,32 @@ export function BuilderEnquiryCard({
                   aria-label="Contractor App QR Code"
                 >
                   <rect width="100" height="100" fill="white" rx="6" />
-                  <rect x="8" y="8" width="26" height="26" rx="3" fill="#0C59D4" />
+                  <rect x="8" y="8" width="26" height="26" rx="3" fill="#2120EA" />
                   <rect x="13" y="13" width="16" height="16" fill="white" rx="1.5" />
-                  <rect x="17" y="17" width="8" height="8" rx="1" fill="#0C59D4" />
+                  <rect x="17" y="17" width="8" height="8" rx="1" fill="#2120EA" />
 
-                  <rect x="66" y="8" width="26" height="26" rx="3" fill="#0C59D4" />
+                  <rect x="66" y="8" width="26" height="26" rx="3" fill="#2120EA" />
                   <rect x="71" y="13" width="16" height="16" fill="white" rx="1.5" />
-                  <rect x="75" y="17" width="8" height="8" rx="1" fill="#0C59D4" />
+                  <rect x="75" y="17" width="8" height="8" rx="1" fill="#2120EA" />
 
-                  <rect x="8" y="66" width="26" height="26" rx="3" fill="#0C59D4" />
+                  <rect x="8" y="66" width="26" height="26" rx="3" fill="#2120EA" />
                   <rect x="13" y="71" width="16" height="16" fill="white" rx="1.5" />
-                  <rect x="17" y="75" width="8" height="8" rx="1" fill="#0C59D4" />
+                  <rect x="17" y="75" width="8" height="8" rx="1" fill="#2120EA" />
 
                   <rect x="38" y="12" width="5" height="5" fill="#1E293B" rx="1" />
                   <rect x="48" y="12" width="5" height="5" fill="#1E293B" rx="1" />
                   <rect x="56" y="12" width="5" height="5" fill="#1E293B" rx="1" />
                   <rect x="38" y="24" width="5" height="5" fill="#1E293B" rx="1" />
-                  <rect x="48" y="24" width="12" height="5" fill="#0C59D4" rx="1" />
+                  <rect x="48" y="24" width="12" height="5" fill="#2120EA" rx="1" />
                   <rect x="38" y="34" width="8" height="8" fill="#1E293B" rx="1" />
                   <rect x="50" y="34" width="10" height="6" fill="#1E293B" rx="1" />
 
                   <rect x="12" y="42" width="6" height="6" fill="#1E293B" rx="1" />
                   <rect x="22" y="42" width="6" height="6" fill="#1E293B" rx="1" />
-                  <rect x="12" y="52" width="8" height="6" fill="#0C59D4" rx="1" />
+                  <rect x="12" y="52" width="8" height="6" fill="#2120EA" rx="1" />
                   <rect x="24" y="52" width="6" height="6" fill="#1E293B" rx="1" />
 
-                  <rect x="40" y="48" width="20" height="20" fill="#0C59D4" rx="3" />
+                  <rect x="40" y="48" width="20" height="20" fill="#2120EA" rx="3" />
                   <circle cx="50" cy="58" r="4" fill="white" />
 
                   <rect x="66" y="42" width="6" height="6" fill="#1E293B" rx="1" />
@@ -383,7 +383,7 @@ export function BuilderEnquiryCard({
                   <rect x="60" y="74" width="6" height="6" fill="#1E293B" rx="1" />
                   <rect x="38" y="84" width="12" height="6" fill="#1E293B" rx="1" />
                   <rect x="54" y="84" width="8" height="6" fill="#1E293B" rx="1" />
-                  <rect x="66" y="84" width="26" height="6" fill="#0C59D4" rx="1" />
+                  <rect x="66" y="84" width="26" height="6" fill="#2120EA" rx="1" />
                 </svg>
               </div>
               <span className="text-[10px] font-bold text-slate-500 mt-1">Scan the QR</span>
@@ -439,7 +439,7 @@ export function BuilderEnquiryCard({
             <button
               type="button"
               onClick={() => setActiveTab("form")}
-              className="text-[11px] font-bold text-[#0C59D4] hover:underline cursor-pointer"
+              className="text-[11px] font-bold text-[#2120EA] hover:underline cursor-pointer"
             >
               ← Back to Callback Form
             </button>
@@ -460,7 +460,7 @@ export default function FloatingBuilderCTA({ defaultOpen = false }: { defaultOpe
         <button
           type="button"
           onClick={() => setIsOpen(true)}
-          className="flex items-center gap-1.5 sm:gap-2 px-3 py-2 sm:px-5 sm:py-3 rounded-full bg-[#0C59D4] hover:bg-[#0947AD] text-white font-extrabold text-xs sm:text-sm shadow-2xl shadow-blue-600/40 border-2 border-white hover:scale-105 active:scale-95 transition-all group cursor-pointer"
+          className="flex items-center gap-1.5 sm:gap-2 px-3 py-2 sm:px-5 sm:py-3 rounded-full bg-[#2120EA] hover:bg-[#1A1ABB] text-white font-extrabold text-xs sm:text-sm shadow-2xl shadow-blue-600/40 border-2 border-white hover:scale-105 active:scale-95 transition-all group cursor-pointer"
           aria-label="Open Builder & Contractor Form"
         >
           <span className="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-emerald-400 animate-pulse" />

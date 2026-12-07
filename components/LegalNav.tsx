@@ -55,7 +55,7 @@ export default function LegalNav() {
     <aside className="w-full lg:w-72 flex-shrink-0 flex flex-col gap-6">
       {/* 1. Legal Documents Switcher */}
       <div className="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-4">
-        <span className="text-[11px] font-black tracking-widest text-[#0C59D4] uppercase px-2 mb-3 block">
+        <span className="text-[11px] font-black tracking-widest text-[#2120EA] uppercase px-2 mb-3 block">
           Legal Documents
         </span>
 
@@ -69,14 +69,14 @@ export default function LegalNav() {
                 href={item.href}
                 className={`flex items-start gap-3 p-3 rounded-xl transition-all ${
                   isActive
-                    ? "bg-blue-50/80 text-[#0C59D4] font-bold border border-blue-200/60 shadow-xs"
+                    ? "bg-blue-50/80 text-[#2120EA] font-bold border border-blue-200/60 shadow-xs"
                     : "text-slate-700 hover:bg-slate-50 hover:text-slate-900 font-medium"
                 }`}
               >
                 <div
                   className={`w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0 transition-colors ${
                     isActive
-                      ? "bg-[#0C59D4] text-white"
+                      ? "bg-[#2120EA] text-white"
                       : "bg-slate-100 text-slate-500 group-hover:text-slate-800"
                   }`}
                 >
@@ -98,7 +98,7 @@ export default function LegalNav() {
 
       {/* 2. Official Corporate Registry Card */}
       <div className="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-5 text-xs text-slate-600">
-        <div className="flex items-center gap-2 mb-3 pb-2 border-b border-slate-100 text-[#0C59D4] font-bold">
+        <div className="flex items-center gap-2 mb-3 pb-2 border-b border-slate-100 text-[#2120EA] font-bold">
           <Building2 className="w-4 h-4" />
           <span>Entity Details</span>
         </div>
@@ -124,14 +124,14 @@ export default function LegalNav() {
         <div className="mt-4 pt-3 border-t border-slate-100 flex flex-col gap-1.5 text-[11px]">
           <a
             href="mailto:info@digitallabourchowk.com"
-            className="flex items-center gap-1.5 text-[#0C59D4] hover:underline font-semibold"
+            className="flex items-center gap-1.5 text-[#2120EA] hover:underline font-semibold"
           >
             <Mail className="w-3.5 h-3.5" />
             <span>info@digitallabourchowk.com</span>
           </a>
           <a
             href="tel:+919654007500"
-            className="flex items-center gap-1.5 text-slate-700 hover:text-[#0C59D4] font-semibold"
+            className="flex items-center gap-1.5 text-slate-700 hover:text-[#2120EA] font-semibold"
           >
             <Phone className="w-3.5 h-3.5 text-slate-400" />
             <span>+91 9654007500</span>

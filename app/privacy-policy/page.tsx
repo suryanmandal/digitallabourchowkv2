@@ -54,7 +54,7 @@ export default function PrivacyPolicyPage() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Breadcrumb */}
         <nav className="flex items-center gap-2 text-xs text-slate-500 mb-6">
-          <Link href="/" className="hover:text-[#0C59D4] transition-colors">
+          <Link href="/" className="hover:text-[#2120EA] transition-colors">
             Home
           </Link>
           <ChevronRight className="w-3 h-3 text-slate-400" />
@@ -67,11 +67,11 @@ export default function PrivacyPolicyPage() {
         <div className="bg-white rounded-2xl border border-slate-200/90 p-6 sm:p-8 mb-8 shadow-xs">
           <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-100 pb-5 mb-5">
             <div className="flex items-center gap-3">
-              <div className="w-12 h-12 rounded-xl bg-blue-50 text-[#0C59D4] flex items-center justify-center font-bold">
+              <div className="w-12 h-12 rounded-xl bg-blue-50 text-[#2120EA] flex items-center justify-center font-bold">
                 <Shield className="w-6 h-6" />
               </div>
               <div>
-                <span className="text-[11px] font-black tracking-widest text-[#0C59D4] uppercase block">
+                <span className="text-[11px] font-black tracking-widest text-[#2120EA] uppercase block">
                   Data Governance & Security
                 </span>
                 <h1 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
@@ -98,7 +98,7 @@ export default function PrivacyPolicyPage() {
             {/* Section 1: Definitions */}
             <section className="bg-white rounded-2xl border border-slate-200/90 p-6 sm:p-7 shadow-xs">
               <h2 className="text-lg font-bold text-slate-900 mb-4 flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-[#0C59D4]"></span>
+                <span className="w-2 h-2 rounded-full bg-[#2120EA]"></span>
                 1. Definitions & Key Terms
               </h2>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
@@ -118,13 +118,13 @@ export default function PrivacyPolicyPage() {
             {/* Section 2: What We Collect */}
             <section className="bg-white rounded-2xl border border-slate-200/90 p-6 sm:p-7 shadow-xs">
               <h2 className="text-lg font-bold text-slate-900 mb-4 flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-[#0C59D4]"></span>
+                <span className="w-2 h-2 rounded-full bg-[#2120EA]"></span>
                 2. Information We Collect
               </h2>
 
               <div className="space-y-3">
                 <div className="p-4 rounded-xl border border-slate-200 bg-slate-50/50 flex items-start gap-3">
-                  <FileKey className="w-5 h-5 text-[#0C59D4] flex-shrink-0 mt-0.5" />
+                  <FileKey className="w-5 h-5 text-[#2120EA] flex-shrink-0 mt-0.5" />
                   <div>
                     <h3 className="font-bold text-slate-900 text-sm">Identity & KYC Information</h3>
                     <p className="text-xs text-slate-600 mt-1 leading-relaxed">
@@ -134,7 +134,7 @@ export default function PrivacyPolicyPage() {
                 </div>
 
                 <div className="p-4 rounded-xl border border-slate-200 bg-slate-50/50 flex items-start gap-3">
-                  <CreditCard className="w-5 h-5 text-[#0C59D4] flex-shrink-0 mt-0.5" />
+                  <CreditCard className="w-5 h-5 text-[#2120EA] flex-shrink-0 mt-0.5" />
                   <div>
                     <h3 className="font-bold text-slate-900 text-sm">Financial & Wage Disbursement Data</h3>
                     <p className="text-xs text-slate-600 mt-1 leading-relaxed">
@@ -144,7 +144,7 @@ export default function PrivacyPolicyPage() {
                 </div>
 
                 <div className="p-4 rounded-xl border border-slate-200 bg-slate-50/50 flex items-start gap-3">
-                  <MapPin className="w-5 h-5 text-[#0C59D4] flex-shrink-0 mt-0.5" />
+                  <MapPin className="w-5 h-5 text-[#2120EA] flex-shrink-0 mt-0.5" />
                   <div>
                     <h3 className="font-bold text-slate-900 text-sm">Geo-Location & Shift Muster Data</h3>
                     <p className="text-xs text-slate-600 mt-1 leading-relaxed">
@@ -158,7 +158,7 @@ export default function PrivacyPolicyPage() {
             {/* Section 3: How We Use Data */}
             <section className="bg-white rounded-2xl border border-slate-200/90 p-6 sm:p-7 shadow-xs">
               <h2 className="text-lg font-bold text-slate-900 mb-4 flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-[#0C59D4]"></span>
+                <span className="w-2 h-2 rounded-full bg-[#2120EA]"></span>
                 3. Purpose of Data Processing
               </h2>
               <div className="space-y-3 text-sm text-slate-600 leading-relaxed">
@@ -178,7 +178,7 @@ export default function PrivacyPolicyPage() {
             {/* Section 4: Data Sharing */}
             <section className="bg-white rounded-2xl border border-slate-200/90 p-6 sm:p-7 shadow-xs">
               <h2 className="text-lg font-bold text-slate-900 mb-3 flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-[#0C59D4]"></span>
+                <span className="w-2 h-2 rounded-full bg-[#2120EA]"></span>
                 4. Disclosures to Third Parties
               </h2>
               <div className="space-y-3 text-sm text-slate-600 leading-relaxed">
@@ -209,7 +209,7 @@ export default function PrivacyPolicyPage() {
             {/* Section 5: Security & Encryption */}
             <section className="bg-white rounded-2xl border border-slate-200/90 p-6 sm:p-7 shadow-xs">
               <div className="flex items-center gap-2 mb-3">
-                <Lock className="w-5 h-5 text-[#0C59D4]" />
+                <Lock className="w-5 h-5 text-[#2120EA]" />
                 <h2 className="text-lg font-bold text-slate-900">
                   5. Data Security & Storage Standards
                 </h2>
@@ -229,7 +229,7 @@ export default function PrivacyPolicyPage() {
             {/* Section 6: User Rights & Account Deletion */}
             <section className="bg-white rounded-2xl border border-slate-200/90 p-6 sm:p-7 shadow-xs">
               <div className="flex items-center gap-2 mb-3">
-                <UserX className="w-5 h-5 text-[#0C59D4]" />
+                <UserX className="w-5 h-5 text-[#2120EA]" />
                 <h2 className="text-lg font-bold text-slate-900">
                   6. Your Rights & Account Deletion (Right to be Forgotten)
                 </h2>
@@ -244,7 +244,7 @@ export default function PrivacyPolicyPage() {
                   </p>
                   <ol className="list-decimal list-inside space-y-1 text-slate-600">
                     <li>Go to <strong>Settings &gt; Privacy &gt; Delete Account</strong> within the DLC mobile app; or</li>
-                    <li>Send an email from your registered address to <a href="mailto:info@digitallabourchowk.com" className="text-[#0C59D4] font-semibold underline">info@digitallabourchowk.com</a> with the subject line <em>“Account Deletion Request”</em>.</li>
+                    <li>Send an email from your registered address to <a href="mailto:info@digitallabourchowk.com" className="text-[#2120EA] font-semibold underline">info@digitallabourchowk.com</a> with the subject line <em>“Account Deletion Request”</em>.</li>
                   </ol>
                   <p className="text-xs text-slate-500 pt-1">
                     Note: Certain transaction and attendance records must be retained for 7 years to comply with statutory taxation, BOCW audit, and financial fraud prevention mandates.
@@ -256,7 +256,7 @@ export default function PrivacyPolicyPage() {
             {/* Section 7: Grievance Officer */}
             <section className="bg-white rounded-2xl border border-slate-200/90 p-6 sm:p-7 shadow-xs">
               <h2 className="text-lg font-bold text-slate-900 mb-3 flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-[#0C59D4]"></span>
+                <span className="w-2 h-2 rounded-full bg-[#2120EA]"></span>
                 7. Data Protection & Grievance Officer
               </h2>
               <div className="space-y-3 text-sm text-slate-600 leading-relaxed">
@@ -268,7 +268,7 @@ export default function PrivacyPolicyPage() {
                   <div><strong>Company:</strong> Gaudrika Digital Labour Chowk (OPC) Private Limited</div>
                   <div><strong>Address:</strong> 1st Floor, STPI, Sector 29, Noida - 201301 (Uttar Pradesh)</div>
                   <div><strong>Helpline:</strong> +91 9654007500 / +91-7070999175</div>
-                  <div><strong>Email:</strong> <a href="mailto:info@digitallabourchowk.com" className="text-[#0C59D4] underline font-semibold">info@digitallabourchowk.com</a></div>
+                  <div><strong>Email:</strong> <a href="mailto:info@digitallabourchowk.com" className="text-[#2120EA] underline font-semibold">info@digitallabourchowk.com</a></div>
                 </div>
               </div>
             </section>

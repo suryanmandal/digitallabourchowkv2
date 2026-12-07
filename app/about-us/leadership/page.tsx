@@ -67,21 +67,21 @@ export default function LeadershipPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12">
           
           <div className="flex items-center gap-2 text-xs font-bold text-slate-500 uppercase tracking-widest mb-4">
-            <Link href="/" className="hover:text-[#0C59D4] transition-colors">Home</Link>
+            <Link href="/" className="hover:text-[#2120EA] transition-colors">Home</Link>
             <span>/</span>
-            <Link href="/about-us" className="hover:text-[#0C59D4] transition-colors">About Us</Link>
+            <Link href="/about-us" className="hover:text-[#2120EA] transition-colors">About Us</Link>
             <span>/</span>
-            <span className="text-[#0C59D4]">Leadership</span>
+            <span className="text-[#2120EA]">Leadership</span>
           </div>
 
           <div className="max-w-3xl">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 border border-blue-200 text-[#0C59D4] text-xs font-bold uppercase tracking-wider mb-4">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 border border-blue-200 text-[#2120EA] text-xs font-bold uppercase tracking-wider mb-4">
               <Users className="w-3.5 h-3.5" />
               <span>Visionary Team</span>
             </div>
 
             <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black text-slate-900 tracking-tight leading-[1.15] mb-5">
-              Leadership Driving <span className="text-[#0C59D4]">Socio-Economic Disruption</span>.
+              Leadership Driving <span className="text-[#2120EA]">Socio-Economic Disruption</span>.
             </h1>
 
             <p className="text-base sm:text-lg text-slate-600 leading-relaxed font-normal">
@@ -99,7 +99,7 @@ export default function LeadershipPage() {
       <section className="w-full py-16 sm:py-20 px-4 sm:px-8 lg:px-12 max-w-7xl mx-auto">
         
         {/* Founder Feature Banner */}
-        <div className="leader-card bg-gradient-to-br from-[#0C59D4] to-[#0947AD] text-white rounded-3xl p-8 sm:p-12 shadow-2xl relative overflow-hidden mb-16">
+        <div className="leader-card bg-gradient-to-br from-[#2120EA] to-[#1A1ABB] text-white rounded-3xl p-8 sm:p-12 shadow-2xl relative overflow-hidden mb-16">
           <div className="max-w-3xl relative z-10">
             
             <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/15 text-white text-xs font-bold uppercase tracking-wider mb-6 backdrop-blur-xs">
@@ -140,7 +140,7 @@ export default function LeadershipPage() {
         {/* TEAM & OPERATIONAL EXCELLENCE                                             */}
         {/* ========================================================================= */}
         <div className="mb-10">
-          <span className="text-xs font-black tracking-widest text-[#0C59D4] uppercase">
+          <span className="text-xs font-black tracking-widest text-[#2120EA] uppercase">
             Organizational Structure
           </span>
           <h3 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight mt-1">
@@ -152,7 +152,7 @@ export default function LeadershipPage() {
           
           <div className="leader-card bg-white rounded-2xl p-8 border border-slate-200 shadow-sm flex flex-col justify-between">
             <div>
-              <span className="text-[11px] font-black tracking-widest text-[#0C59D4] uppercase">
+              <span className="text-[11px] font-black tracking-widest text-[#2120EA] uppercase">
                 Field Operations Division
               </span>
               <h4 className="text-xl font-bold text-slate-900 mt-1 mb-3">
@@ -173,7 +173,7 @@ export default function LeadershipPage() {
 
           <div className="leader-card bg-white rounded-2xl p-8 border border-slate-200 shadow-sm flex flex-col justify-between">
             <div>
-              <span className="text-[11px] font-black tracking-widest text-[#0C59D4] uppercase">
+              <span className="text-[11px] font-black tracking-widest text-[#2120EA] uppercase">
                 Advisory & Institutional Mentors
               </span>
               <h4 className="text-xl font-bold text-slate-900 mt-1 mb-3">
@@ -187,7 +187,7 @@ export default function LeadershipPage() {
             </div>
 
             <div className="mt-6 pt-4 border-t border-slate-100 flex items-center gap-2 text-xs font-bold text-slate-700">
-              <CheckCircle2 className="w-4 h-4 text-[#0C59D4]" />
+              <CheckCircle2 className="w-4 h-4 text-[#2120EA]" />
               <span>Institutional Policy & Governance Alignment</span>
             </div>
           </div>
@@ -203,14 +203,14 @@ export default function LeadershipPage() {
         <div className="max-w-5xl mx-auto px-4 sm:px-8 flex flex-wrap items-center justify-between gap-4">
           <Link
             href="/about-us/values"
-            className="text-xs sm:text-sm font-bold text-slate-600 hover:text-[#0C59D4] transition-colors"
+            className="text-xs sm:text-sm font-bold text-slate-600 hover:text-[#2120EA] transition-colors"
           >
             &larr; Previous: Core Values
           </Link>
 
           <Link
             href="/awards-recognition"
-            className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#0C59D4] hover:underline"
+            className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#2120EA] hover:underline"
           >
             <span>Next: Awards & Recognitions</span>
             <ArrowRight className="w-4 h-4" />

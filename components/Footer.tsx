@@ -43,8 +43,8 @@ export default function Footer() {
                 src="/images/logo-white.png"
                 alt="Digital Labour Chowk"
                 fill
+                sizes="224px"
                 className="object-contain object-left"
-                priority
               />
             </Link>
 
@@ -68,7 +68,7 @@ export default function Footer() {
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="you@company.com"
                     required
-                    className="bg-[#14151B] border border-white/10 rounded-l-xl px-4 py-2.5 text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none focus:border-[#0C59D4] flex-1 transition-colors"
+                    className="bg-[#14151B] border border-white/10 rounded-l-xl px-4 py-2.5 text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none focus:border-[#2120EA] flex-1 transition-colors"
                   />
                   <button
                     type="submit"

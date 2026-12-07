@@ -179,7 +179,7 @@ export default function BlogListingPage() {
               <div className="flex flex-wrap items-center gap-4">
                 <Link
                   href={`/blog/${heroStory.slug}`}
-                  className="inline-flex items-center gap-2.5 px-6 py-3 rounded-full bg-[#0C59D4] hover:bg-blue-600 text-white font-bold text-xs sm:text-sm shadow-xl shadow-blue-600/30 transition-all hover:scale-[1.02] active:scale-95"
+                  className="inline-flex items-center gap-2.5 px-6 py-3 rounded-full bg-[#2120EA] hover:bg-blue-600 text-white font-bold text-xs sm:text-sm shadow-xl shadow-blue-600/30 transition-all hover:scale-[1.02] active:scale-95"
                 >
                   <span>Read Full Story</span>
                   <ArrowRight className="w-4 h-4" />
@@ -213,7 +213,7 @@ export default function BlogListingPage() {
                     <span
                       className={`w-6 h-6 rounded-full flex items-center justify-center font-mono text-xs font-bold shrink-0 ${
                         isActive
-                          ? "bg-[#0C59D4] text-white"
+                          ? "bg-[#2120EA] text-white"
                           : "bg-white/10 text-slate-300"
                       }`}
                     >
@@ -238,7 +238,7 @@ export default function BlogListingPage() {
         <section className="space-y-6">
           <div className="flex items-center justify-between pb-2 border-b border-slate-200">
             <div className="flex items-center gap-2.5">
-              <span className="w-1.5 h-6 rounded-full bg-[#0C59D4]" />
+              <span className="w-1.5 h-6 rounded-full bg-[#2120EA]" />
               <h2 className="text-xl sm:text-2xl font-black text-slate-950 tracking-tight">
                 Featured Stories
               </h2>
@@ -248,14 +248,14 @@ export default function BlogListingPage() {
             <div className="flex items-center gap-2">
               <button
                 onClick={() => scrollStories("left")}
-                className="w-8 h-8 rounded-full border border-slate-300 hover:border-[#0C59D4] hover:bg-white text-slate-600 hover:text-[#0C59D4] flex items-center justify-center transition shadow-xs cursor-pointer"
+                className="w-8 h-8 rounded-full border border-slate-300 hover:border-[#2120EA] hover:bg-white text-slate-600 hover:text-[#2120EA] flex items-center justify-center transition shadow-xs cursor-pointer"
                 aria-label="Previous Stories"
               >
                 <ChevronLeft className="w-4 h-4" />
               </button>
               <button
                 onClick={() => scrollStories("right")}
-                className="w-8 h-8 rounded-full border border-slate-300 hover:border-[#0C59D4] hover:bg-white text-slate-600 hover:text-[#0C59D4] flex items-center justify-center transition shadow-xs cursor-pointer"
+                className="w-8 h-8 rounded-full border border-slate-300 hover:border-[#2120EA] hover:bg-white text-slate-600 hover:text-[#2120EA] flex items-center justify-center transition shadow-xs cursor-pointer"
                 aria-label="Next Stories"
               >
                 <ChevronRight className="w-4 h-4" />
@@ -319,7 +319,7 @@ export default function BlogListingPage() {
             
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-2 border-b border-slate-200">
               <div className="flex items-center gap-2.5">
-                <span className="w-1.5 h-6 rounded-full bg-[#0C59D4]" />
+                <span className="w-1.5 h-6 rounded-full bg-[#2120EA]" />
                 <h2 className="text-xl sm:text-2xl font-black text-slate-950 tracking-tight">
                   The Latest
                 </h2>
@@ -331,7 +331,7 @@ export default function BlogListingPage() {
                   onClick={() => setSelectedCategory("all")}
                   className={`px-3 py-1 rounded-full transition cursor-pointer ${
                     selectedCategory === "all"
-                      ? "bg-[#0C59D4] text-white"
+                      ? "bg-[#2120EA] text-white"
                       : "bg-slate-100 text-slate-600 hover:bg-slate-200"
                   }`}
                 >
@@ -341,7 +341,7 @@ export default function BlogListingPage() {
                   onClick={() => setSelectedCategory("Site Management")}
                   className={`px-3 py-1 rounded-full transition cursor-pointer ${
                     selectedCategory === "Site Management"
-                      ? "bg-[#0C59D4] text-white"
+                      ? "bg-[#2120EA] text-white"
                       : "bg-slate-100 text-slate-600 hover:bg-slate-200"
                   }`}
                 >
@@ -351,7 +351,7 @@ export default function BlogListingPage() {
                   onClick={() => setSelectedCategory("Technology & Hiring")}
                   className={`px-3 py-1 rounded-full transition cursor-pointer ${
                     selectedCategory === "Technology & Hiring"
-                      ? "bg-[#0C59D4] text-white"
+                      ? "bg-[#2120EA] text-white"
                       : "bg-slate-100 text-slate-600 hover:bg-slate-200"
                   }`}
                 >
@@ -383,7 +383,7 @@ export default function BlogListingPage() {
                   {/* Narrative Body */}
                   <div className="flex-1 space-y-1.5">
                     <div className="flex items-center gap-2">
-                      <span className="px-2.5 py-0.5 rounded-full bg-blue-50 text-[#0C59D4] text-[10px] font-bold">
+                      <span className="px-2.5 py-0.5 rounded-full bg-blue-50 text-[#2120EA] text-[10px] font-bold">
                         {post.category}
                       </span>
                       <span className="text-[11px] text-slate-400 font-medium">
@@ -392,7 +392,7 @@ export default function BlogListingPage() {
                     </div>
 
                     <Link href={`/blog/${post.slug}`}>
-                      <h3 className="text-base sm:text-lg font-bold text-slate-900 group-hover:text-[#0C59D4] transition-colors leading-snug">
+                      <h3 className="text-base sm:text-lg font-bold text-slate-900 group-hover:text-[#2120EA] transition-colors leading-snug">
                         {post.title}
                       </h3>
                     </Link>
@@ -405,7 +405,7 @@ export default function BlogListingPage() {
                       <span>{post.readTime}</span>
                       <Link
                         href={`/blog/${post.slug}`}
-                        className="text-[#0C59D4] font-bold flex items-center gap-1 group-hover:translate-x-1 transition-transform"
+                        className="text-[#2120EA] font-bold flex items-center gap-1 group-hover:translate-x-1 transition-transform"
                       >
                         Read Article <ArrowRight className="w-3 h-3" />
                       </Link>
@@ -451,11 +451,11 @@ export default function BlogListingPage() {
                     className="group block pt-4 first:pt-0 space-y-1"
                   >
                     <div className="flex items-start gap-3">
-                      <span className="text-xl font-mono font-black text-slate-300 group-hover:text-[#0C59D4] transition-colors shrink-0">
+                      <span className="text-xl font-mono font-black text-slate-300 group-hover:text-[#2120EA] transition-colors shrink-0">
                         #{idx + 1}
                       </span>
                       <div>
-                        <h4 className="text-xs sm:text-sm font-bold text-slate-800 group-hover:text-[#0C59D4] transition-colors leading-snug">
+                        <h4 className="text-xs sm:text-sm font-bold text-slate-800 group-hover:text-[#2120EA] transition-colors leading-snug">
                           {post.title}
                         </h4>
                         <div className="flex items-center gap-2 text-[10px] text-slate-400 mt-1">
@@ -474,12 +474,12 @@ export default function BlogListingPage() {
             <div className="bg-white rounded-2xl p-6 border border-slate-200/90 shadow-xs space-y-4">
               <div className="flex items-center justify-between pb-2 border-b border-slate-100">
                 <div className="flex items-center gap-2">
-                  <Play className="w-4 h-4 text-[#0C59D4]" />
+                  <Play className="w-4 h-4 text-[#2120EA]" />
                   <h3 className="text-sm font-black text-slate-950 uppercase tracking-wider">
                     Documentary Spotlight
                   </h3>
                 </div>
-                <span className="text-[11px] font-bold text-[#0C59D4]">Amazon MX Player</span>
+                <span className="text-[11px] font-bold text-[#2120EA]">Amazon MX Player</span>
               </div>
 
               <div className="relative w-full h-44 rounded-xl overflow-hidden bg-slate-900 group cursor-pointer">
@@ -490,7 +490,7 @@ export default function BlogListingPage() {
                   className="object-cover brightness-75 group-hover:scale-105 transition-transform"
                 />
                 <div className="absolute inset-0 flex items-center justify-center">
-                  <div className="w-12 h-12 rounded-full bg-[#0C59D4] text-white flex items-center justify-center shadow-xl group-hover:scale-110 transition-transform">
+                  <div className="w-12 h-12 rounded-full bg-[#2120EA] text-white flex items-center justify-center shadow-xl group-hover:scale-110 transition-transform">
                     <Play className="w-5 h-5 ml-0.5 fill-current" />
                   </div>
                 </div>

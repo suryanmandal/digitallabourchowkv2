@@ -86,7 +86,7 @@ export default function WorkerBillboardCTA() {
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-3">
                 <div className="w-10 h-10 rounded-xl bg-white p-1.5 shadow-md flex items-center justify-center">
-                  <span className="font-black text-[#0C59D4] text-sm">DLC</span>
+                  <span className="font-black text-[#2120EA] text-sm">DLC</span>
                 </div>
                 <div>
                   <h3 className="text-white font-black text-sm sm:text-base tracking-wider uppercase leading-none">

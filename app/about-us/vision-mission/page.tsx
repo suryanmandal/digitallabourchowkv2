@@ -44,11 +44,11 @@ export default function VisionMissionPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12">
           
           <div className="flex items-center gap-2 text-xs font-bold text-slate-500 uppercase tracking-widest mb-4">
-            <Link href="/" className="hover:text-[#0C59D4] transition-colors">Home</Link>
+            <Link href="/" className="hover:text-[#2120EA] transition-colors">Home</Link>
             <span>/</span>
-            <Link href="/about-us" className="hover:text-[#0C59D4] transition-colors">About Us</Link>
+            <Link href="/about-us" className="hover:text-[#2120EA] transition-colors">About Us</Link>
             <span>/</span>
-            <span className="text-[#0C59D4]">Vision & Mission</span>
+            <span className="text-[#2120EA]">Vision & Mission</span>
           </div>
 
           <div className="max-w-3xl">
@@ -58,7 +58,7 @@ export default function VisionMissionPage() {
             </div>
 
             <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black text-slate-900 tracking-tight leading-[1.15] mb-5">
-              Dignity, Security & Direct Access for <span className="text-[#0C59D4]">5 Crore+ Workers</span>.
+              Dignity, Security & Direct Access for <span className="text-[#2120EA]">5 Crore+ Workers</span>.
             </h1>
 
             <p className="text-base sm:text-lg text-slate-600 leading-relaxed font-normal">
@@ -77,7 +77,7 @@ export default function VisionMissionPage() {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-16">
           
           {/* Mission Card */}
-          <div className="vision-card bg-gradient-to-br from-[#0C59D4] to-[#0947AD] text-white rounded-3xl p-8 sm:p-10 shadow-xl flex flex-col justify-between">
+          <div className="vision-card bg-gradient-to-br from-[#2120EA] to-[#1A1ABB] text-white rounded-3xl p-8 sm:p-10 shadow-xl flex flex-col justify-between">
             <div>
               <div className="w-12 h-12 rounded-2xl bg-white/15 text-white flex items-center justify-center mb-6 backdrop-blur-xs">
                 <Target className="w-6 h-6" />
@@ -123,7 +123,7 @@ export default function VisionMissionPage() {
             </div>
 
             <div className="mt-8 pt-6 border-t border-slate-800 flex items-center gap-2 text-xs font-bold text-slate-300">
-              <Globe2 className="w-4 h-4 text-[#0C59D4]" />
+              <Globe2 className="w-4 h-4 text-[#2120EA]" />
               <span>Active Across Tier-1, Tier-2, and Tier-3 Indian Cities</span>
             </div>
           </div>
@@ -134,7 +134,7 @@ export default function VisionMissionPage() {
         {/* IMPACT PILLARS BENTO                                                      */}
         {/* ========================================================================= */}
         <div className="mb-10">
-          <span className="text-xs font-black tracking-widest text-[#0C59D4] uppercase">
+          <span className="text-xs font-black tracking-widest text-[#2120EA] uppercase">
             Socio-Economic Commitments
           </span>
           <h3 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight mt-1">
@@ -144,7 +144,7 @@ export default function VisionMissionPage() {
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           <div className="vision-card bg-white p-7 rounded-2xl border border-slate-200 shadow-sm">
-            <div className="w-10 h-10 rounded-xl bg-blue-50 text-[#0C59D4] flex items-center justify-center mb-4">
+            <div className="w-10 h-10 rounded-xl bg-blue-50 text-[#2120EA] flex items-center justify-center mb-4">
               <Users className="w-5 h-5" />
             </div>
             <h4 className="text-lg font-bold text-slate-900 mb-2">5 Crore+ Informal Formalization</h4>
@@ -183,14 +183,14 @@ export default function VisionMissionPage() {
         <div className="max-w-5xl mx-auto px-4 sm:px-8 flex flex-wrap items-center justify-between gap-4">
           <Link
             href="/about-us/history"
-            className="text-xs sm:text-sm font-bold text-slate-600 hover:text-[#0C59D4] transition-colors"
+            className="text-xs sm:text-sm font-bold text-slate-600 hover:text-[#2120EA] transition-colors"
           >
             &larr; Previous: Our History
           </Link>
 
           <Link
             href="/about-us/values"
-            className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#0C59D4] hover:underline"
+            className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#2120EA] hover:underline"
           >
             <span>Next: Core Values</span>
             <ArrowRight className="w-4 h-4" />

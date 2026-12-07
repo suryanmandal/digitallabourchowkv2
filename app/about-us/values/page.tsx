@@ -46,7 +46,7 @@ export default function ValuesPage() {
       title: "Radical Transparency",
       desc: "No hidden cuts, no shadow billing. Daily wage rates are benchmarked across Tier-1 and Tier-2 cities in transparent rate cards. Contractors and workers always know the exact terms upfront.",
       icon: TrendingUp,
-      color: "text-[#0C59D4] bg-blue-50 border-blue-100",
+      color: "text-[#2120EA] bg-blue-50 border-blue-100",
     },
     {
       num: "03",
@@ -88,21 +88,21 @@ export default function ValuesPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12">
           
           <div className="flex items-center gap-2 text-xs font-bold text-slate-500 uppercase tracking-widest mb-4">
-            <Link href="/" className="hover:text-[#0C59D4] transition-colors">Home</Link>
+            <Link href="/" className="hover:text-[#2120EA] transition-colors">Home</Link>
             <span>/</span>
-            <Link href="/about-us" className="hover:text-[#0C59D4] transition-colors">About Us</Link>
+            <Link href="/about-us" className="hover:text-[#2120EA] transition-colors">About Us</Link>
             <span>/</span>
-            <span className="text-[#0C59D4]">Core Values</span>
+            <span className="text-[#2120EA]">Core Values</span>
           </div>
 
           <div className="max-w-3xl">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 border border-blue-200 text-[#0C59D4] text-xs font-bold uppercase tracking-wider mb-4">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 border border-blue-200 text-[#2120EA] text-xs font-bold uppercase tracking-wider mb-4">
               <Compass className="w-3.5 h-3.5" />
               <span>Ethical Pillars</span>
             </div>
 
             <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black text-slate-900 tracking-tight leading-[1.15] mb-5">
-              The Principles That <span className="text-[#0C59D4]">Build A Stronger India</span>.
+              The Principles That <span className="text-[#2120EA]">Build A Stronger India</span>.
             </h1>
 
             <p className="text-base sm:text-lg text-slate-600 leading-relaxed font-normal">
@@ -145,7 +145,7 @@ export default function ValuesPage() {
                   </p>
                 </div>
 
-                <div className="mt-6 pt-4 border-t border-slate-100 flex items-center gap-1.5 text-xs font-bold text-[#0C59D4]">
+                <div className="mt-6 pt-4 border-t border-slate-100 flex items-center gap-1.5 text-xs font-bold text-[#2120EA]">
                   <CheckCircle2 className="w-4 h-4 text-emerald-600" />
                   <span>Non-Negotiable Standard</span>
                 </div>
@@ -162,14 +162,14 @@ export default function ValuesPage() {
         <div className="max-w-5xl mx-auto px-4 sm:px-8 flex flex-wrap items-center justify-between gap-4">
           <Link
             href="/about-us/vision-mission"
-            className="text-xs sm:text-sm font-bold text-slate-600 hover:text-[#0C59D4] transition-colors"
+            className="text-xs sm:text-sm font-bold text-slate-600 hover:text-[#2120EA] transition-colors"
           >
             &larr; Previous: Vision & Mission
           </Link>
 
           <Link
             href="/about-us/leadership"
-            className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#0C59D4] hover:underline"
+            className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#2120EA] hover:underline"
           >
             <span>Next: Leadership & Founders</span>
             <ArrowRight className="w-4 h-4" />

@@ -53,11 +53,11 @@ export default function FootprintPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12">
           
           <div className="flex items-center gap-2 text-xs font-bold text-slate-500 uppercase tracking-widest mb-4">
-            <Link href="/" className="hover:text-[#0C59D4] transition-colors">Home</Link>
+            <Link href="/" className="hover:text-[#2120EA] transition-colors">Home</Link>
             <span>/</span>
-            <Link href="/about-us" className="hover:text-[#0C59D4] transition-colors">About Us</Link>
+            <Link href="/about-us" className="hover:text-[#2120EA] transition-colors">About Us</Link>
             <span>/</span>
-            <span className="text-[#0C59D4]">Our Footprint</span>
+            <span className="text-[#2120EA]">Our Footprint</span>
           </div>
 
           <div className="max-w-3xl">
@@ -67,7 +67,7 @@ export default function FootprintPage() {
             </div>
 
             <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black text-slate-900 tracking-tight leading-[1.15] mb-5">
-              Active Across <span className="text-[#0C59D4]">15+ Industrial Cities & 6,000+ Towns</span>.
+              Active Across <span className="text-[#2120EA]">15+ Industrial Cities & 6,000+ Towns</span>.
             </h1>
 
             <p className="text-base sm:text-lg text-slate-600 leading-relaxed font-normal">
@@ -90,10 +90,10 @@ export default function FootprintPage() {
           <div className="footprint-card bg-white rounded-3xl p-8 border border-slate-200 shadow-sm flex flex-col justify-between hover:shadow-xl transition-all">
             <div>
               <div className="flex items-center justify-between mb-4">
-                <span className="text-[11px] font-black tracking-widest text-[#0C59D4] uppercase">
+                <span className="text-[11px] font-black tracking-widest text-[#2120EA] uppercase">
                   Corporate Headquarters
                 </span>
-                <span className="text-xs font-bold px-2.5 py-0.5 rounded-full bg-blue-50 text-[#0C59D4] border border-blue-100">
+                <span className="text-xs font-bold px-2.5 py-0.5 rounded-full bg-blue-50 text-[#2120EA] border border-blue-100">
                   Tech & Product
                 </span>
               </div>
@@ -110,11 +110,11 @@ export default function FootprintPage() {
 
             <div className="pt-4 border-t border-slate-100 flex flex-col gap-2 text-xs font-semibold text-slate-700">
               <div className="flex items-center gap-2">
-                <Phone className="w-3.5 h-3.5 text-[#0C59D4]" />
+                <Phone className="w-3.5 h-3.5 text-[#2120EA]" />
                 <span>+91 9654007500 / +91-7070999175</span>
               </div>
               <div className="flex items-center gap-2">
-                <Mail className="w-3.5 h-3.5 text-[#0C59D4]" />
+                <Mail className="w-3.5 h-3.5 text-[#2120EA]" />
                 <span>info@digitallabourchowk.com</span>
               </div>
             </div>
@@ -153,7 +153,7 @@ export default function FootprintPage() {
         {/* MAJOR INDUSTRIAL HUBS GRID                                                */}
         {/* ========================================================================= */}
         <div className="mb-10">
-          <span className="text-xs font-black tracking-widest text-[#0C59D4] uppercase">
+          <span className="text-xs font-black tracking-widest text-[#2120EA] uppercase">
             Pan-India Deployment Hubs
           </span>
           <h3 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight mt-1">
@@ -169,7 +169,7 @@ export default function FootprintPage() {
             >
               <div className="flex items-center justify-between mb-3">
                 <h4 className="text-lg font-bold text-slate-900">{c.name}</h4>
-                <div className="w-7 h-7 rounded-lg bg-blue-50 text-[#0C59D4] flex items-center justify-center">
+                <div className="w-7 h-7 rounded-lg bg-blue-50 text-[#2120EA] flex items-center justify-center">
                   <MapPin className="w-4 h-4" />
                 </div>
               </div>
@@ -179,7 +179,7 @@ export default function FootprintPage() {
               </p>
 
               <div className="pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-bold">
-                <span className="text-[#0C59D4]">{c.workers} Workers</span>
+                <span className="text-[#2120EA]">{c.workers} Workers</span>
                 <span className="text-slate-600">{c.projects}</span>
               </div>
             </div>
@@ -195,14 +195,14 @@ export default function FootprintPage() {
         <div className="max-w-5xl mx-auto px-4 sm:px-8 flex flex-wrap items-center justify-between gap-4">
           <Link
             href="/about-us/leadership"
-            className="text-xs sm:text-sm font-bold text-slate-600 hover:text-[#0C59D4] transition-colors"
+            className="text-xs sm:text-sm font-bold text-slate-600 hover:text-[#2120EA] transition-colors"
           >
             &larr; Previous: Leadership & Founders
           </Link>
 
           <Link
             href="/awards-recognition"
-            className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#0C59D4] hover:underline"
+            className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#2120EA] hover:underline"
           >
             <span>Next: Awards & Recognitions</span>
             <ArrowRight className="w-4 h-4" />

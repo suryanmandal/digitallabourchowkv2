@@ -94,7 +94,7 @@ export default function SingleBlogPage() {
         <p className="text-sm text-slate-600">The requested blog post could not be located or has been archived.</p>
         <Link
           href="/blog"
-          className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#0C59D4] text-white font-bold text-xs shadow-md"
+          className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#2120EA] text-white font-bold text-xs shadow-md"
         >
           <ArrowLeft className="w-4 h-4" />
           <span>Return to All Blogs</span>
@@ -111,7 +111,7 @@ export default function SingleBlogPage() {
         <div className="max-w-4xl mx-auto flex items-center justify-between text-xs text-slate-500">
           <Link
             href="/blog"
-            className="inline-flex items-center gap-1.5 text-slate-700 hover:text-[#0C59D4] font-bold transition"
+            className="inline-flex items-center gap-1.5 text-slate-700 hover:text-[#2120EA] font-bold transition"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
             <span>Back to All Articles</span>
@@ -119,7 +119,7 @@ export default function SingleBlogPage() {
 
           <div className="flex items-center gap-2">
             <span className="hidden sm:inline">Category:</span>
-            <span className="font-semibold text-[#0C59D4] bg-blue-50 px-2.5 py-0.5 rounded-full">
+            <span className="font-semibold text-[#2120EA] bg-blue-50 px-2.5 py-0.5 rounded-full">
               {blog.category}
             </span>
           </div>
@@ -138,7 +138,7 @@ export default function SingleBlogPage() {
                 Featured Story
               </span>
             ) : (
-              <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-blue-50 text-[#0C59D4] text-xs font-bold border border-blue-200">
+              <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-blue-50 text-[#2120EA] text-xs font-bold border border-blue-200">
                 <BookOpen className="w-3 h-3" />
                 Industry Report
               </span>
@@ -163,7 +163,7 @@ export default function SingleBlogPage() {
           {/* Author Card & Social Share Bar */}
           <div className="pt-4 border-t border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-full bg-[#0C59D4] text-white flex items-center justify-center font-bold text-sm shadow-xs">
+              <div className="w-10 h-10 rounded-full bg-[#2120EA] text-white flex items-center justify-center font-bold text-sm shadow-xs">
                 {blog.author.slice(0, 2).toUpperCase()}
               </div>
               <div>
@@ -218,7 +218,7 @@ export default function SingleBlogPage() {
                 <ul key={idx} className="space-y-2.5 my-4 pl-2 list-none">
                   {items.map((item, itemIdx) => (
                     <li key={itemIdx} className="flex items-start gap-2.5 text-xs sm:text-sm text-slate-700">
-                      <CheckCircle2 className="w-4 h-4 text-[#0C59D4] shrink-0 mt-0.5" />
+                      <CheckCircle2 className="w-4 h-4 text-[#2120EA] shrink-0 mt-0.5" />
                       <span>{item.replace("- ", "").replace(/\*\*(.*?)\*\*/g, "$1")}</span>
                     </li>
                   ))}
@@ -233,7 +233,7 @@ export default function SingleBlogPage() {
                 <ol key={idx} className="space-y-3 my-4 pl-2 list-none">
                   {items.map((item, itemIdx) => (
                     <li key={itemIdx} className="flex items-start gap-3 text-xs sm:text-sm text-slate-700">
-                      <span className="w-5 h-5 rounded-full bg-blue-100 text-[#0C59D4] font-mono text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5">
+                      <span className="w-5 h-5 rounded-full bg-blue-100 text-[#2120EA] font-mono text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5">
                         {itemIdx + 1}
                       </span>
                       <span>{item.replace(/^\d+\.\s/, "").replace(/\*\*(.*?)\*\*/g, "$1")}</span>
@@ -264,7 +264,7 @@ export default function SingleBlogPage() {
                   key={t}
                   className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition"
                 >
-                  <Tag className="w-3 h-3 text-[#0C59D4]" />
+                  <Tag className="w-3 h-3 text-[#2120EA]" />
                   #{t}
                 </span>
               ))}
@@ -294,14 +294,14 @@ export default function SingleBlogPage() {
             <div className="flex items-center gap-2">
               <button
                 onClick={() => scrollCarousel("left")}
-                className="w-9 h-9 rounded-full border border-slate-300 hover:border-[#0C59D4] hover:bg-blue-50 text-slate-600 hover:text-[#0C59D4] flex items-center justify-center transition shadow-xs cursor-pointer"
+                className="w-9 h-9 rounded-full border border-slate-300 hover:border-[#2120EA] hover:bg-blue-50 text-slate-600 hover:text-[#2120EA] flex items-center justify-center transition shadow-xs cursor-pointer"
                 aria-label="Previous Recommendations"
               >
                 <ChevronLeft className="w-4 h-4" />
               </button>
               <button
                 onClick={() => scrollCarousel("right")}
-                className="w-9 h-9 rounded-full border border-slate-300 hover:border-[#0C59D4] hover:bg-blue-50 text-slate-600 hover:text-[#0C59D4] flex items-center justify-center transition shadow-xs cursor-pointer"
+                className="w-9 h-9 rounded-full border border-slate-300 hover:border-[#2120EA] hover:bg-blue-50 text-slate-600 hover:text-[#2120EA] flex items-center justify-center transition shadow-xs cursor-pointer"
                 aria-label="Next Recommendations"
               >
                 <ChevronRight className="w-4 h-4" />
@@ -336,7 +336,7 @@ export default function SingleBlogPage() {
 
                 <div className="p-4 space-y-2 flex-1 flex flex-col justify-between">
                   <div>
-                    <h4 className="text-xs sm:text-sm font-bold text-slate-900 group-hover:text-[#0C59D4] transition-colors leading-snug line-clamp-2">
+                    <h4 className="text-xs sm:text-sm font-bold text-slate-900 group-hover:text-[#2120EA] transition-colors leading-snug line-clamp-2">
                       {rec.title}
                     </h4>
                     <p className="text-[11px] text-slate-500 line-clamp-2 mt-1 leading-relaxed">
@@ -346,7 +346,7 @@ export default function SingleBlogPage() {
 
                   <div className="pt-2 border-t border-slate-200/80 flex items-center justify-between text-[10px] font-semibold text-slate-500">
                     <span>{rec.readTime}</span>
-                    <span className="text-[#0C59D4] flex items-center gap-1 group-hover:translate-x-1 transition-transform font-bold">
+                    <span className="text-[#2120EA] flex items-center gap-1 group-hover:translate-x-1 transition-transform font-bold">
                       Read <ArrowRight className="w-3 h-3" />
                     </span>
                   </div>

@@ -44,7 +44,7 @@ export default function LanguageSwitcher({
             onClick={() => setLanguage("en")}
             className={`px-2 py-0.5 rounded transition-all ${
               currentLang === "en"
-                ? "bg-[#0C59D4] text-white shadow-xs"
+                ? "bg-[#2120EA] text-white shadow-xs"
                 : "text-slate-600 hover:text-slate-900"
             }`}
             title="Switch to English"
@@ -56,8 +56,8 @@ export default function LanguageSwitcher({
             onClick={() => setLanguage("hi")}
             className={`px-2 py-0.5 rounded transition-all ${
               currentLang === "hi"
-                ? "bg-[#0C59D4] text-white shadow-xs"
-                : "text-slate-700 hover:text-[#0C59D4]"
+                ? "bg-[#2120EA] text-white shadow-xs"
+                : "text-slate-700 hover:text-[#2120EA]"
             }`}
             title="Switch to Hindi (हिन्दी)"
           >
@@ -71,9 +71,9 @@ export default function LanguageSwitcher({
           onClick={() => setIsOpen(!isOpen)}
           aria-expanded={isOpen}
           aria-label="Select language from dropdown menu"
-          className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[11px] text-slate-600 hover:text-[#0C59D4] hover:bg-slate-200/50 transition-colors font-medium"
+          className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[11px] text-slate-600 hover:text-[#2120EA] hover:bg-slate-200/50 transition-colors font-medium"
         >
-          <Languages className="w-3.5 h-3.5 text-[#0C59D4]" />
+          <Languages className="w-3.5 h-3.5 text-[#2120EA]" />
           <span className="hidden sm:inline">
             {currentLang !== "en" && currentLang !== "hi" ? currentOption.nativeLabel : "Other Languages"}
           </span>
@@ -100,7 +100,7 @@ export default function LanguageSwitcher({
                     }}
                     className={`w-full flex items-center justify-between px-3 py-2 text-xs transition-colors text-left ${
                       isActive
-                        ? "bg-blue-50 text-[#0C59D4] font-bold"
+                        ? "bg-blue-50 text-[#2120EA] font-bold"
                         : "text-slate-700 hover:bg-slate-50 hover:text-slate-900"
                     }`}
                   >
@@ -111,7 +111,7 @@ export default function LanguageSwitcher({
                         <div className="text-[10px] text-slate-400 mt-0.5">{lang.label}</div>
                       </div>
                     </div>
-                    {isActive && <Check className="w-3.5 h-3.5 text-[#0C59D4]" />}
+                    {isActive && <Check className="w-3.5 h-3.5 text-[#2120EA]" />}
                   </button>
                 );
               })}
@@ -133,12 +133,12 @@ export default function LanguageSwitcher({
           onClick={() => setIsOpen(!isOpen)}
           aria-expanded={isOpen}
           aria-label="Select language"
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 bg-slate-50/80 hover:bg-blue-50 hover:border-blue-300 text-slate-700 hover:text-[#0C59D4] transition-all text-xs font-semibold shadow-xs"
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 bg-slate-50/80 hover:bg-blue-50 hover:border-blue-300 text-slate-700 hover:text-[#2120EA] transition-all text-xs font-semibold shadow-xs"
         >
           {isTranslating ? (
-            <Loader2 className="w-3.5 h-3.5 animate-spin text-[#0C59D4]" />
+            <Loader2 className="w-3.5 h-3.5 animate-spin text-[#2120EA]" />
           ) : (
-            <Globe className="w-3.5 h-3.5 text-[#0C59D4]" />
+            <Globe className="w-3.5 h-3.5 text-[#2120EA]" />
           )}
           <span>{currentOption.nativeLabel}</span>
           <ChevronDown
@@ -166,7 +166,7 @@ export default function LanguageSwitcher({
                     }}
                     className={`flex items-center justify-between p-2 rounded-lg text-left text-xs transition-all ${
                       isActive
-                        ? "bg-[#0C59D4] text-white font-bold shadow-xs"
+                        ? "bg-[#2120EA] text-white font-bold shadow-xs"
                         : "hover:bg-slate-50 text-slate-700 hover:text-slate-900"
                     }`}
                   >
@@ -200,11 +200,11 @@ export default function LanguageSwitcher({
         {/* Header */}
         <div className="flex items-center justify-between mb-3 pb-2 border-b border-slate-200">
           <div className="flex items-center gap-2 text-xs font-black text-slate-800 uppercase tracking-wider">
-            <Globe className="w-4 h-4 text-[#0C59D4]" />
+            <Globe className="w-4 h-4 text-[#2120EA]" />
             <span>अपनी भाषा चुनें / Choose Language</span>
           </div>
           {isTranslating && (
-            <span className="flex items-center gap-1 text-[11px] text-[#0C59D4] font-semibold animate-pulse">
+            <span className="flex items-center gap-1 text-[11px] text-[#2120EA] font-semibold animate-pulse">
               <Loader2 className="w-3 h-3 animate-spin" />
               बदल रहा है...
             </span>
@@ -219,8 +219,8 @@ export default function LanguageSwitcher({
             onClick={() => setLanguage("hi")}
             className={`p-3 rounded-xl flex items-center justify-between transition-all active:scale-95 ${
               currentLang === "hi"
-                ? "bg-[#0C59D4] text-white font-black shadow-md ring-2 ring-blue-300"
-                : "bg-white text-slate-800 font-bold border border-slate-300 hover:border-[#0C59D4]"
+                ? "bg-[#2120EA] text-white font-black shadow-md ring-2 ring-blue-300"
+                : "bg-white text-slate-800 font-bold border border-slate-300 hover:border-[#2120EA]"
             }`}
           >
             <div className="flex items-center gap-2">
@@ -241,8 +241,8 @@ export default function LanguageSwitcher({
             onClick={() => setLanguage("en")}
             className={`p-3 rounded-xl flex items-center justify-between transition-all active:scale-95 ${
               currentLang === "en"
-                ? "bg-[#0C59D4] text-white font-black shadow-md ring-2 ring-blue-300"
-                : "bg-white text-slate-800 font-bold border border-slate-300 hover:border-[#0C59D4]"
+                ? "bg-[#2120EA] text-white font-black shadow-md ring-2 ring-blue-300"
+                : "bg-white text-slate-800 font-bold border border-slate-300 hover:border-[#2120EA]"
             }`}
           >
             <div className="flex items-center gap-2">
@@ -272,7 +272,7 @@ export default function LanguageSwitcher({
                   onClick={() => setLanguage(lang.code)}
                   className={`p-2.5 rounded-xl text-left flex items-center justify-between transition-all text-xs active:scale-95 ${
                     isActive
-                      ? "bg-[#0C59D4] text-white font-bold shadow-xs"
+                      ? "bg-[#2120EA] text-white font-bold shadow-xs"
                       : "bg-white text-slate-700 hover:bg-blue-50/60 border border-slate-200"
                   }`}
                 >
@@ -303,7 +303,7 @@ export default function LanguageSwitcher({
         type="button"
         onClick={() => setIsOpen(!isOpen)}
         aria-label="Change language"
-        className="flex items-center gap-1.5 sm:gap-2 px-3 py-2 sm:px-3.5 sm:py-2.5 rounded-full bg-[#0C59D4] text-white font-bold text-xs shadow-xl hover:bg-[#0947AD] active:scale-95 transition-all border-2 border-white cursor-pointer"
+        className="flex items-center gap-1.5 sm:gap-2 px-3 py-2 sm:px-3.5 sm:py-2.5 rounded-full bg-[#2120EA] text-white font-bold text-xs shadow-xl hover:bg-[#1A1ABB] active:scale-95 transition-all border-2 border-white cursor-pointer"
       >
         <Globe className="w-4 h-4" />
         <span>{currentOption.nativeLabel}</span>
@@ -328,7 +328,7 @@ export default function LanguageSwitcher({
                   }}
                   className={`w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs transition-colors ${
                     isActive
-                      ? "bg-[#0C59D4] text-white font-bold"
+                      ? "bg-[#2120EA] text-white font-bold"
                       : "text-slate-700 hover:bg-slate-50"
                   }`}
                 >

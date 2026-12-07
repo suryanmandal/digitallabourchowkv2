@@ -10,14 +10,31 @@ const config: Config = {
     extend: {
       colors: {
         dlc: {
-          blue: "#0C59D4",
-          "blue-hover": "#0947AD",
-          "blue-dark": "#072F75",
-          "blue-light": "#EFF5FF",
+          // 600-Family Brand Color Tokens
+          blue: "#2120EA",
+          "blue-hover": "#1A1ABB",
+          "blue-dark": "#14138C",
+          "blue-light": "#F1F4F9",
+          primary: "#2120EA",
+          "primary-hover": "#1A1ABB",
+          "primary-dark": "#14138C",
+          secondary: "#FF0076",
+          success: "#00CA98",
+          warning: "#FFBB3D",
+          danger: "#FF0008",
+          info: "#00A2FF",
+          light: "#F1F4F9",
+          muted: "#78787C",
+          dark: "#1E1926",
+          black: "#00000A",
         },
       },
       fontFamily: {
-        sans: ["var(--font-jakarta)", "Plus Jakarta Sans", "Inter", "sans-serif"],
+        sans: ["var(--font-roboto)", "Roboto", "system-ui", "sans-serif"],
+        heading: ["var(--font-poppins)", "Poppins", "system-ui", "sans-serif"],
+        display: ["var(--font-poppins)", "Poppins", "system-ui", "sans-serif"],
+        poppins: ["var(--font-poppins)", "Poppins", "system-ui", "sans-serif"],
+        roboto: ["var(--font-roboto)", "Roboto", "system-ui", "sans-serif"],
       },
       keyframes: {
         "marquee-rtl": {

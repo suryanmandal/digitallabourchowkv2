@@ -72,11 +72,11 @@ export default function PartnershipsPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12">
           
           <div className="flex items-center gap-2 text-xs font-bold text-slate-500 uppercase tracking-widest mb-4">
-            <Link href="/" className="hover:text-[#0C59D4] transition-colors">Home</Link>
+            <Link href="/" className="hover:text-[#2120EA] transition-colors">Home</Link>
             <span>/</span>
-            <Link href="/about-us" className="hover:text-[#0C59D4] transition-colors">About Us</Link>
+            <Link href="/about-us" className="hover:text-[#2120EA] transition-colors">About Us</Link>
             <span>/</span>
-            <span className="text-[#0C59D4]">Institutional Partners</span>
+            <span className="text-[#2120EA]">Institutional Partners</span>
           </div>
 
           <div className="max-w-3xl">
@@ -86,7 +86,7 @@ export default function PartnershipsPage() {
             </div>
 
             <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black text-slate-900 tracking-tight leading-[1.15] mb-5">
-              Strategic Partnerships & <span className="text-[#0C59D4]">Enterprise Collaborations</span>.
+              Strategic Partnerships & <span className="text-[#2120EA]">Enterprise Collaborations</span>.
             </h1>
 
             <p className="text-base sm:text-lg text-slate-600 leading-relaxed font-normal">
@@ -104,7 +104,7 @@ export default function PartnershipsPage() {
       <section className="w-full py-16 sm:py-20 px-4 sm:px-8 lg:px-12 max-w-7xl mx-auto">
         
         <div className="mb-10">
-          <span className="text-xs font-black tracking-widest text-[#0C59D4] uppercase">
+          <span className="text-xs font-black tracking-widest text-[#2120EA] uppercase">
             Institutional Backing
           </span>
           <h2 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight mt-1">
@@ -119,7 +119,7 @@ export default function PartnershipsPage() {
               className="partner-card bg-white rounded-2xl p-7 border border-slate-200/90 shadow-sm flex flex-col justify-between hover:shadow-xl transition-all"
             >
               <div>
-                <span className="text-[11px] font-black tracking-widest text-[#0C59D4] uppercase">
+                <span className="text-[11px] font-black tracking-widest text-[#2120EA] uppercase">
                   {item.role}
                 </span>
                 <h3 className="text-xl font-bold text-slate-900 mt-1 mb-3">
@@ -142,7 +142,7 @@ export default function PartnershipsPage() {
         {/* BUILDERS, CONTRACTORS & LOGO SHOWCASE                                     */}
         {/* ========================================================================= */}
         <div className="mb-8">
-          <span className="text-xs font-black tracking-widest text-[#0C59D4] uppercase">
+          <span className="text-xs font-black tracking-widest text-[#2120EA] uppercase">
             Trusted By Builders & Institutions
           </span>
           <h3 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight mt-1">
@@ -172,7 +172,7 @@ export default function PartnershipsPage() {
         {/* Collaboration Form Callout */}
         <div className="mt-16 bg-white rounded-2xl p-8 sm:p-10 border border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-6 shadow-sm">
           <div>
-            <span className="text-xs font-black tracking-widest text-[#0C59D4] uppercase">
+            <span className="text-xs font-black tracking-widest text-[#2120EA] uppercase">
               Partner With Us
             </span>
             <h4 className="text-xl sm:text-2xl font-black text-slate-900 mt-1">
@@ -186,7 +186,7 @@ export default function PartnershipsPage() {
           <div className="flex flex-col sm:flex-row items-center gap-3 flex-shrink-0">
             <a
               href="mailto:info@digitallabourchowk.com"
-              className="px-6 py-3 rounded-lg bg-[#0C59D4] hover:bg-[#0947AD] text-white font-bold text-xs sm:text-sm uppercase tracking-wider flex items-center gap-2 shadow-sm transition-all"
+              className="px-6 py-3 rounded-lg bg-[#2120EA] hover:bg-[#1A1ABB] text-white font-bold text-xs sm:text-sm uppercase tracking-wider flex items-center gap-2 shadow-sm transition-all"
             >
               <Mail className="w-4 h-4" />
               <span>Partner Inquiry</span>
@@ -195,7 +195,7 @@ export default function PartnershipsPage() {
               href="tel:+917070999175"
               className="px-5 py-3 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs sm:text-sm transition-colors flex items-center gap-2"
             >
-              <Phone className="w-3.5 h-3.5 text-[#0C59D4]" />
+              <Phone className="w-3.5 h-3.5 text-[#2120EA]" />
               <span>+91-7070999175</span>
             </a>
           </div>
@@ -210,14 +210,14 @@ export default function PartnershipsPage() {
         <div className="max-w-5xl mx-auto px-4 sm:px-8 flex flex-wrap items-center justify-between gap-4">
           <Link
             href="/media-coverage"
-            className="text-xs sm:text-sm font-bold text-slate-600 hover:text-[#0C59D4] transition-colors"
+            className="text-xs sm:text-sm font-bold text-slate-600 hover:text-[#2120EA] transition-colors"
           >
             &larr; Previous: Media Coverage
           </Link>
 
           <Link
             href="/about-us"
-            className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#0C59D4] hover:underline"
+            className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#2120EA] hover:underline"
           >
             <span>Back to About Us Hub</span>
             <ArrowRight className="w-4 h-4" />

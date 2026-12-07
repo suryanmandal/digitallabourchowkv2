@@ -88,21 +88,21 @@ export default function HistoryPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12">
           
           <div className="flex items-center gap-2 text-xs font-bold text-slate-500 uppercase tracking-widest mb-4">
-            <Link href="/" className="hover:text-[#0C59D4] transition-colors">Home</Link>
+            <Link href="/" className="hover:text-[#2120EA] transition-colors">Home</Link>
             <span>/</span>
-            <Link href="/about-us" className="hover:text-[#0C59D4] transition-colors">About Us</Link>
+            <Link href="/about-us" className="hover:text-[#2120EA] transition-colors">About Us</Link>
             <span>/</span>
-            <span className="text-[#0C59D4]">Our History</span>
+            <span className="text-[#2120EA]">Our History</span>
           </div>
 
           <div className="max-w-3xl">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 border border-blue-200 text-[#0C59D4] text-xs font-bold uppercase tracking-wider mb-4">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 border border-blue-200 text-[#2120EA] text-xs font-bold uppercase tracking-wider mb-4">
               <History className="w-3.5 h-3.5" />
               <span>Our Journey (2020 – 2026)</span>
             </div>
 
             <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black text-slate-900 tracking-tight leading-[1.15] mb-5">
-              From CIMPS Incubation to <span className="text-[#0C59D4]">Solving India&apos;s Daily-Wage Challenges</span>.
+              From CIMPS Incubation to <span className="text-[#2120EA]">Solving India&apos;s Daily-Wage Challenges</span>.
             </h1>
 
             <p className="text-base sm:text-lg text-slate-600 leading-relaxed font-normal">
@@ -119,19 +119,19 @@ export default function HistoryPage() {
       {/* CHRONOLOGICAL INTERACTIVE TIMELINE                                        */}
       {/* ========================================================================= */}
       <section className="w-full py-16 sm:py-20 px-4 sm:px-8 lg:px-12 max-w-5xl mx-auto">
-        <div className="relative border-l-2 border-[#0C59D4]/30 ml-4 sm:ml-8 pl-6 sm:pl-10 space-y-12">
+        <div className="relative border-l-2 border-[#2120EA]/30 ml-4 sm:ml-8 pl-6 sm:pl-10 space-y-12">
           
           {timelineEvents.map((evt, idx) => (
             <div key={idx} className="timeline-card relative group">
               
               {/* Timeline Pin Dot */}
-              <div className="absolute -left-[31px] sm:-left-[47px] top-1.5 w-5 h-5 rounded-full bg-white border-4 border-[#0C59D4] shadow-md group-hover:scale-125 transition-transform" />
+              <div className="absolute -left-[31px] sm:-left-[47px] top-1.5 w-5 h-5 rounded-full bg-white border-4 border-[#2120EA] shadow-md group-hover:scale-125 transition-transform" />
 
               <div className="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200/90 shadow-sm hover:shadow-xl transition-all duration-200">
                 <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
                   <div className="flex items-center gap-3">
-                    <span className="text-xl sm:text-2xl font-black text-[#0C59D4]">{evt.year}</span>
-                    <span className="text-xs font-bold px-2.5 py-0.5 rounded-full bg-blue-50 text-[#0C59D4] border border-blue-100 uppercase tracking-wider">
+                    <span className="text-xl sm:text-2xl font-black text-[#2120EA]">{evt.year}</span>
+                    <span className="text-xs font-bold px-2.5 py-0.5 rounded-full bg-blue-50 text-[#2120EA] border border-blue-100 uppercase tracking-wider">
                       {evt.badge}
                     </span>
                   </div>
@@ -162,14 +162,14 @@ export default function HistoryPage() {
         <div className="max-w-5xl mx-auto px-4 sm:px-8 flex flex-wrap items-center justify-between gap-4">
           <Link
             href="/about-us"
-            className="text-xs sm:text-sm font-bold text-slate-600 hover:text-[#0C59D4] transition-colors"
+            className="text-xs sm:text-sm font-bold text-slate-600 hover:text-[#2120EA] transition-colors"
           >
             &larr; Back to About Us Hub
           </Link>
 
           <Link
             href="/about-us/vision-mission"
-            className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#0C59D4] hover:underline"
+            className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#2120EA] hover:underline"
           >
             <span>Next: Vision & Mission</span>
             <ArrowRight className="w-4 h-4" />

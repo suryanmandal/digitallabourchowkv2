@@ -2,9 +2,53 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  --dlc-white: #ffffff;
+  --dlc-black: #00000a;
+  --dlc-primary: #2120ea;
+  --dlc-primary-hover: #1a1abb;
+  --dlc-primary-dark: #14138c;
+  --dlc-light: #f1f4f9;
+  --dlc-muted: #78787c;
+  --dlc-dark: #1e1926;
+  --dlc-info: #00a2ff;
+  --dlc-danger: #ff0008;
+  --dlc-warning: #ffbb3d;
+  --dlc-success: #00ca98;
+  --dlc-secondary: #ff0076;
+}
+
 @layer base {
+  html,
   body {
-    @apply bg-white text-slate-900 antialiased;
+    font-family: var(--font-roboto), "Roboto", system-ui, -apple-system, sans-serif;
+    @apply bg-white text-[#1E1926] antialiased;
+  }
+
+  /* Poppins leads for headlines, subheadings, numbers/stats, and action buttons */
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6,
+  button,
+  [role="button"],
+  .font-heading,
+  .tabular-nums {
+    font-family: var(--font-poppins), "Poppins", system-ui, sans-serif;
+  }
+
+  /* Roboto supports descriptions, body copy, pointers, tables, and UI inputs */
+  p,
+  li,
+  td,
+  th,
+  input,
+  textarea,
+  select,
+  label {
+    font-family: var(--font-roboto), "Roboto", system-ui, sans-serif;
   }
 }
 
@@ -13,8 +57,8 @@
   background-color: #ffffff;
   background-image: repeating-linear-gradient(
     -45deg,
-    rgba(12, 89, 212, 0.02) 0px,
-    rgba(12, 89, 212, 0.02) 2px,
+    rgba(33, 32, 234, 0.025) 0px,
+    rgba(33, 32, 234, 0.025) 2px,
     transparent 2px,
     transparent 16px
   );

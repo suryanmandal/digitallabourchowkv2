@@ -424,7 +424,7 @@ export default function TestingPage() {
               type="button"
               onClick={prevSlide}
               aria-label="Previous team card"
-              className="w-10 h-10 rounded-full border border-white/25 bg-white/5 hover:bg-[#0C59D4] hover:border-[#0C59D4] text-white flex items-center justify-center transition-colors"
+              className="w-10 h-10 rounded-full border border-white/25 bg-white/5 hover:bg-[#2120EA] hover:border-[#2120EA] text-white flex items-center justify-center transition-colors"
             >
               <ChevronLeft className="w-4 h-4" />
             </button>
@@ -432,7 +432,7 @@ export default function TestingPage() {
               type="button"
               onClick={nextSlide}
               aria-label="Next team card"
-              className="w-10 h-10 rounded-full border border-white/25 bg-white/5 hover:bg-[#0C59D4] hover:border-[#0C59D4] text-white flex items-center justify-center transition-colors"
+              className="w-10 h-10 rounded-full border border-white/25 bg-white/5 hover:bg-[#2120EA] hover:border-[#2120EA] text-white flex items-center justify-center transition-colors"
             >
               <ChevronRight className="w-4 h-4" />
             </button>

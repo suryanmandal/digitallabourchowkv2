@@ -295,7 +295,7 @@ export default function WorkerLanyardHero() {
               <div className="flex items-center justify-between pt-3 pb-4 border-b border-white/15">
                 <div className="flex items-center gap-2">
                   <div className="w-8 h-8 rounded-lg bg-white p-1 flex items-center justify-center shadow-md">
-                    <span className="font-black text-[#0C59D4] text-xs">DLC</span>
+                    <span className="font-black text-[#2120EA] text-xs">DLC</span>
                   </div>
                   <div>
                     <h3 className="text-xs font-black tracking-wider text-white uppercase leading-none">

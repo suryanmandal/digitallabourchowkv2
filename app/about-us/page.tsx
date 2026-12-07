@@ -221,8 +221,8 @@ export default function AboutUsPage() {
       <div className="hidden sm:block w-full bg-white border-b border-slate-200/80 shadow-xs py-8 px-4 sm:px-8">
         <div className="max-w-7xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-6 sm:gap-8">
           {stats.map((s, idx) => (
-            <div key={idx} className="flex flex-col border-l-2 border-[#0C59D4]/40 pl-4">
-              <span className="text-2xl sm:text-3xl font-black text-[#0C59D4] tracking-tight">{s.value}</span>
+            <div key={idx} className="flex flex-col border-l-2 border-[#2120EA]/40 pl-4">
+              <span className="text-2xl sm:text-3xl font-black text-[#2120EA] tracking-tight">{s.value}</span>
               <span className="text-xs sm:text-sm font-bold text-slate-900 mt-0.5">{s.label}</span>
               <span className="text-[11px] text-slate-500 font-normal">{s.sub}</span>
             </div>
@@ -235,7 +235,7 @@ export default function AboutUsPage() {
       {/* ========================================================================= */}
       <section className="w-full py-10 sm:py-16 lg:py-24 px-4 sm:px-8 lg:px-12 max-w-7xl mx-auto">
         <div className="mb-6 sm:mb-10 lg:mb-12">
-          <span className="text-xs font-black tracking-widest text-[#0C59D4] uppercase">
+          <span className="text-xs font-black tracking-widest text-[#2120EA] uppercase">
             The Digital Labour Chowk Model
           </span>
           <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black text-slate-900 tracking-tight mt-1">
@@ -270,7 +270,7 @@ export default function AboutUsPage() {
           >
             {/* Background Image with Zoom on Hover */}
             <img
-              src="/images/about-us/bento-origin-story.jpg"
+              src="/images/about-us/bento-origin-story.webp"
               alt="The Origin Story - Daily Labour Chowk Struggle"
               className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-108"
             />
@@ -323,7 +323,7 @@ export default function AboutUsPage() {
           >
             {/* Background Image with Zoom on Hover */}
             <img
-              src="/images/about-us/bento-zero-commission.jpg"
+              src="/images/about-us/bento-zero-commission.webp"
               alt="0% Commission Promise - Digital Labour Chowk"
               className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-108"
             />
@@ -364,7 +364,7 @@ export default function AboutUsPage() {
           >
             {/* Background Image with Zoom on Hover */}
             <img
-              src="/images/about-us/bento-rapid-sla.jpg"
+              src="/images/about-us/bento-rapid-sla.webp"
               alt="2-Hour Rapid SLA - Contractor Mobilization"
               className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-108"
             />
@@ -405,7 +405,7 @@ export default function AboutUsPage() {
           >
             {/* Background Image with Zoom on Hover */}
             <img
-              src="/images/about-us/bento-super-founders.jpg"
+              src="/images/about-us/bento-super-founders.webp"
               alt="Amazon MX Player Bharat Ke Super Founders"
               className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-108"
             />
@@ -457,7 +457,7 @@ export default function AboutUsPage() {
           >
             {/* Background Image with Zoom on Hover */}
             <img
-              src="/images/about-us/bento-innovation-awards.jpg"
+              src="/images/about-us/bento-innovation-awards.webp"
               alt="Hitachi Innovation Award & Startup India Recognized"
               className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-108"
             />
@@ -636,7 +636,7 @@ export default function AboutUsPage() {
                       value={askQuery}
                       onChange={(e) => setAskQuery(e.target.value)}
                       placeholder={PROMPTS[promptIdx]}
-                      className="w-full pl-3 pr-10 py-2 rounded-xl bg-white/10 border border-white/15 text-xs text-white placeholder-slate-400 focus:outline-none focus:border-[#0C59D4] focus:bg-white/15 transition-all"
+                      className="w-full pl-3 pr-10 py-2 rounded-xl bg-white/10 border border-white/15 text-xs text-white placeholder-slate-400 focus:outline-none focus:border-[#2120EA] focus:bg-white/15 transition-all"
                     />
                     <button
                       type="submit"
@@ -702,7 +702,7 @@ export default function AboutUsPage() {
       {/* ========================================================================= */}
       {/* 5. CALL TO ACTION                                                         */}
       {/* ========================================================================= */}
-      <section className="w-full bg-[#0C59D4] text-white py-14 px-4 sm:px-8 text-center">
+      <section className="w-full bg-[#2120EA] text-white py-14 px-4 sm:px-8 text-center">
         <div className="max-w-3xl mx-auto">
           <h3 className="text-2xl sm:text-3xl font-black tracking-tight mb-3">
             Ready to Build With Verified Manpower?
@@ -713,7 +713,7 @@ export default function AboutUsPage() {
           <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-4">
             <a
               href="https://onboarding.digitallabourchowk.com/login"
-              className="px-6 py-3 rounded-lg bg-white text-[#0C59D4] font-bold text-xs sm:text-sm uppercase tracking-wider hover:bg-blue-50 shadow-md transition-all active:scale-95"
+              className="px-6 py-3 rounded-lg bg-white text-[#2120EA] font-bold text-xs sm:text-sm uppercase tracking-wider hover:bg-blue-50 shadow-md transition-all active:scale-95"
             >
               Get in Touch
             </a>

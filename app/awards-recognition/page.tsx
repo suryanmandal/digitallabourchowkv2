@@ -146,7 +146,7 @@ function AwardCard({
 
         <div className="p-5">
           <div className="flex items-center justify-between mb-2">
-            <span className="text-[11px] font-bold text-[#0C59D4] uppercase tracking-wider tabular-nums">
+            <span className="text-[11px] font-bold text-[#2120EA] uppercase tracking-wider tabular-nums">
               {award.year}
             </span>
             <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-50 text-amber-700 border border-amber-100">
@@ -154,7 +154,7 @@ function AwardCard({
             </span>
           </div>
 
-          <h3 className="text-base font-bold text-slate-900 group-hover:text-[#0C59D4] transition-colors mb-1 line-clamp-2">
+          <h3 className="text-base font-bold text-slate-900 group-hover:text-[#2120EA] transition-colors mb-1 line-clamp-2">
             {award.title}
           </h3>
 
@@ -170,7 +170,7 @@ function AwardCard({
         <button
           type="button"
           onClick={() => onInspect(award)}
-          className="w-full py-2 rounded-lg bg-slate-50 hover:bg-blue-50 text-[#0C59D4] text-xs font-bold border border-slate-200/80 transition-colors flex items-center justify-center gap-1.5"
+          className="w-full py-2 rounded-lg bg-slate-50 hover:bg-blue-50 text-[#2120EA] text-xs font-bold border border-slate-200/80 transition-colors flex items-center justify-center gap-1.5"
         >
           <Trophy className="w-3.5 h-3.5" />
           <span>Inspect Certificate</span>
@@ -406,15 +406,15 @@ export default function AwardsRecognitionPage() {
       <section className="relative w-full bg-gradient-to-b from-white to-slate-50 pt-10 pb-8 lg:pt-14 lg:pb-10 border-b border-slate-200/80">
         <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12">
           <div className="flex items-center gap-2 text-xs font-bold text-slate-500 uppercase tracking-widest mb-4">
-            <Link href="/" className="hover:text-[#0C59D4] transition-colors">
+            <Link href="/" className="hover:text-[#2120EA] transition-colors">
               Home
             </Link>
             <span>/</span>
-            <Link href="/about-us" className="hover:text-[#0C59D4] transition-colors">
+            <Link href="/about-us" className="hover:text-[#2120EA] transition-colors">
               About Us
             </Link>
             <span>/</span>
-            <span className="text-[#0C59D4]">Awards &amp; Recognitions</span>
+            <span className="text-[#2120EA]">Awards &amp; Recognitions</span>
           </div>
 
           <div className="max-w-3xl">
@@ -425,7 +425,7 @@ export default function AwardsRecognitionPage() {
 
             <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black text-slate-900 tracking-tight leading-[1.15] mb-5">
               Recognized by the Nation.{" "}
-              <span className="text-[#0C59D4]">Celebrated for Impact</span>.
+              <span className="text-[#2120EA]">Celebrated for Impact</span>.
             </h1>
 
             <p className="text-base sm:text-lg text-slate-600 leading-relaxed font-normal">
@@ -460,8 +460,8 @@ export default function AwardsRecognitionPage() {
                       }}
                       className={`shrink-0 inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-bold tracking-tight transition-all duration-200 border ${
                         isActive
-                          ? "bg-[#0C59D4] text-white border-[#0C59D4] shadow-md shadow-blue-600/20"
-                          : "bg-white text-slate-600 border-slate-200 hover:border-blue-300 hover:text-[#0C59D4]"
+                          ? "bg-[#2120EA] text-white border-[#2120EA] shadow-md shadow-blue-600/20"
+                          : "bg-white text-slate-600 border-slate-200 hover:border-blue-300 hover:text-[#2120EA]"
                       }`}
                     >
                       <span
@@ -489,7 +489,7 @@ export default function AwardsRecognitionPage() {
                   type="button"
                   onClick={() => scrollRow("left")}
                   aria-label={`Scroll ${activeYear} awards left`}
-                  className="p-2 rounded-full bg-white border border-slate-200 text-slate-700 hover:border-[#0C59D4] hover:text-[#0C59D4] transition-colors shadow-xs"
+                  className="p-2 rounded-full bg-white border border-slate-200 text-slate-700 hover:border-[#2120EA] hover:text-[#2120EA] transition-colors shadow-xs"
                 >
                   <ChevronLeft className="w-4 h-4" />
                 </button>
@@ -497,7 +497,7 @@ export default function AwardsRecognitionPage() {
                   type="button"
                   onClick={() => scrollRow("right")}
                   aria-label={`Scroll ${activeYear} awards right`}
-                  className="p-2 rounded-full bg-white border border-slate-200 text-slate-700 hover:border-[#0C59D4] hover:text-[#0C59D4] transition-colors shadow-xs"
+                  className="p-2 rounded-full bg-white border border-slate-200 text-slate-700 hover:border-[#2120EA] hover:text-[#2120EA] transition-colors shadow-xs"
                 >
                   <ChevronRight className="w-4 h-4" />
                 </button>
@@ -523,7 +523,7 @@ export default function AwardsRecognitionPage() {
               <button
                 type="button"
                 onClick={() => setShowAll((prev) => !prev)}
-                className="inline-flex items-center gap-2 px-7 py-3 rounded-full bg-white hover:bg-[#0C59D4] text-slate-900 hover:text-white border border-slate-300 hover:border-[#0C59D4] text-sm font-bold shadow-xs transition-all duration-200"
+                className="inline-flex items-center gap-2 px-7 py-3 rounded-full bg-white hover:bg-[#2120EA] text-slate-900 hover:text-white border border-slate-300 hover:border-[#2120EA] text-sm font-bold shadow-xs transition-all duration-200"
               >
                 <span>{showAll ? "Show Featured 8" : "View All"}</span>
                 {showAll ? (
@@ -561,7 +561,7 @@ export default function AwardsRecognitionPage() {
             <button
               type="button"
               onClick={() => setActiveYear("All")}
-              className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-[#0C59D4] text-white text-xs font-bold hover:bg-blue-700 transition-colors"
+              className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-[#2120EA] text-white text-xs font-bold font-heading hover:bg-[#1A1ABB] transition-colors"
             >
               <span>Return to All Years</span>
               <ArrowRight className="w-3.5 h-3.5" />
@@ -573,7 +573,7 @@ export default function AwardsRecognitionPage() {
       {/* ========================================================================= */}
       {/* SECTION 3: COBALT CTA BANNER WITH MONOLINE CONSTRUCTION SITE LINE ART     */}
       {/* ========================================================================= */}
-      <section className="relative w-full overflow-hidden bg-gradient-to-br from-[#0661CB] via-[#0758BC] to-[#054AA2] text-white py-16 sm:py-20 lg:py-24">
+      <section className="relative w-full overflow-hidden bg-gradient-to-br from-[#2120EA] via-[#1A1ABB] to-[#14138C] text-white py-16 sm:py-20 lg:py-24">
         {/* Bottom-Right Custom Monoline Construction Site, Crane & Labourers Line Art */}
         <ConstructionSiteMonolineArt />
 
@@ -585,7 +585,7 @@ export default function AwardsRecognitionPage() {
           </h2>
 
           {/* Short Horizontal Accent Rule */}
-          <div className="w-8 h-[3px] bg-emerald-400 mx-auto mt-5 mb-12 rounded-full" />
+          <div className="w-8 h-[3px] bg-[#00CA98] mx-auto mt-5 mb-12 rounded-full" />
 
           {/* 5-Metric Row with Subtle Vertical Hairline Dividers */}
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-y-8 lg:gap-y-0 lg:divide-x lg:divide-white/25 max-w-5xl mx-auto mb-12">
@@ -596,7 +596,7 @@ export default function AwardsRecognitionPage() {
                   idx === IMPACT_METRICS.length - 1 ? "col-span-2 sm:col-span-1" : ""
                 }`}
               >
-                <div className="text-3xl sm:text-4xl lg:text-[42px] font-medium tracking-tight text-white tabular-nums leading-none">
+                <div className="text-3xl sm:text-4xl lg:text-[42px] font-semibold font-heading tracking-tight text-white tabular-nums leading-none">
                   {metric.value}
                 </div>
                 <div className="mt-2.5 text-xs sm:text-sm text-blue-100/90 font-normal">
@@ -610,7 +610,7 @@ export default function AwardsRecognitionPage() {
           <div>
             <Link
               href="/about-us"
-              className="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-[3px] border border-white/55 hover:border-white hover:bg-white/10 text-white text-xs sm:text-sm font-semibold tracking-wider uppercase transition-all duration-200"
+              className="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-[3px] border border-white/55 hover:border-white hover:bg-white/10 text-white text-xs sm:text-sm font-heading font-semibold tracking-wider uppercase transition-all duration-200"
             >
               <span>More About DLC</span>
               <ChevronRight className="w-4 h-4" />
@@ -633,7 +633,7 @@ export default function AwardsRecognitionPage() {
           >
             <div className="flex items-center justify-between p-4 border-b border-slate-100">
               <div className="min-w-0 pr-4">
-                <p className="text-[11px] font-bold text-[#0C59D4] uppercase tracking-wider">
+                <p className="text-[11px] font-bold text-[#2120EA] uppercase tracking-wider">
                   {selectedAward.year} &middot; {selectedAward.org}
                 </p>
                 <h4 className="text-sm font-bold text-slate-900 truncate">
@@ -694,14 +694,14 @@ export default function AwardsRecognitionPage() {
         <div className="max-w-5xl mx-auto px-4 sm:px-8 flex flex-wrap items-center justify-between gap-4">
           <Link
             href="/about-us/footprint"
-            className="text-xs sm:text-sm font-bold text-slate-600 hover:text-[#0C59D4] transition-colors"
+            className="text-xs sm:text-sm font-bold text-slate-600 hover:text-[#2120EA] transition-colors"
           >
             &larr; Previous: Our Footprint
           </Link>
 
           <Link
             href="/media-coverage"
-            className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#0C59D4] hover:underline"
+            className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#2120EA] hover:underline"
           >
             <span>Next: Media Coverage</span>
             <ArrowRight className="w-4 h-4" />

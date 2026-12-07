@@ -2,14 +2,20 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import GoogleTranslateProvider from "@/components/GoogleTranslateProvider";
 import type { Metadata } from "next";
-import localFont from "next/font/local";
+import { Poppins, Roboto } from "next/font/google";
 import "./globals.css";
 
-const jakarta = localFont({
-  src: "../public/fonts/PlusJakartaSans-VariableFont.woff2",
-  variable: "--font-jakarta",
+const poppins = Poppins({
+  subsets: ["latin"],
+  weight: ["500", "600", "700", "800"],
+  variable: "--font-poppins",
   display: "swap",
-  weight: "400 800",
+});
+
+const roboto = Roboto({
+  subsets: ["latin"],
+  variable: "--font-roboto",
+  display: "swap",
 });
 
 export const metadata: Metadata = {
@@ -33,8 +39,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={jakarta.variable}>
-      <body className="font-sans min-h-screen bg-white text-slate-900 overflow-x-hidden flex flex-col">
+    <html lang="en" className={`${poppins.variable} ${roboto.variable}`}>
+      <body className="font-sans min-h-screen bg-white text-[#1E1926] overflow-x-hidden flex flex-col">
         <GoogleTranslateProvider>
           {/* GLOBAL HEADER: Utility Bar, Brand Nav & Mega Menus */}
           <Header />

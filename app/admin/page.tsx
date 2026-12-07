@@ -63,7 +63,7 @@ export default function AdminDashboardPage() {
 
           <Link
             href="/admin/blogs?create=post"
-            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#0C59D4] hover:bg-blue-500 text-white font-bold text-xs shadow-lg shadow-blue-600/25 transition-all active:scale-95"
+            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#2120EA] hover:bg-blue-500 text-white font-bold text-xs shadow-lg shadow-blue-600/25 transition-all active:scale-95"
           >
             <PlusCircle className="w-3.5 h-3.5" />
             <span>+ New Post (Latest)</span>

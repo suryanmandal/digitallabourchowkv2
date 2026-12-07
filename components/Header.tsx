@@ -121,9 +121,9 @@ export default function Header() {
           {/* Phone Helpline */}
           <a
             href="tel:+917070999175"
-            className="flex items-center gap-1.5 font-semibold text-slate-700 hover:text-[#0C59D4] transition-colors"
+            className="flex items-center gap-1.5 font-semibold text-slate-700 hover:text-[#2120EA] transition-colors"
           >
-            <Phone className="w-3.5 h-3.5 text-[#0C59D4]" />
+            <Phone className="w-3.5 h-3.5 text-[#2120EA]" />
             <span className="text-[11px] sm:text-xs">+91-7070999175</span>
           </a>
 
@@ -132,7 +132,7 @@ export default function Header() {
             <a
               href="mailto:info@digitallabourchowk.com"
               aria-label="Email Digital Labour Chowk"
-              className="hover:text-[#0C59D4] transition-colors"
+              className="hover:text-[#2120EA] transition-colors"
             >
               <Mail className="w-3.5 h-3.5" />
             </a>
@@ -141,7 +141,7 @@ export default function Header() {
               target="_blank"
               rel="noreferrer"
               aria-label="Instagram"
-              className="hover:text-[#0C59D4] transition-colors"
+              className="hover:text-[#2120EA] transition-colors"
             >
               <Instagram className="w-3.5 h-3.5" />
             </a>
@@ -150,7 +150,7 @@ export default function Header() {
               target="_blank"
               rel="noreferrer"
               aria-label="Facebook"
-              className="hover:text-[#0C59D4] transition-colors"
+              className="hover:text-[#2120EA] transition-colors"
             >
               <Facebook className="w-3.5 h-3.5" />
             </a>
@@ -160,7 +160,7 @@ export default function Header() {
               target="_blank"
               rel="noreferrer"
               aria-label="X Twitter"
-              className="hover:text-[#0C59D4] transition-colors"
+              className="hover:text-[#2120EA] transition-colors"
             >
               <svg className="w-3 h-3 fill-current" viewBox="0 0 24 24">
                 <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
@@ -171,7 +171,7 @@ export default function Header() {
               target="_blank"
               rel="noreferrer"
               aria-label="LinkedIn"
-              className="hover:text-[#0C59D4] transition-colors"
+              className="hover:text-[#2120EA] transition-colors"
             >
               <Linkedin className="w-3.5 h-3.5" />
             </a>
@@ -231,13 +231,13 @@ export default function Header() {
                 href="/"
                 onClick={() => setActiveDropdown(null)}
                 className={`transition-colors duration-150 whitespace-nowrap ${
-                  isHomeActive ? "text-[#0C59D4] font-semibold" : "hover:text-[#0C59D4]"
+                  isHomeActive ? "text-[#2120EA] font-semibold" : "hover:text-[#2120EA]"
                 }`}
               >
                 <span>Home</span>
               </Link>
               {isHomeActive && (
-                <span className="absolute bottom-3 left-0 right-0 h-[3.5px] bg-[#0C59D4] rounded-full transition-all" />
+                <span className="absolute bottom-3 left-0 right-0 h-[3.5px] bg-[#2120EA] rounded-full transition-all" />
               )}
             </div>
 
@@ -247,13 +247,13 @@ export default function Header() {
                 href="/about-us"
                 onClick={() => setActiveDropdown(null)}
                 className={`transition-colors duration-150 whitespace-nowrap ${
-                  isAboutActive ? "text-[#0C59D4] font-semibold" : "hover:text-[#0C59D4]"
+                  isAboutActive ? "text-[#2120EA] font-semibold" : "hover:text-[#2120EA]"
                 }`}
               >
                 <span>About</span>
               </Link>
               {isAboutActive && (
-                <span className="absolute bottom-3 left-0 right-0 h-[3.5px] bg-[#0C59D4] rounded-full transition-all" />
+                <span className="absolute bottom-3 left-0 right-0 h-[3.5px] bg-[#2120EA] rounded-full transition-all" />
               )}
             </div>
 
@@ -263,13 +263,13 @@ export default function Header() {
                 href="/worker"
                 onClick={() => setActiveDropdown(null)}
                 className={`transition-colors duration-150 whitespace-nowrap ${
-                  isWorkerActive ? "text-[#0C59D4] font-semibold" : "hover:text-[#0C59D4]"
+                  isWorkerActive ? "text-[#2120EA] font-semibold" : "hover:text-[#2120EA]"
                 }`}
               >
                 <span>Worker</span>
               </Link>
               {isWorkerActive && (
-                <span className="absolute bottom-3 left-0 right-0 h-[3.5px] bg-[#0C59D4] rounded-full transition-all" />
+                <span className="absolute bottom-3 left-0 right-0 h-[3.5px] bg-[#2120EA] rounded-full transition-all" />
               )}
             </div>
 
@@ -285,19 +285,19 @@ export default function Header() {
                 aria-expanded={activeDropdown === "business"}
                 className={`flex items-center gap-1 cursor-pointer transition-colors duration-150 focus:outline-none whitespace-nowrap ${
                   activeDropdown === "business" || isBusinessActive
-                    ? "text-[#0C59D4] font-semibold"
-                    : "hover:text-[#0C59D4]"
+                    ? "text-[#2120EA] font-semibold"
+                    : "hover:text-[#2120EA]"
                 }`}
               >
                 <span>Business</span>
                 <ChevronDown
                   className={`w-3.5 h-3.5 transition-transform duration-200 ${
-                    activeDropdown === "business" ? "rotate-180 text-[#0C59D4]" : "text-slate-500"
+                    activeDropdown === "business" ? "rotate-180 text-[#2120EA]" : "text-slate-500"
                   }`}
                 />
               </button>
               {isBusinessActive && (
-                <span className="absolute bottom-3 left-0 right-0 h-[3.5px] bg-[#0C59D4] rounded-full transition-all" />
+                <span className="absolute bottom-3 left-0 right-0 h-[3.5px] bg-[#2120EA] rounded-full transition-all" />
               )}
 
               {/* Business Dropdown: 4 Core Verticals with Custom Visual Imagery */}
@@ -311,7 +311,7 @@ export default function Header() {
                     
                     {/* Top Header */}
                     <div className="flex items-center justify-between pb-3 mb-3.5 border-b border-slate-100">
-                      <span className="text-[11px] font-black uppercase tracking-wider text-[#0C59D4] flex items-center gap-1.5">
+                      <span className="text-[11px] font-black uppercase tracking-wider text-[#2120EA] flex items-center gap-1.5">
                         <span>Business Solutions</span>
                       </span>
                       <span className="text-[11px] font-medium text-slate-400">
@@ -326,12 +326,13 @@ export default function Header() {
                       <Link
                         href="/business#contractor"
                         onClick={() => setActiveDropdown(null)}
-                        className="group relative h-[165px] xl:h-[180px] rounded-2xl overflow-hidden border border-slate-200/80 shadow-xs hover:shadow-md hover:border-[#0C59D4] transition-all duration-300 block"
+                        className="group relative h-[165px] xl:h-[180px] rounded-2xl overflow-hidden border border-slate-200/80 shadow-xs hover:shadow-md hover:border-[#2120EA] transition-all duration-300 block"
                       >
                         <Image
-                          src="/images/business-dropdown/contractor.jpg"
+                          src="/images/business-dropdown/contractor.webp"
                           alt="Contractor Workforce Solutions"
                           fill
+                          sizes="260px"
                           className="object-cover group-hover:scale-105 transition-transform duration-500"
                         />
                         <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent p-3 flex flex-col justify-end">
@@ -348,12 +349,13 @@ export default function Header() {
                       <Link
                         href="/business#general-contractor"
                         onClick={() => setActiveDropdown(null)}
-                        className="group relative h-[165px] xl:h-[180px] rounded-2xl overflow-hidden border border-slate-200/80 shadow-xs hover:shadow-md hover:border-[#0C59D4] transition-all duration-300 block"
+                        className="group relative h-[165px] xl:h-[180px] rounded-2xl overflow-hidden border border-slate-200/80 shadow-xs hover:shadow-md hover:border-[#2120EA] transition-all duration-300 block"
                       >
                         <Image
-                          src="/images/business-dropdown/general-contractor.jpg"
+                          src="/images/business-dropdown/general-contractor.webp"
                           alt="General Contractor Solutions"
                           fill
+                          sizes="260px"
                           className="object-cover group-hover:scale-105 transition-transform duration-500"
                         />
                         <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent p-3 flex flex-col justify-end">
@@ -370,12 +372,13 @@ export default function Header() {
                       <Link
                         href="/business#builder-developer"
                         onClick={() => setActiveDropdown(null)}
-                        className="group relative h-[165px] xl:h-[180px] rounded-2xl overflow-hidden border border-slate-200/80 shadow-xs hover:shadow-md hover:border-[#0C59D4] transition-all duration-300 block"
+                        className="group relative h-[165px] xl:h-[180px] rounded-2xl overflow-hidden border border-slate-200/80 shadow-xs hover:shadow-md hover:border-[#2120EA] transition-all duration-300 block"
                       >
                         <Image
-                          src="/images/business-dropdown/builder-developer.jpg"
+                          src="/images/business-dropdown/builder-developer.webp"
                           alt="Builder & Developer High-Rise Projects"
                           fill
+                          sizes="260px"
                           className="object-cover group-hover:scale-105 transition-transform duration-500"
                         />
                         <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent p-3 flex flex-col justify-end">
@@ -392,12 +395,13 @@ export default function Header() {
                       <Link
                         href="/business#staffing-agency"
                         onClick={() => setActiveDropdown(null)}
-                        className="group relative h-[165px] xl:h-[180px] rounded-2xl overflow-hidden border border-slate-200/80 shadow-xs hover:shadow-md hover:border-[#0C59D4] transition-all duration-300 block"
+                        className="group relative h-[165px] xl:h-[180px] rounded-2xl overflow-hidden border border-slate-200/80 shadow-xs hover:shadow-md hover:border-[#2120EA] transition-all duration-300 block"
                       >
                         <Image
-                          src="/images/business-dropdown/staffing-agency.jpg"
+                          src="/images/business-dropdown/staffing-agency.webp"
                           alt="Staffing & Placement Agency Alliances"
                           fill
+                          sizes="260px"
                           className="object-cover group-hover:scale-105 transition-transform duration-500"
                         />
                         <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent p-3 flex flex-col justify-end">
@@ -429,19 +433,19 @@ export default function Header() {
                 aria-expanded={activeDropdown === "media"}
                 className={`flex items-center gap-1 cursor-pointer transition-colors duration-150 focus:outline-none whitespace-nowrap ${
                   activeDropdown === "media" || isMediaActive
-                    ? "text-[#0C59D4] font-semibold"
-                    : "hover:text-[#0C59D4]"
+                    ? "text-[#2120EA] font-semibold"
+                    : "hover:text-[#2120EA]"
                 }`}
               >
                 <span>Media</span>
                 <ChevronDown
                   className={`w-3.5 h-3.5 transition-transform duration-200 ${
-                    activeDropdown === "media" ? "rotate-180 text-[#0C59D4]" : "text-slate-500"
+                    activeDropdown === "media" ? "rotate-180 text-[#2120EA]" : "text-slate-500"
                   }`}
                 />
               </button>
               {isMediaActive && (
-                <span className="absolute bottom-3 left-0 right-0 h-[3.5px] bg-[#0C59D4] rounded-full transition-all" />
+                <span className="absolute bottom-3 left-0 right-0 h-[3.5px] bg-[#2120EA] rounded-full transition-all" />
               )}
 
               {/* Media Dropdown Card - Mockup Design Match */}
@@ -456,9 +460,9 @@ export default function Header() {
                     <Link
                       href="/awards-recognition"
                       onClick={() => setActiveDropdown(null)}
-                      className="flex items-center gap-3.5 px-5 py-3 text-[14.5px] font-medium text-slate-800 hover:text-[#0C59D4] hover:bg-slate-50/80 transition-colors border-b border-slate-100 group"
+                      className="flex items-center gap-3.5 px-5 py-3 text-[14.5px] font-medium text-slate-800 hover:text-[#2120EA] hover:bg-slate-50/80 transition-colors border-b border-slate-100 group"
                     >
-                      <Trophy className="w-5 h-5 text-slate-700 group-hover:text-[#0C59D4] transition-colors flex-shrink-0" />
+                      <Trophy className="w-5 h-5 text-slate-700 group-hover:text-[#2120EA] transition-colors flex-shrink-0" />
                       <span>Awards &amp; Recognition</span>
                     </Link>
 
@@ -466,9 +470,9 @@ export default function Header() {
                     <Link
                       href="/partnerships"
                       onClick={() => setActiveDropdown(null)}
-                      className="flex items-center gap-3.5 px-5 py-3 text-[14.5px] font-medium text-slate-800 hover:text-[#0C59D4] hover:bg-slate-50/80 transition-colors group"
+                      className="flex items-center gap-3.5 px-5 py-3 text-[14.5px] font-medium text-slate-800 hover:text-[#2120EA] hover:bg-slate-50/80 transition-colors group"
                     >
-                      <Handshake className="w-5 h-5 text-slate-700 group-hover:text-[#0C59D4] transition-colors flex-shrink-0" />
+                      <Handshake className="w-5 h-5 text-slate-700 group-hover:text-[#2120EA] transition-colors flex-shrink-0" />
                       <span>Partnership</span>
                     </Link>
                   </div>
@@ -482,13 +486,13 @@ export default function Header() {
                 href="/contact"
                 onClick={() => setActiveDropdown(null)}
                 className={`transition-colors duration-150 whitespace-nowrap ${
-                  isContactActive ? "text-[#0C59D4] font-semibold" : "hover:text-[#0C59D4]"
+                  isContactActive ? "text-[#2120EA] font-semibold" : "hover:text-[#2120EA]"
                 }`}
               >
                 <span>Contact Us</span>
               </Link>
               {isContactActive && (
-                <span className="absolute bottom-3 left-0 right-0 h-[3.5px] bg-[#0C59D4] rounded-full transition-all" />
+                <span className="absolute bottom-3 left-0 right-0 h-[3.5px] bg-[#2120EA] rounded-full transition-all" />
               )}
             </div>
 
@@ -504,19 +508,19 @@ export default function Header() {
                 aria-expanded={activeDropdown === "resources"}
                 className={`flex items-center gap-1 cursor-pointer transition-colors duration-150 focus:outline-none whitespace-nowrap ${
                   activeDropdown === "resources" || isResourcesActive
-                    ? "text-[#0C59D4] font-semibold"
-                    : "hover:text-[#0C59D4]"
+                    ? "text-[#2120EA] font-semibold"
+                    : "hover:text-[#2120EA]"
                 }`}
               >
                 <span>Resources</span>
                 <ChevronDown
                   className={`w-3.5 h-3.5 transition-transform duration-200 ${
-                    activeDropdown === "resources" ? "rotate-180 text-[#0C59D4]" : "text-slate-500"
+                    activeDropdown === "resources" ? "rotate-180 text-[#2120EA]" : "text-slate-500"
                   }`}
                 />
               </button>
               {isResourcesActive && (
-                <span className="absolute bottom-3 left-0 right-0 h-[3.5px] bg-[#0C59D4] rounded-full transition-all" />
+                <span className="absolute bottom-3 left-0 right-0 h-[3.5px] bg-[#2120EA] rounded-full transition-all" />
               )}
 
               {/* Resources Dropdown Card - Mockup Design Match */}
@@ -531,9 +535,9 @@ export default function Header() {
                     <Link
                       href="/blog"
                       onClick={() => setActiveDropdown(null)}
-                      className="flex items-center gap-3.5 px-5 py-3 text-[14.5px] font-medium text-slate-800 hover:text-[#0C59D4] hover:bg-slate-50/80 transition-colors border-b border-slate-100 group"
+                      className="flex items-center gap-3.5 px-5 py-3 text-[14.5px] font-medium text-slate-800 hover:text-[#2120EA] hover:bg-slate-50/80 transition-colors border-b border-slate-100 group"
                     >
-                      <FileText className="w-5 h-5 text-slate-700 group-hover:text-[#0C59D4] transition-colors flex-shrink-0" />
+                      <FileText className="w-5 h-5 text-slate-700 group-hover:text-[#2120EA] transition-colors flex-shrink-0" />
                       <span>Blogs</span>
                     </Link>
 
@@ -541,9 +545,9 @@ export default function Header() {
                     <Link
                       href="/careers"
                       onClick={() => setActiveDropdown(null)}
-                      className="flex items-center gap-3.5 px-5 py-3 text-[14.5px] font-medium text-slate-800 hover:text-[#0C59D4] hover:bg-slate-50/80 transition-colors group"
+                      className="flex items-center gap-3.5 px-5 py-3 text-[14.5px] font-medium text-slate-800 hover:text-[#2120EA] hover:bg-slate-50/80 transition-colors group"
                     >
-                      <Briefcase className="w-5 h-5 text-slate-700 group-hover:text-[#0C59D4] transition-colors flex-shrink-0" />
+                      <Briefcase className="w-5 h-5 text-slate-700 group-hover:text-[#2120EA] transition-colors flex-shrink-0" />
                       <span>Career</span>
                     </Link>
                   </div>
@@ -558,20 +562,20 @@ export default function Header() {
             {/* Desktop Cost Estimator Link */}
             <Link
               href="/cost-estimator"
-              className={`hidden lg:inline-flex items-center gap-1.5 px-4 py-2 sm:py-2.5 rounded-xl border text-[11px] sm:text-xs font-bold tracking-wide transition-all duration-200 whitespace-nowrap ${
+              className={`hidden lg:inline-flex items-center gap-1.5 px-4 py-2 sm:py-2.5 rounded-xl border text-[11px] sm:text-xs font-heading font-bold tracking-wide transition-all duration-200 whitespace-nowrap ${
                 pathname.startsWith("/cost-estimator")
-                  ? "bg-blue-50 text-[#0C59D4] border-blue-200 shadow-xs"
-                  : "bg-slate-50 hover:bg-blue-50 text-slate-700 hover:text-[#0C59D4] border-slate-200 hover:border-blue-200"
+                  ? "bg-[#F1F4F9] text-[#2120EA] border-[#2120EA]/30 shadow-xs"
+                  : "bg-[#F1F4F9]/80 hover:bg-[#F1F4F9] text-[#1E1926] hover:text-[#2120EA] border-slate-200 hover:border-[#2120EA]/30"
               }`}
             >
-              <Calculator className="w-3.5 h-3.5 text-[#0C59D4]" />
+              <Calculator className="w-3.5 h-3.5 text-[#2120EA]" />
               <span>Cost Estimator</span>
             </Link>
 
             {/* Get in Touch CTA Button */}
             <a
               href="https://onboarding.digitallabourchowk.com/login"
-              className="hidden sm:inline-flex px-4 sm:px-5 py-2 sm:py-2.5 rounded-xl bg-[#0C59D4] hover:bg-[#0947AD] text-white font-bold text-[11px] sm:text-xs tracking-wider uppercase shadow-xs hover:shadow transition-all duration-200 active:scale-95"
+              className="hidden sm:inline-flex px-4 sm:px-5 py-2 sm:py-2.5 rounded-xl bg-[#2120EA] hover:bg-[#1A1ABB] text-white font-heading font-bold text-[11px] sm:text-xs tracking-wider uppercase shadow-xs hover:shadow transition-all duration-200 active:scale-95"
             >
               Get in Touch
             </a>
@@ -580,12 +584,12 @@ export default function Header() {
             <button
               type="button"
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-              className="lg:hidden inline-flex items-center justify-center p-2 rounded-xl bg-slate-50 hover:bg-blue-50 text-slate-700 hover:text-[#0C59D4] active:scale-95 border border-slate-200 transition-all duration-200 focus:outline-none"
+              className="lg:hidden inline-flex items-center justify-center p-2 rounded-xl bg-slate-50 hover:bg-blue-50 text-slate-700 hover:text-[#2120EA] active:scale-95 border border-slate-200 transition-all duration-200 focus:outline-none"
               aria-expanded={isMobileMenuOpen}
               aria-label="Toggle navigation menu"
             >
               {isMobileMenuOpen ? (
-                <X className="w-5 h-5 text-[#0C59D4]" />
+                <X className="w-5 h-5 text-[#2120EA]" />
               ) : (
                 <Menu className="w-5 h-5 text-slate-800" />
               )}
@@ -611,12 +615,12 @@ export default function Header() {
                 onClick={() => setIsMobileMenuOpen(false)}
                 className={`flex items-center justify-between px-4 py-3 rounded-xl text-sm font-semibold transition-colors ${
                   isHomeActive
-                    ? "bg-blue-50 text-[#0C59D4]"
+                    ? "bg-blue-50 text-[#2120EA]"
                     : "text-slate-800 hover:bg-slate-50"
                 }`}
               >
                 <span>Home</span>
-                {isHomeActive && <span className="w-2 h-2 rounded-full bg-[#0C59D4]" />}
+                {isHomeActive && <span className="w-2 h-2 rounded-full bg-[#2120EA]" />}
               </Link>
 
               {/* 2. About */}
@@ -625,12 +629,12 @@ export default function Header() {
                 onClick={() => setIsMobileMenuOpen(false)}
                 className={`flex items-center justify-between px-4 py-3 rounded-xl text-sm font-semibold transition-colors ${
                   isAboutActive
-                    ? "bg-blue-50 text-[#0C59D4]"
+                    ? "bg-blue-50 text-[#2120EA]"
                     : "text-slate-800 hover:bg-slate-50"
                 }`}
               >
                 <span>About</span>
-                {isAboutActive && <span className="w-2 h-2 rounded-full bg-[#0C59D4]" />}
+                {isAboutActive && <span className="w-2 h-2 rounded-full bg-[#2120EA]" />}
               </Link>
 
               {/* 3. Worker */}
@@ -639,12 +643,12 @@ export default function Header() {
                 onClick={() => setIsMobileMenuOpen(false)}
                 className={`flex items-center justify-between px-4 py-3 rounded-xl text-sm font-semibold transition-colors ${
                   isWorkerActive
-                    ? "bg-blue-50 text-[#0C59D4]"
+                    ? "bg-blue-50 text-[#2120EA]"
                     : "text-slate-800 hover:bg-slate-50"
                 }`}
               >
                 <span>Worker</span>
-                {isWorkerActive && <span className="w-2 h-2 rounded-full bg-[#0C59D4]" />}
+                {isWorkerActive && <span className="w-2 h-2 rounded-full bg-[#2120EA]" />}
               </Link>
 
               {/* 4. Business (Accordion) */}
@@ -654,16 +658,16 @@ export default function Header() {
                   onClick={() => toggleMobileSection("business")}
                   className="w-full flex items-center justify-between p-3.5 text-left font-semibold text-sm text-slate-800 bg-slate-50/70 hover:bg-blue-50/50 transition-colors"
                 >
-                  <span className={isBusinessActive ? "text-[#0C59D4]" : ""}>Business</span>
+                  <span className={isBusinessActive ? "text-[#2120EA]" : ""}>Business</span>
                   <ChevronDown
                     className={`w-4 h-4 text-slate-500 transition-transform duration-200 ${
-                      mobileExpandedSection === "business" ? "rotate-180 text-[#0C59D4]" : ""
+                      mobileExpandedSection === "business" ? "rotate-180 text-[#2120EA]" : ""
                     }`}
                   />
                 </button>
                 {mobileExpandedSection === "business" && (
                   <div className="p-2.5 bg-white border-t border-slate-100 flex flex-col gap-2">
-                    <span className="text-[11px] font-black text-[#0C59D4] uppercase px-2 pt-1 tracking-wider">
+                    <span className="text-[11px] font-black text-[#2120EA] uppercase px-2 pt-1 tracking-wider">
                       Business Solutions
                     </span>
                     
@@ -674,7 +678,7 @@ export default function Header() {
                       className="flex items-center gap-3 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-slate-50 transition-colors border border-slate-100"
                     >
                       <div className="w-11 h-11 rounded-lg overflow-hidden relative shrink-0">
-                        <Image src="/images/business-dropdown/contractor.jpg" alt="Contractor" fill className="object-cover" />
+                        <Image src="/images/business-dropdown/contractor.webp" alt="Contractor" fill sizes="44px" className="object-cover" />
                       </div>
                       <div className="min-w-0 flex-1">
                         <div className="text-slate-900 font-extrabold truncate">Contractor</div>
@@ -689,7 +693,7 @@ export default function Header() {
                       className="flex items-center gap-3 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-slate-50 transition-colors border border-slate-100"
                     >
                       <div className="w-11 h-11 rounded-lg overflow-hidden relative shrink-0">
-                        <Image src="/images/business-dropdown/general-contractor.jpg" alt="General Contractor" fill className="object-cover" />
+                        <Image src="/images/business-dropdown/general-contractor.webp" alt="General Contractor" fill sizes="44px" className="object-cover" />
                       </div>
                       <div className="min-w-0 flex-1">
                         <div className="text-slate-900 font-extrabold truncate">General Contractor</div>
@@ -704,7 +708,7 @@ export default function Header() {
                       className="flex items-center gap-3 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-slate-50 transition-colors border border-slate-100"
                     >
                       <div className="w-11 h-11 rounded-lg overflow-hidden relative shrink-0">
-                        <Image src="/images/business-dropdown/builder-developer.jpg" alt="Builder & Developer" fill className="object-cover" />
+                        <Image src="/images/business-dropdown/builder-developer.webp" alt="Builder & Developer" fill sizes="44px" className="object-cover" />
                       </div>
                       <div className="min-w-0 flex-1">
                         <div className="text-slate-900 font-extrabold truncate">Builder &amp; Developer</div>
@@ -719,7 +723,7 @@ export default function Header() {
                       className="flex items-center gap-3 p-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-slate-50 transition-colors border border-slate-100"
                     >
                       <div className="w-11 h-11 rounded-lg overflow-hidden relative shrink-0">
-                        <Image src="/images/business-dropdown/staffing-agency.jpg" alt="Staffing & Placement Agency" fill className="object-cover" />
+                        <Image src="/images/business-dropdown/staffing-agency.webp" alt="Staffing & Placement Agency" fill sizes="44px" className="object-cover" />
                       </div>
                       <div className="min-w-0 flex-1">
                         <div className="text-slate-900 font-extrabold truncate">Staffing &amp; Placement Agency</div>
@@ -737,10 +741,10 @@ export default function Header() {
                   onClick={() => toggleMobileSection("media")}
                   className="w-full flex items-center justify-between p-3.5 text-left font-semibold text-sm text-slate-800 bg-slate-50/70 hover:bg-blue-50/50 transition-colors"
                 >
-                  <span className={isMediaActive ? "text-[#0C59D4]" : ""}>Media</span>
+                  <span className={isMediaActive ? "text-[#2120EA]" : ""}>Media</span>
                   <ChevronDown
                     className={`w-4 h-4 text-slate-500 transition-transform duration-200 ${
-                      mobileExpandedSection === "media" ? "rotate-180 text-[#0C59D4]" : ""
+                      mobileExpandedSection === "media" ? "rotate-180 text-[#2120EA]" : ""
                     }`}
                   />
                 </button>
@@ -749,7 +753,7 @@ export default function Header() {
                     <Link
                       href="/awards-recognition"
                       onClick={() => setIsMobileMenuOpen(false)}
-                      className="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-slate-700 hover:text-[#0C59D4] hover:bg-slate-50 border-b border-slate-100 transition-colors"
+                      className="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-slate-700 hover:text-[#2120EA] hover:bg-slate-50 border-b border-slate-100 transition-colors"
                     >
                       <Trophy className="w-4 h-4 text-slate-600 flex-shrink-0" />
                       <span>Awards &amp; Recognition</span>
@@ -757,7 +761,7 @@ export default function Header() {
                     <Link
                       href="/partnerships"
                       onClick={() => setIsMobileMenuOpen(false)}
-                      className="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-slate-700 hover:text-[#0C59D4] hover:bg-slate-50 transition-colors"
+                      className="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-slate-700 hover:text-[#2120EA] hover:bg-slate-50 transition-colors"
                     >
                       <Handshake className="w-4 h-4 text-slate-600 flex-shrink-0" />
                       <span>Partnership</span>
@@ -772,12 +776,12 @@ export default function Header() {
                 onClick={() => setIsMobileMenuOpen(false)}
                 className={`flex items-center justify-between px-4 py-3 rounded-xl text-sm font-semibold transition-colors ${
                   isContactActive
-                    ? "bg-blue-50 text-[#0C59D4]"
+                    ? "bg-blue-50 text-[#2120EA]"
                     : "text-slate-800 hover:bg-slate-50"
                 }`}
               >
                 <span>Contact Us</span>
-                {isContactActive && <span className="w-2 h-2 rounded-full bg-[#0C59D4]" />}
+                {isContactActive && <span className="w-2 h-2 rounded-full bg-[#2120EA]" />}
               </Link>
 
               {/* 7. Resources (Accordion) */}
@@ -787,10 +791,10 @@ export default function Header() {
                   onClick={() => toggleMobileSection("resources")}
                   className="w-full flex items-center justify-between p-3.5 text-left font-semibold text-sm text-slate-800 bg-slate-50/70 hover:bg-blue-50/50 transition-colors"
                 >
-                  <span className={isResourcesActive ? "text-[#0C59D4]" : ""}>Resources</span>
+                  <span className={isResourcesActive ? "text-[#2120EA]" : ""}>Resources</span>
                   <ChevronDown
                     className={`w-4 h-4 text-slate-500 transition-transform duration-200 ${
-                      mobileExpandedSection === "resources" ? "rotate-180 text-[#0C59D4]" : ""
+                      mobileExpandedSection === "resources" ? "rotate-180 text-[#2120EA]" : ""
                     }`}
                   />
                 </button>
@@ -799,7 +803,7 @@ export default function Header() {
                     <Link
                       href="/blog"
                       onClick={() => setIsMobileMenuOpen(false)}
-                      className="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-slate-700 hover:text-[#0C59D4] hover:bg-slate-50 border-b border-slate-100 transition-colors"
+                      className="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-slate-700 hover:text-[#2120EA] hover:bg-slate-50 border-b border-slate-100 transition-colors"
                     >
                       <FileText className="w-4 h-4 text-slate-600 flex-shrink-0" />
                       <span>Blogs</span>
@@ -807,7 +811,7 @@ export default function Header() {
                     <Link
                       href="/careers"
                       onClick={() => setIsMobileMenuOpen(false)}
-                      className="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-slate-700 hover:text-[#0C59D4] hover:bg-slate-50 transition-colors"
+                      className="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-slate-700 hover:text-[#2120EA] hover:bg-slate-50 transition-colors"
                     >
                       <Briefcase className="w-4 h-4 text-slate-600 flex-shrink-0" />
                       <span>Career</span>
@@ -823,7 +827,7 @@ export default function Header() {
               <a
                 href="https://onboarding.digitallabourchowk.com/login"
                 onClick={() => setIsMobileMenuOpen(false)}
-                className="w-full flex items-center justify-center py-3.5 rounded-xl bg-[#0C59D4] hover:bg-[#0947AD] text-white font-bold text-xs sm:text-sm tracking-wider uppercase shadow-xs transition-all"
+                className="w-full flex items-center justify-center py-3.5 rounded-xl bg-[#2120EA] hover:bg-[#1A1ABB] text-white font-bold text-xs sm:text-sm tracking-wider uppercase shadow-xs transition-all"
               >
                 Get in Touch
               </a>
@@ -831,16 +835,16 @@ export default function Header() {
               <div className="grid grid-cols-2 gap-2.5">
                 <a
                   href="tel:+917070999175"
-                  className="flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl bg-slate-100 text-slate-800 text-xs font-bold hover:bg-blue-50 hover:text-[#0C59D4] transition-colors"
+                  className="flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl bg-slate-100 text-slate-800 text-xs font-bold hover:bg-blue-50 hover:text-[#2120EA] transition-colors"
                 >
-                  <Phone className="w-3.5 h-3.5 text-[#0C59D4]" />
+                  <Phone className="w-3.5 h-3.5 text-[#2120EA]" />
                   <span>Call Us</span>
                 </a>
                 <a
                   href="mailto:info@digitallabourchowk.com"
-                  className="flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl bg-slate-100 text-slate-800 text-xs font-bold hover:bg-blue-50 hover:text-[#0C59D4] transition-colors"
+                  className="flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl bg-slate-100 text-slate-800 text-xs font-bold hover:bg-blue-50 hover:text-[#2120EA] transition-colors"
                 >
-                  <Mail className="w-3.5 h-3.5 text-[#0C59D4]" />
+                  <Mail className="w-3.5 h-3.5 text-[#2120EA]" />
                   <span>Email</span>
                 </a>
               </div>

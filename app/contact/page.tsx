@@ -173,12 +173,12 @@ export default function ContactPage() {
                 href="tel:+917070999175"
                 className="flex items-start gap-4 p-5 rounded-2xl bg-white border border-slate-200/80 shadow-xs hover:border-blue-400 hover:shadow-md transition-all group"
               >
-                <div className="p-3 rounded-xl bg-blue-50 text-[#0C59D4] group-hover:bg-[#0C59D4] group-hover:text-white transition-colors">
+                <div className="p-3 rounded-xl bg-blue-50 text-[#2120EA] group-hover:bg-[#2120EA] group-hover:text-white transition-colors">
                   <Phone className="w-5 h-5" />
                 </div>
                 <div>
                   <span className="text-xs font-bold uppercase tracking-wider text-slate-400">Helpline / WhatsApp</span>
-                  <p className="text-base font-bold text-slate-900 group-hover:text-[#0C59D4] transition-colors mt-0.5">+91-7070999175</p>
+                  <p className="text-base font-bold text-slate-900 group-hover:text-[#2120EA] transition-colors mt-0.5">+91-7070999175</p>
                   <p className="text-xs text-slate-500 mt-0.5">Toll-Free Worker Support: 1800-202-0991</p>
                 </div>
               </a>
@@ -187,19 +187,19 @@ export default function ContactPage() {
                 href="mailto:info@digitallabourchowk.com"
                 className="flex items-start gap-4 p-5 rounded-2xl bg-white border border-slate-200/80 shadow-xs hover:border-blue-400 hover:shadow-md transition-all group"
               >
-                <div className="p-3 rounded-xl bg-blue-50 text-[#0C59D4] group-hover:bg-[#0C59D4] group-hover:text-white transition-colors">
+                <div className="p-3 rounded-xl bg-blue-50 text-[#2120EA] group-hover:bg-[#2120EA] group-hover:text-white transition-colors">
                   <Mail className="w-5 h-5" />
                 </div>
                 <div>
                   <span className="text-xs font-bold uppercase tracking-wider text-slate-400">Email Address</span>
-                  <p className="text-base font-bold text-slate-900 group-hover:text-[#0C59D4] transition-colors mt-0.5">info@digitallabourchowk.com</p>
+                  <p className="text-base font-bold text-slate-900 group-hover:text-[#2120EA] transition-colors mt-0.5">info@digitallabourchowk.com</p>
                   <p className="text-xs text-slate-500 mt-0.5">Average response time: &lt; 2 hours</p>
                 </div>
               </a>
 
               <div className="p-5 rounded-2xl bg-white border border-slate-200/80 shadow-xs">
                 <div className="flex items-start gap-4">
-                  <div className="p-3 rounded-xl bg-blue-50 text-[#0C59D4]">
+                  <div className="p-3 rounded-xl bg-blue-50 text-[#2120EA]">
                     <MapPin className="w-5 h-5" />
                   </div>
                   <div>
@@ -317,7 +317,7 @@ export default function ContactPage() {
                         className={`w-full px-4 py-2.5 rounded-xl border text-sm text-slate-900 transition-all ${
                           nameError
                             ? "border-red-400 focus:ring-2 focus:ring-red-100"
-                            : "border-slate-200 focus:outline-none focus:border-[#0C59D4] focus:ring-2 focus:ring-blue-100"
+                            : "border-slate-200 focus:outline-none focus:border-[#2120EA] focus:ring-2 focus:ring-blue-100"
                         }`}
                       />
                       {nameError && (
@@ -343,7 +343,7 @@ export default function ContactPage() {
                         className={`relative flex items-center rounded-xl border bg-white overflow-hidden transition-all ${
                           phoneError
                             ? "border-red-400 ring-2 ring-red-100"
-                            : "border-slate-200 focus-within:border-[#0C59D4] focus-within:ring-2 focus-within:ring-blue-100"
+                            : "border-slate-200 focus-within:border-[#2120EA] focus-within:ring-2 focus-within:ring-blue-100"
                         }`}
                       >
                         {/* Fixed Country Code Prefix */}
@@ -434,7 +434,7 @@ export default function ContactPage() {
                         className={`w-full px-4 py-2.5 rounded-xl border text-sm text-slate-900 transition-all ${
                           emailError
                             ? "border-red-400 focus:ring-2 focus:ring-red-100"
-                            : "border-slate-200 focus:outline-none focus:border-[#0C59D4] focus:ring-2 focus:ring-blue-100"
+                            : "border-slate-200 focus:outline-none focus:border-[#2120EA] focus:ring-2 focus:ring-blue-100"
                         }`}
                       />
                       {emailError && (
@@ -453,7 +453,7 @@ export default function ContactPage() {
                       <select
                         value={formData.type}
                         onChange={(e) => setFormData({ ...formData, type: e.target.value })}
-                        className="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:border-[#0C59D4] focus:ring-2 focus:ring-blue-100 text-sm text-slate-900 bg-white"
+                        className="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:border-[#2120EA] focus:ring-2 focus:ring-blue-100 text-sm text-slate-900 bg-white"
                       >
                         <option value="Contractor">Contractor / Sub-Contractor</option>
                         <option value="General Contractor">General Contractor / EPC</option>
@@ -487,7 +487,7 @@ export default function ContactPage() {
                         }));
                       }}
                       placeholder="Please specify trade requirements, site location, timeline, or query..."
-                      className="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:border-[#0C59D4] focus:ring-2 focus:ring-blue-100 text-sm text-slate-900 leading-relaxed"
+                      className="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:border-[#2120EA] focus:ring-2 focus:ring-blue-100 text-sm text-slate-900 leading-relaxed"
                     />
                   </div>
 
@@ -495,7 +495,7 @@ export default function ContactPage() {
                   <button
                     type="submit"
                     disabled={isSubmitting}
-                    className="w-full py-3.5 rounded-xl bg-[#0C59D4] hover:bg-[#0947AD] text-white font-bold text-sm tracking-wider uppercase shadow-md transition-all active:scale-98 disabled:opacity-50 cursor-pointer flex items-center justify-center gap-2"
+                    className="w-full py-3.5 rounded-xl bg-[#2120EA] hover:bg-[#1A1ABB] text-white font-bold text-sm tracking-wider uppercase shadow-md transition-all active:scale-98 disabled:opacity-50 cursor-pointer flex items-center justify-center gap-2"
                   >
                     {isSubmitting ? (
                       <>
@@ -529,7 +529,7 @@ export default function ContactPage() {
         {/* Map Header & Multi-Office Switcher */}
         <div className="max-w-7xl mx-auto px-4 sm:px-8 pt-10 pb-6 flex flex-col md:flex-row md:items-end justify-between gap-6">
           <div className="space-y-2">
-            <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 border border-blue-200/80 text-[#0C59D4] text-xs font-bold uppercase tracking-wider">
+            <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 border border-blue-200/80 text-[#2120EA] text-xs font-bold uppercase tracking-wider">
               <MapPin className="w-3.5 h-3.5" />
               <span>Interactive Location Map</span>
             </span>
@@ -549,7 +549,7 @@ export default function ContactPage() {
                 onClick={() => setActiveLocation("noida")}
                 className={`px-4 py-2 rounded-lg transition-all cursor-pointer ${
                   activeLocation === "noida"
-                    ? "bg-[#0C59D4] text-white shadow-xs font-bold"
+                    ? "bg-[#2120EA] text-white shadow-xs font-bold"
                     : "text-slate-600 hover:text-slate-950"
                 }`}
               >
@@ -560,7 +560,7 @@ export default function ContactPage() {
                 onClick={() => setActiveLocation("patna")}
                 className={`px-4 py-2 rounded-lg transition-all cursor-pointer ${
                   activeLocation === "patna"
-                    ? "bg-[#0C59D4] text-white shadow-xs font-bold"
+                    ? "bg-[#2120EA] text-white shadow-xs font-bold"
                     : "text-slate-600 hover:text-slate-950"
                 }`}
               >
@@ -584,7 +584,7 @@ export default function ContactPage() {
         {/* Selected Hub Summary Strip */}
         <div className="max-w-7xl mx-auto px-4 sm:px-8 pb-5 flex flex-col sm:flex-row sm:items-center justify-between text-xs text-slate-600 gap-2">
           <div className="flex items-center gap-2">
-            <Building className="w-4 h-4 text-[#0C59D4] shrink-0" />
+            <Building className="w-4 h-4 text-[#2120EA] shrink-0" />
             <span className="font-bold text-slate-900">{currentLoc.name}:</span>
             <span className="text-slate-600">{currentLoc.address}</span>
           </div>

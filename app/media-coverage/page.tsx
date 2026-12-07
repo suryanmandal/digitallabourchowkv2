@@ -154,11 +154,11 @@ export default function MediaCoveragePage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12">
           
           <div className="flex items-center gap-2 text-xs font-bold text-slate-500 uppercase tracking-widest mb-4">
-            <Link href="/" className="hover:text-[#0C59D4] transition-colors">Home</Link>
+            <Link href="/" className="hover:text-[#2120EA] transition-colors">Home</Link>
             <span>/</span>
-            <Link href="/about-us" className="hover:text-[#0C59D4] transition-colors">About Us</Link>
+            <Link href="/about-us" className="hover:text-[#2120EA] transition-colors">About Us</Link>
             <span>/</span>
-            <span className="text-[#0C59D4]">Media Coverage</span>
+            <span className="text-[#2120EA]">Media Coverage</span>
           </div>
 
           <div className="max-w-3xl">
@@ -168,7 +168,7 @@ export default function MediaCoveragePage() {
             </div>
 
             <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black text-slate-900 tracking-tight leading-[1.15] mb-5">
-              From Headlines to Hall of Fame — <span className="text-[#0C59D4]">DLC in the Media</span>.
+              From Headlines to Hall of Fame — <span className="text-[#2120EA]">DLC in the Media</span>.
             </h1>
 
             <p className="text-base sm:text-lg text-slate-600 leading-relaxed font-normal">
@@ -183,7 +183,7 @@ export default function MediaCoveragePage() {
                 onClick={() => setActiveTab("all")}
                 className={`px-4 py-2 rounded-lg text-xs font-bold tracking-wider uppercase transition-all ${
                   activeTab === "all"
-                    ? "bg-[#0C59D4] text-white shadow-sm"
+                    ? "bg-[#2120EA] text-white shadow-sm"
                     : "bg-white text-slate-700 border border-slate-200 hover:bg-slate-100"
                 }`}
               >
@@ -194,7 +194,7 @@ export default function MediaCoveragePage() {
                 onClick={() => setActiveTab("tv")}
                 className={`px-4 py-2 rounded-lg text-xs font-bold tracking-wider uppercase transition-all flex items-center gap-1.5 ${
                   activeTab === "tv"
-                    ? "bg-[#0C59D4] text-white shadow-sm"
+                    ? "bg-[#2120EA] text-white shadow-sm"
                     : "bg-white text-slate-700 border border-slate-200 hover:bg-slate-100"
                 }`}
               >
@@ -206,7 +206,7 @@ export default function MediaCoveragePage() {
                 onClick={() => setActiveTab("print")}
                 className={`px-4 py-2 rounded-lg text-xs font-bold tracking-wider uppercase transition-all flex items-center gap-1.5 ${
                   activeTab === "print"
-                    ? "bg-[#0C59D4] text-white shadow-sm"
+                    ? "bg-[#2120EA] text-white shadow-sm"
                     : "bg-white text-slate-700 border border-slate-200 hover:bg-slate-100"
                 }`}
               >
@@ -247,12 +247,12 @@ export default function MediaCoveragePage() {
                 {/* Details */}
                 <div className="p-6">
                   <div className="flex items-center justify-between mb-2">
-                    <span className="text-[11px] font-bold text-[#0C59D4] uppercase tracking-wider">
+                    <span className="text-[11px] font-bold text-[#2120EA] uppercase tracking-wider">
                       {item.type}
                     </span>
                   </div>
 
-                  <h3 className="text-lg font-bold text-slate-900 group-hover:text-[#0C59D4] transition-colors mb-2">
+                  <h3 className="text-lg font-bold text-slate-900 group-hover:text-[#2120EA] transition-colors mb-2">
                     {item.name}
                   </h3>
 
@@ -268,7 +268,7 @@ export default function MediaCoveragePage() {
                     href={item.link}
                     target="_blank"
                     rel="noreferrer"
-                    className="w-full py-2.5 rounded-lg bg-slate-50 hover:bg-blue-50 text-[#0C59D4] text-xs font-bold border border-slate-200/80 transition-colors flex items-center justify-center gap-1.5"
+                    className="w-full py-2.5 rounded-lg bg-slate-50 hover:bg-blue-50 text-[#2120EA] text-xs font-bold border border-slate-200/80 transition-colors flex items-center justify-center gap-1.5"
                   >
                     <span>Read / Watch Story</span>
                     <ExternalLink className="w-3.5 h-3.5" />
@@ -282,7 +282,7 @@ export default function MediaCoveragePage() {
         {/* Media Inquiries Box */}
         <div className="mt-16 bg-white rounded-2xl p-8 border border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-6 shadow-sm">
           <div>
-            <span className="text-xs font-black tracking-widest text-[#0C59D4] uppercase">
+            <span className="text-xs font-black tracking-widest text-[#2120EA] uppercase">
               Press Relations
             </span>
             <h4 className="text-xl font-bold text-slate-900 mt-0.5">
@@ -295,7 +295,7 @@ export default function MediaCoveragePage() {
 
           <a
             href="mailto:info@digitallabourchowk.com"
-            className="flex-shrink-0 px-6 py-3 rounded-lg bg-[#0C59D4] hover:bg-[#0947AD] text-white font-bold text-xs sm:text-sm uppercase tracking-wider flex items-center gap-2 shadow-sm transition-all"
+            className="flex-shrink-0 px-6 py-3 rounded-lg bg-[#2120EA] hover:bg-[#1A1ABB] text-white font-bold text-xs sm:text-sm uppercase tracking-wider flex items-center gap-2 shadow-sm transition-all"
           >
             <Mail className="w-4 h-4" />
             <span>Connect Press Desk</span>
@@ -311,14 +311,14 @@ export default function MediaCoveragePage() {
         <div className="max-w-5xl mx-auto px-4 sm:px-8 flex flex-wrap items-center justify-between gap-4">
           <Link
             href="/awards-recognition"
-            className="text-xs sm:text-sm font-bold text-slate-600 hover:text-[#0C59D4] transition-colors"
+            className="text-xs sm:text-sm font-bold text-slate-600 hover:text-[#2120EA] transition-colors"
           >
             &larr; Previous: Awards & Recognitions
           </Link>
 
           <Link
             href="/partnerships"
-            className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#0C59D4] hover:underline"
+            className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#2120EA] hover:underline"
           >
             <span>Next: Institutional Partners</span>
             <ArrowRight className="w-4 h-4" />

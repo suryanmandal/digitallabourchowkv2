@@ -47,7 +47,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
       {/* Mobile Top App Bar */}
       <div className="lg:hidden flex items-center justify-between px-5 py-3.5 bg-[#0F172A] border-b border-slate-800 sticky top-0 z-40">
         <Link href="/admin" className="flex items-center gap-2.5">
-          <div className="w-8 h-8 rounded-lg bg-[#0C59D4] flex items-center justify-center font-black text-white text-xs">
+          <div className="w-8 h-8 rounded-lg bg-[#2120EA] flex items-center justify-center font-black text-white text-xs">
             DLC
           </div>
           <div className="text-sm font-black tracking-tight flex items-center gap-1.5">
@@ -76,7 +76,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
           {/* Logo & Portal Identity */}
           <div className="flex items-center justify-between pb-6 border-b border-slate-800">
             <Link href="/admin" className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-[#0C59D4] shadow-lg shadow-blue-600/25 flex items-center justify-center text-white font-black text-sm">
+              <div className="w-10 h-10 rounded-xl bg-[#2120EA] shadow-lg shadow-blue-600/25 flex items-center justify-center text-white font-black text-sm">
                 DLC
               </div>
               <div>
@@ -110,7 +110,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
                   onClick={() => setMobileMenuOpen(false)}
                   className={`flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-medium text-xs transition-all ${
                     item.active
-                      ? "bg-[#0C59D4] text-white shadow-md shadow-blue-600/20 font-bold"
+                      ? "bg-[#2120EA] text-white shadow-md shadow-blue-600/20 font-bold"
                       : "text-slate-400 hover:text-slate-100 hover:bg-slate-800/60"
                   }`}
                 >

@@ -317,7 +317,7 @@ function AdminBlogsContent() {
 
           <button
             onClick={() => openCreateModal("post")}
-            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#0C59D4] hover:bg-blue-500 text-white font-bold text-xs shadow-lg shadow-blue-600/25 transition-all active:scale-95 cursor-pointer"
+            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#2120EA] hover:bg-blue-500 text-white font-bold text-xs shadow-lg shadow-blue-600/25 transition-all active:scale-95 cursor-pointer"
           >
             <PlusCircle className="w-4 h-4 text-white" />
             <span>+ New Post (Latest)</span>
@@ -350,7 +350,7 @@ function AdminBlogsContent() {
             onClick={() => setActiveTab("all")}
             className={`px-3.5 py-1.5 rounded-lg transition-all ${
               activeTab === "all"
-                ? "bg-[#0C59D4] text-white shadow-xs font-bold"
+                ? "bg-[#2120EA] text-white shadow-xs font-bold"
                 : "text-slate-400 hover:text-white"
             }`}
           >
@@ -889,7 +889,7 @@ function AdminBlogsContent() {
                 <button
                   type="submit"
                   disabled={saving}
-                  className="px-6 py-2.5 rounded-xl bg-[#0C59D4] hover:bg-blue-500 text-white font-bold text-xs shadow-lg shadow-blue-600/30 transition active:scale-95 disabled:opacity-50 cursor-pointer"
+                  className="px-6 py-2.5 rounded-xl bg-[#2120EA] hover:bg-blue-500 text-white font-bold text-xs shadow-lg shadow-blue-600/30 transition active:scale-95 disabled:opacity-50 cursor-pointer"
                 >
                   {saving ? "Saving to Database..." : editingBlog ? "Update Article" : "Publish Article Now"}
                 </button>

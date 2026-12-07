@@ -24,7 +24,7 @@ export default function RefundPolicyPage() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Breadcrumb */}
         <nav className="flex items-center gap-2 text-xs text-slate-500 mb-6">
-          <Link href="/" className="hover:text-[#0C59D4] transition-colors">
+          <Link href="/" className="hover:text-[#2120EA] transition-colors">
             Home
           </Link>
           <ChevronRight className="w-3 h-3 text-slate-400" />
@@ -37,11 +37,11 @@ export default function RefundPolicyPage() {
         <div className="bg-white rounded-2xl border border-slate-200/90 p-6 sm:p-8 mb-8 shadow-xs">
           <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-100 pb-5 mb-5">
             <div className="flex items-center gap-3">
-              <div className="w-12 h-12 rounded-xl bg-blue-50 text-[#0C59D4] flex items-center justify-center font-bold">
+              <div className="w-12 h-12 rounded-xl bg-blue-50 text-[#2120EA] flex items-center justify-center font-bold">
                 <RefreshCw className="w-6 h-6" />
               </div>
               <div>
-                <span className="text-[11px] font-black tracking-widest text-[#0C59D4] uppercase block">
+                <span className="text-[11px] font-black tracking-widest text-[#2120EA] uppercase block">
                   Statutory & Service Guarantee
                 </span>
                 <h1 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
@@ -69,10 +69,10 @@ export default function RefundPolicyPage() {
             <section className="bg-white rounded-2xl border border-slate-200/90 p-6 sm:p-7 shadow-xs">
               <div className="flex items-center justify-between mb-4">
                 <h2 className="text-lg font-bold text-slate-900 flex items-center gap-2">
-                  <span className="w-2 h-2 rounded-full bg-[#0C59D4]"></span>
+                  <span className="w-2 h-2 rounded-full bg-[#2120EA]"></span>
                   1. Official Refund Calculation Matrix
                 </h2>
-                <span className="text-xs bg-blue-50 text-[#0C59D4] font-bold px-2.5 py-1 rounded-full border border-blue-200/50">
+                <span className="text-xs bg-blue-50 text-[#2120EA] font-bold px-2.5 py-1 rounded-full border border-blue-200/50">
                   Tier-1 / Tier-2 Standard
                 </span>
               </div>
@@ -168,7 +168,7 @@ export default function RefundPolicyPage() {
               <div className="absolute top-0 right-0 w-32 h-32 bg-blue-50/70 rounded-full blur-2xl -mr-10 -mt-10 pointer-events-none"></div>
 
               <div className="flex items-center gap-2 mb-3">
-                <UserCheck className="w-5 h-5 text-[#0C59D4]" />
+                <UserCheck className="w-5 h-5 text-[#2120EA]" />
                 <h2 className="text-lg font-bold text-slate-900">
                   2. 100% Free Worker Replacement Guarantee
                 </h2>
@@ -195,7 +195,7 @@ export default function RefundPolicyPage() {
             {/* Section 3: General Terms & Non-Refundable Conditions */}
             <section className="bg-white rounded-2xl border border-slate-200/90 p-6 sm:p-7 shadow-xs">
               <h2 className="text-lg font-bold text-slate-900 mb-4 flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-[#0C59D4]"></span>
+                <span className="w-2 h-2 rounded-full bg-[#2120EA]"></span>
                 3. General Refund Terms & Exceptions
               </h2>
 
@@ -235,7 +235,7 @@ export default function RefundPolicyPage() {
             {/* Section 4: Refund Processing & Payout Modes */}
             <section className="bg-white rounded-2xl border border-slate-200/90 p-6 sm:p-7 shadow-xs">
               <h2 className="text-lg font-bold text-slate-900 mb-3 flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-[#0C59D4]"></span>
+                <span className="w-2 h-2 rounded-full bg-[#2120EA]"></span>
                 4. Mode and Timeline of Refund Payouts
               </h2>
               <div className="space-y-3 text-sm text-slate-600 leading-relaxed">
@@ -243,7 +243,7 @@ export default function RefundPolicyPage() {
                   All approved refunds are initiated automatically using the <strong>same payment method originally used</strong> by you to pay for your purchase (UPI, NEFT/RTGS, Net Banking, or Credit/Debit Card), or converted instantly into <strong>DLC Platform Credits / Wallet Balance</strong> at your explicit election.
                 </p>
                 <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-600 flex items-center gap-3">
-                  <Clock className="w-5 h-5 text-[#0C59D4] flex-shrink-0" />
+                  <Clock className="w-5 h-5 text-[#2120EA] flex-shrink-0" />
                   <span>
                     Bank transfers typically reflect in your account within <strong>5 to 7 banking working days</strong> depending on your issuing bank. DLC Wallet credits reflect instantaneously.
                   </span>

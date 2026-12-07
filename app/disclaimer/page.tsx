@@ -25,7 +25,7 @@ export default function DisclaimerPage() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Breadcrumb */}
         <nav className="flex items-center gap-2 text-xs text-slate-500 mb-6">
-          <Link href="/" className="hover:text-[#0C59D4] transition-colors">
+          <Link href="/" className="hover:text-[#2120EA] transition-colors">
             Home
           </Link>
           <ChevronRight className="w-3 h-3 text-slate-400" />
@@ -38,11 +38,11 @@ export default function DisclaimerPage() {
         <div className="bg-white rounded-2xl border border-slate-200/90 p-6 sm:p-8 mb-8 shadow-xs">
           <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-100 pb-5 mb-5">
             <div className="flex items-center gap-3">
-              <div className="w-12 h-12 rounded-xl bg-blue-50 text-[#0C59D4] flex items-center justify-center font-bold">
+              <div className="w-12 h-12 rounded-xl bg-blue-50 text-[#2120EA] flex items-center justify-center font-bold">
                 <AlertCircle className="w-6 h-6" />
               </div>
               <div>
-                <span className="text-[11px] font-black tracking-widest text-[#0C59D4] uppercase block">
+                <span className="text-[11px] font-black tracking-widest text-[#2120EA] uppercase block">
                   Legal Notice & Declarations
                 </span>
                 <h1 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
@@ -69,7 +69,7 @@ export default function DisclaimerPage() {
             {/* 1. General Information */}
             <section className="bg-white rounded-2xl border border-slate-200/90 p-6 sm:p-7 shadow-xs">
               <h2 className="text-lg font-bold text-slate-900 mb-3 flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-[#0C59D4]"></span>
+                <span className="w-2 h-2 rounded-full bg-[#2120EA]"></span>
                 1. General Information & Non-Advisory Nature
               </h2>
               <div className="space-y-3 text-sm text-slate-600 leading-relaxed">
@@ -85,7 +85,7 @@ export default function DisclaimerPage() {
             {/* 2. Professional & Legal Disclaimer */}
             <section className="bg-white rounded-2xl border border-slate-200/90 p-6 sm:p-7 shadow-xs">
               <h2 className="text-lg font-bold text-slate-900 mb-3 flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-[#0C59D4]"></span>
+                <span className="w-2 h-2 rounded-full bg-[#2120EA]"></span>
                 2. Legal & Professional Advisory Disclaimer
               </h2>
               <div className="space-y-3 text-sm text-slate-600 leading-relaxed">
@@ -101,7 +101,7 @@ export default function DisclaimerPage() {
             {/* 3. Affiliate Links & Third-Party Partnerships */}
             <section className="bg-white rounded-2xl border border-slate-200/90 p-6 sm:p-7 shadow-xs">
               <h2 className="text-lg font-bold text-slate-900 mb-3 flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-[#0C59D4]"></span>
+                <span className="w-2 h-2 rounded-full bg-[#2120EA]"></span>
                 3. Affiliate Links & Third-Party Integrations
               </h2>
               <div className="space-y-3 text-sm text-slate-600 leading-relaxed">
@@ -117,7 +117,7 @@ export default function DisclaimerPage() {
             {/* 4. Earnings & Testimonials */}
             <section className="bg-white rounded-2xl border border-slate-200/90 p-6 sm:p-7 shadow-xs">
               <h2 className="text-lg font-bold text-slate-900 mb-3 flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-[#0C59D4]"></span>
+                <span className="w-2 h-2 rounded-full bg-[#2120EA]"></span>
                 4. Earnings, Daily Wages & Testimonials
               </h2>
               <div className="space-y-3 text-sm text-slate-600 leading-relaxed">
@@ -133,7 +133,7 @@ export default function DisclaimerPage() {
             {/* 5. Fair Use & Intellectual Property */}
             <section className="bg-white rounded-2xl border border-slate-200/90 p-6 sm:p-7 shadow-xs">
               <h2 className="text-lg font-bold text-slate-900 mb-3 flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-[#0C59D4]"></span>
+                <span className="w-2 h-2 rounded-full bg-[#2120EA]"></span>
                 5. Fair Use & Content Attribution
               </h2>
               <div className="space-y-3 text-sm text-slate-600 leading-relaxed">
@@ -146,7 +146,7 @@ export default function DisclaimerPage() {
             {/* 6. No Warranties & "As-Is" Platform */}
             <section className="bg-white rounded-2xl border border-slate-200/90 p-6 sm:p-7 shadow-xs">
               <h2 className="text-lg font-bold text-slate-900 mb-3 flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-[#0C59D4]"></span>
+                <span className="w-2 h-2 rounded-full bg-[#2120EA]"></span>
                 6. Disclaimer of Warranties (“As-Is” Basis)
               </h2>
               <div className="space-y-3 text-sm text-slate-600 leading-relaxed">
@@ -162,7 +162,7 @@ export default function DisclaimerPage() {
             {/* 7. Limitation of Liability */}
             <section className="bg-white rounded-2xl border border-slate-200/90 p-6 sm:p-7 shadow-xs">
               <h2 className="text-lg font-bold text-slate-900 mb-3 flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-[#0C59D4]"></span>
+                <span className="w-2 h-2 rounded-full bg-[#2120EA]"></span>
                 7. Limitation of Platform Liability
               </h2>
               <div className="space-y-3 text-sm text-slate-600 leading-relaxed">
@@ -181,7 +181,7 @@ export default function DisclaimerPage() {
             {/* 8. Indemnification */}
             <section className="bg-white rounded-2xl border border-slate-200/90 p-6 sm:p-7 shadow-xs">
               <h2 className="text-lg font-bold text-slate-900 mb-3 flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-[#0C59D4]"></span>
+                <span className="w-2 h-2 rounded-full bg-[#2120EA]"></span>
                 8. User Indemnification Obligation
               </h2>
               <div className="space-y-3 text-sm text-slate-600 leading-relaxed">

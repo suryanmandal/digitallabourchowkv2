@@ -145,7 +145,7 @@ export default function WorkerReelsCarousel() {
 
             <h2 className="text-2xl sm:text-4xl lg:text-5xl font-black text-slate-950 tracking-tight leading-tight">
               Shramik Saathiyon Ki Kahani, <br />
-              <span className="text-[#0C59D4]">Unhi Ki Zubani</span>
+              <span className="text-[#2120EA]">Unhi Ki Zubani</span>
             </h2>
           </div>
 
@@ -165,7 +165,7 @@ export default function WorkerReelsCarousel() {
               onClick={handleNext}
               disabled={currentIndex >= maxIndex}
               aria-label="Next reel"
-              className="p-3 rounded-full bg-[#0C59D4] hover:bg-blue-600 disabled:opacity-30 disabled:cursor-not-allowed text-white shadow-md shadow-blue-500/25 transition-all active:scale-95 cursor-pointer"
+              className="p-3 rounded-full bg-[#2120EA] hover:bg-blue-600 disabled:opacity-30 disabled:cursor-not-allowed text-white shadow-md shadow-blue-500/25 transition-all active:scale-95 cursor-pointer"
             >
               <ChevronRight className="w-5 h-5" />
             </button>
@@ -186,7 +186,7 @@ export default function WorkerReelsCarousel() {
               <div
                 key={reel.id}
                 onClick={() => setActiveReel(reel)}
-                className="group relative flex-shrink-0 w-[304px] h-[510px] rounded-3xl overflow-hidden border border-slate-200/90 bg-slate-950 shadow-[0_10px_25px_rgba(0,0,0,0.08)] hover:shadow-[0_20px_40px_rgba(0,0,0,0.22)] cursor-pointer transition-all duration-300 hover:-translate-y-1.5 hover:border-[#0C59D4]"
+                className="group relative flex-shrink-0 w-[304px] h-[510px] rounded-3xl overflow-hidden border border-slate-200/90 bg-slate-950 shadow-[0_10px_25px_rgba(0,0,0,0.08)] hover:shadow-[0_20px_40px_rgba(0,0,0,0.22)] cursor-pointer transition-all duration-300 hover:-translate-y-1.5 hover:border-[#2120EA]"
               >
                 {/* Background Thumbnail Image */}
                 <Image
@@ -269,7 +269,7 @@ export default function WorkerReelsCarousel() {
               aria-label={`Go to slide ${idx + 1}`}
               className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${
                 currentIndex === idx
-                  ? "w-8 bg-[#0C59D4]"
+                  ? "w-8 bg-[#2120EA]"
                   : "w-2 bg-slate-300 hover:bg-slate-400"
               }`}
             />

@@ -145,7 +145,7 @@ const HERO_SUPPORT_PARTNERS = [
 // =============================================================================
 export function Hero() {
   return (
-    <section className="relative w-full overflow-hidden bg-gradient-to-br from-[#F7F6FC] via-[#FAFAFC] to-[#EEF4FF] border-b border-slate-200/80">
+    <section className="relative w-full overflow-hidden bg-gradient-to-br from-[#F1F4F9] via-[#FFFFFF] to-[#F1F4F9] border-b border-slate-200/80">
       {/* Subtle studio radial ambient glows */}
       <div
         className="pointer-events-none absolute -top-24 -left-24 w-80 h-80 rounded-full bg-indigo-400/[0.08] blur-3xl"
@@ -164,11 +164,11 @@ export function Hero() {
               INDIA&apos;S #1 CONSTRUCTION WORKFORCE PLATFORM
             </p>
 
-            <h1 className="text-[32px] sm:text-4xl lg:text-[46px] xl:text-[50px] font-black text-slate-900 tracking-tight leading-[1.1]">
-              Your workforce search <span className="text-[#0C59D4] whitespace-nowrap">ends here</span>
+            <h1 className="text-[32px] sm:text-4xl lg:text-[46px] xl:text-[50px] font-black text-[#1E1926] tracking-tight leading-[1.1]">
+              Your workforce search <span className="text-[#2120EA] whitespace-nowrap">ends here</span>
             </h1>
 
-            <p className="mt-3 sm:mt-4 text-sm sm:text-base lg:text-[17px] text-slate-600 leading-relaxed max-w-xl">
+            <p className="mt-3 sm:mt-4 text-sm sm:text-base lg:text-[17px] text-[#78787C] leading-relaxed max-w-xl">
               Discover 3.5 Lakh+ Aadhaar-verified masons, carpenters, bar benders &amp; helpers across 6,000+ cities.
             </p>
           </div>
@@ -385,7 +385,7 @@ export function PopularSearches() {
                       TRENDING AT #{card.rank}
                     </span>
 
-                    <h3 className="text-xl font-bold text-slate-950 leading-tight group-hover:text-[#0C59D4] transition-colors">
+                    <h3 className="text-xl font-bold text-slate-950 leading-tight group-hover:text-[#2120EA] transition-colors">
                       {card.title} {card.subtitle && <span className="block">{card.subtitle}</span>}
                     </h3>
 
@@ -415,7 +415,7 @@ export function PopularSearches() {
                   </div>
 
                   {/* Bottom-Left Action Link */}
-                  <div className="relative z-10 pt-4 flex items-center gap-1 text-xs font-semibold text-slate-900 group-hover:text-[#0C59D4] transition-colors">
+                  <div className="relative z-10 pt-4 flex items-center gap-1 text-xs font-semibold text-slate-900 group-hover:text-[#2120EA] transition-colors">
                     <span>View all</span>
                     <ChevronRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
                   </div>
@@ -434,7 +434,7 @@ export function PopularSearches() {
                 aria-label={`Go to card ${idx + 1}`}
                 className={`transition-all duration-300 rounded-full ${
                   idx === mobileIndex
-                    ? "w-6 h-1.5 bg-[#0C59D4]"
+                    ? "w-6 h-1.5 bg-[#2120EA]"
                     : "w-1.5 h-1.5 bg-slate-200 hover:bg-slate-300"
                 }`}
               />
@@ -466,7 +466,7 @@ export function PopularSearches() {
                   TRENDING AT #{card.rank}
                 </span>
 
-                <h3 className="text-xl sm:text-[22px] font-bold text-slate-950 leading-tight group-hover:text-[#0C59D4] transition-colors">
+                <h3 className="text-xl sm:text-[22px] font-bold text-slate-950 leading-tight group-hover:text-[#2120EA] transition-colors">
                   {card.title} {card.subtitle && <span className="block">{card.subtitle}</span>}
                 </h3>
 
@@ -496,7 +496,7 @@ export function PopularSearches() {
               </div>
 
               {/* Bottom-Left Action Link */}
-              <div className="relative z-10 pt-4 flex items-center gap-1 text-xs font-semibold text-slate-900 group-hover:text-[#0C59D4] transition-colors">
+              <div className="relative z-10 pt-4 flex items-center gap-1 text-xs font-semibold text-slate-900 group-hover:text-[#2120EA] transition-colors">
                 <span>View all</span>
                 <ChevronRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
               </div>
@@ -557,7 +557,7 @@ export function SuperFounderBanner() {
             {/* Desktop Hover Overlay with Play Button */}
             <div className="absolute inset-0 bg-gradient-to-r from-black/50 via-black/20 to-black/50 opacity-0 group-hover:opacity-100 transition-opacity duration-300 hidden sm:flex items-center justify-center">
               <div className="flex items-center gap-3 px-6 py-3 rounded-full bg-black/80 backdrop-blur-md border border-white/25 text-white shadow-2xl transform translate-y-2 group-hover:translate-y-0 transition-all duration-300">
-                <span className="w-8 h-8 rounded-full bg-[#0C59D4] flex items-center justify-center text-white text-sm pl-0.5 shadow-md">
+                <span className="w-8 h-8 rounded-full bg-[#2120EA] flex items-center justify-center text-white text-sm pl-0.5 shadow-md">
                   ▶
                 </span>
                 <span className="text-sm sm:text-base font-semibold tracking-wide">
@@ -631,7 +631,7 @@ const CURTAIN_CARDS: CurtainCard[] = [
     id: "find-job",
     buttonText: "FIND JOB",
     buttonHref: "/worker",
-    buttonColor: "bg-[#0C59D4]",
+    buttonColor: "bg-[#2120EA]",
     buttonHoverColor: "hover:bg-[#0947A8]",
     buttonShadow: "shadow-blue-600/35",
     imageSrc: "/images/black.webp",
@@ -754,7 +754,7 @@ const STATS_METRICS: MetricItem[] = [
     target: 350000,
     suffix: "+",
     label: "REGISTERED WORKERS",
-    icon: <Users className="w-4 h-4 text-[#0C59D4]" />,
+    icon: <Users className="w-4 h-4 text-[#2120EA]" />,
   },
   {
     id: "contractors",
@@ -1119,7 +1119,7 @@ export function TestimonialsSection() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
           
           {/* LEFT FIXED BLOCK: Dark Blue Signature DLC Color */}
-          <div className="lg:col-span-4 bg-[#0C59D4] rounded-3xl p-8 sm:p-10 text-white flex flex-col justify-between shadow-xl relative overflow-hidden min-h-[400px] lg:h-[405px]">
+          <div className="lg:col-span-4 bg-[#2120EA] rounded-3xl p-8 sm:p-10 text-white flex flex-col justify-between shadow-xl relative overflow-hidden min-h-[400px] lg:h-[405px]">
             <div className="absolute -right-8 -bottom-8 text-white/10 pointer-events-none select-none">
               <Quote className="w-48 h-48 sm:w-56 sm:h-56 stroke-[1]" />
             </div>
@@ -1146,7 +1146,7 @@ export function TestimonialsSection() {
             <div className="relative z-10 pt-6 border-t border-white/20 flex items-center justify-center gap-4">
               <button
                 onClick={prevSlide}
-                className="w-11 h-11 rounded-full bg-white/15 hover:bg-white text-white hover:text-[#0C59D4] border border-white/30 flex items-center justify-center transition-all duration-200 active:scale-95 shadow-md focus:outline-none"
+                className="w-11 h-11 rounded-full bg-white/15 hover:bg-white text-white hover:text-[#2120EA] border border-white/30 flex items-center justify-center transition-all duration-200 active:scale-95 shadow-md focus:outline-none"
                 aria-label="Previous Testimonial"
               >
                 <ChevronLeft className="w-5 h-5" />
@@ -1167,7 +1167,7 @@ export function TestimonialsSection() {
 
               <button
                 onClick={nextSlide}
-                className="w-11 h-11 rounded-full bg-white/15 hover:bg-white text-white hover:text-[#0C59D4] border border-white/30 flex items-center justify-center transition-all duration-200 active:scale-95 shadow-md focus:outline-none"
+                className="w-11 h-11 rounded-full bg-white/15 hover:bg-white text-white hover:text-[#2120EA] border border-white/30 flex items-center justify-center transition-all duration-200 active:scale-95 shadow-md focus:outline-none"
                 aria-label="Next Testimonial"
               >
                 <ChevronRight className="w-5 h-5" />
@@ -1234,8 +1234,6 @@ export function TestimonialsSection() {
                               src={card.avatarImage}
                               alt={card.name}
                               fill
-                              unoptimized
-                              priority
                               sizes="48px"
                               className="object-cover"
                             />
@@ -1248,7 +1246,7 @@ export function TestimonialsSection() {
                           {card.name}
                         </span>
 
-                        <span className="text-xs font-bold text-[#0C59D4] mt-0.5 truncate max-w-full">
+                        <span className="text-xs font-bold text-[#2120EA] mt-0.5 truncate max-w-full">
                           {card.role}
                         </span>
 
@@ -1301,7 +1299,7 @@ export function AppDownloadSection() {
       <div className="w-full max-w-[1536px] 2xl:max-w-[1680px] mx-auto px-2 sm:px-4 lg:px-6">
         
         {/* Massive Brand Blue Canvas with Custom Construction Vector Murals */}
-        <div className="relative w-full rounded-[2.2rem] sm:rounded-[3rem] lg:rounded-[3.5rem] bg-gradient-to-br from-[#0C59D4] via-[#094BB5] to-[#063380] border border-blue-400/30 shadow-[0_30px_90px_-20px_rgba(12,89,212,0.45)] overflow-hidden min-h-[580px] lg:min-h-[640px] xl:min-h-[680px] flex flex-col justify-between">
+        <div className="relative w-full rounded-[2.2rem] sm:rounded-[3rem] lg:rounded-[3.5rem] bg-gradient-to-br from-[#2120EA] via-[#094BB5] to-[#063380] border border-blue-400/30 shadow-[0_30px_90px_-20px_rgba(12,89,212,0.45)] overflow-hidden min-h-[580px] lg:min-h-[640px] xl:min-h-[680px] flex flex-col justify-between">
           
           {/* ===================================================================== */}
           {/* BACKGROUND VECTOR ARTWORK: CONSTRUCTION & ARCHITECTURAL MOTIFS       */}
@@ -1323,7 +1321,7 @@ export function AppDownloadSection() {
                 </linearGradient>
                 <linearGradient id="polyGrad1" x1="0%" y1="0%" x2="100%" y2="100%">
                   <stop offset="0%" stopColor="#38BDF8" stopOpacity="0.30" />
-                  <stop offset="100%" stopColor="#0C59D4" stopOpacity="0.05" />
+                  <stop offset="100%" stopColor="#2120EA" stopOpacity="0.05" />
                 </linearGradient>
                 <linearGradient id="polyGrad2" x1="100%" y1="0%" x2="0%" y2="100%">
                   <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.18" />
@@ -1445,7 +1443,7 @@ export function AppDownloadSection() {
                   onClick={() => setActiveApp("rojgar")}
                   className={`flex items-center gap-2 px-4 sm:px-5 py-2 rounded-xl text-xs sm:text-[13px] font-extrabold tracking-wide transition-all ${
                     activeApp === "rojgar"
-                      ? "bg-white text-[#0C59D4] shadow-md"
+                      ? "bg-white text-[#2120EA] shadow-md"
                       : "text-white/80 hover:text-white"
                   }`}
                 >
@@ -1522,17 +1520,17 @@ export function AppDownloadSection() {
                         xmlns="http://www.w3.org/2000/svg"
                       >
                         <rect width="120" height="120" fill="white" rx="8" />
-                        <rect x="10" y="10" width="30" height="30" rx="4" fill={activeApp === "rojgar" ? "#0C59D4" : "#D97706"} />
+                        <rect x="10" y="10" width="30" height="30" rx="4" fill={activeApp === "rojgar" ? "#2120EA" : "#D97706"} />
                         <rect x="16" y="16" width="18" height="18" fill="white" rx="2" />
-                        <rect x="21" y="21" width="8" height="8" rx="1" fill={activeApp === "rojgar" ? "#0C59D4" : "#D97706"} />
+                        <rect x="21" y="21" width="8" height="8" rx="1" fill={activeApp === "rojgar" ? "#2120EA" : "#D97706"} />
 
-                        <rect x="80" y="10" width="30" height="30" rx="4" fill={activeApp === "rojgar" ? "#0C59D4" : "#D97706"} />
+                        <rect x="80" y="10" width="30" height="30" rx="4" fill={activeApp === "rojgar" ? "#2120EA" : "#D97706"} />
                         <rect x="86" y="16" width="18" height="18" fill="white" rx="2" />
-                        <rect x="91" y="21" width="8" height="8" rx="1" fill={activeApp === "rojgar" ? "#0C59D4" : "#D97706"} />
+                        <rect x="91" y="21" width="8" height="8" rx="1" fill={activeApp === "rojgar" ? "#2120EA" : "#D97706"} />
 
-                        <rect x="10" y="80" width="30" height="30" rx="4" fill={activeApp === "rojgar" ? "#0C59D4" : "#D97706"} />
+                        <rect x="10" y="80" width="30" height="30" rx="4" fill={activeApp === "rojgar" ? "#2120EA" : "#D97706"} />
                         <rect x="16" y="86" width="18" height="18" fill="white" rx="2" />
-                        <rect x="21" y="91" width="8" height="8" rx="1" fill={activeApp === "rojgar" ? "#0C59D4" : "#D97706"} />
+                        <rect x="21" y="91" width="8" height="8" rx="1" fill={activeApp === "rojgar" ? "#2120EA" : "#D97706"} />
 
                         <rect x="46" y="14" width="6" height="6" fill="#1E293B" rx="1" />
                         <rect x="58" y="14" width="6" height="6" fill="#1E293B" rx="1" />
@@ -1541,20 +1539,20 @@ export function AppDownloadSection() {
                         <rect x="58" y="28" width="6" height="6" fill="#1E293B" rx="1" />
                         <rect x="68" y="24" width="6" height="6" fill="#1E293B" rx="1" />
 
-                        <rect x="46" y="46" width="6" height="6" fill={activeApp === "rojgar" ? "#0C59D4" : "#D97706"} rx="1" />
+                        <rect x="46" y="46" width="6" height="6" fill={activeApp === "rojgar" ? "#2120EA" : "#D97706"} rx="1" />
                         <rect x="56" y="46" width="8" height="8" fill="#1E293B" rx="1" />
-                        <rect x="68" y="50" width="6" height="6" fill={activeApp === "rojgar" ? "#0C59D4" : "#D97706"} rx="1" />
+                        <rect x="68" y="50" width="6" height="6" fill={activeApp === "rojgar" ? "#2120EA" : "#D97706"} rx="1" />
                         <rect x="48" y="58" width="8" height="8" fill="#1E293B" rx="1" />
                         <rect x="62" y="60" width="6" height="6" fill="#1E293B" rx="1" />
 
                         <rect x="46" y="76" width="8" height="8" fill="#1E293B" rx="1" />
-                        <rect x="58" y="74" width="6" height="6" fill={activeApp === "rojgar" ? "#0C59D4" : "#D97706"} rx="1" />
+                        <rect x="58" y="74" width="6" height="6" fill={activeApp === "rojgar" ? "#2120EA" : "#D97706"} rx="1" />
                         <rect x="68" y="78" width="8" height="8" fill="#1E293B" rx="1" />
                         <rect x="46" y="88" width="6" height="6" fill="#1E293B" rx="1" />
-                        <rect x="58" y="90" width="8" height="8" fill={activeApp === "rojgar" ? "#0C59D4" : "#D97706"} rx="1" />
+                        <rect x="58" y="90" width="8" height="8" fill={activeApp === "rojgar" ? "#2120EA" : "#D97706"} rx="1" />
 
                         {/* Center DLC Logo Emblem */}
-                        <rect x="52" y="52" width="16" height="16" rx="4" fill={activeApp === "rojgar" ? "#0C59D4" : "#D97706"} />
+                        <rect x="52" y="52" width="16" height="16" rx="4" fill={activeApp === "rojgar" ? "#2120EA" : "#D97706"} />
                         <circle cx="60" cy="58" r="2.5" fill="white" />
                         <path d="M56 65C56 62.5 58 62 60 62C62 62 64 62.5 64 65" stroke="white" strokeWidth="1.5" strokeLinecap="round" />
                       </svg>
@@ -1562,7 +1560,7 @@ export function AppDownloadSection() {
 
                     <div className="text-left">
                       <div className="text-xs font-black text-slate-900 flex items-center gap-1.5">
-                        <QrCode className="w-3.5 h-3.5 text-[#0C59D4]" />
+                        <QrCode className="w-3.5 h-3.5 text-[#2120EA]" />
                         <span>Instant Camera Scan</span>
                       </div>
                       <p className="text-[11px] text-slate-500 mt-0.5 leading-snug">
@@ -1679,7 +1677,7 @@ export function AppDownloadSection() {
                       </div>
 
                       {/* User Header (Styled after Image 1 "Good morning, Charles!" card) */}
-                      <div className="mt-2.5 p-2.5 rounded-2xl bg-gradient-to-r from-[#0C59D4] to-[#1E6BEE] border border-blue-300/30 shadow-md">
+                      <div className="mt-2.5 p-2.5 rounded-2xl bg-gradient-to-r from-[#2120EA] to-[#1E6BEE] border border-blue-300/30 shadow-md">
                         <div className="flex items-center justify-between">
                           <div className="flex items-center gap-2">
                             <div className="w-8 h-8 rounded-full bg-white/20 border border-white/40 overflow-hidden shrink-0">
@@ -1740,7 +1738,7 @@ export function AppDownloadSection() {
 
                       {/* Bottom Native Apply Button */}
                       <div className="pt-2">
-                        <div className="w-full py-2 rounded-xl bg-gradient-to-r from-[#38BDF8] to-[#0C59D4] text-slate-950 font-black text-[10.5px] uppercase tracking-wider text-center shadow-md">
+                        <div className="w-full py-2 rounded-xl bg-gradient-to-r from-[#38BDF8] to-[#2120EA] text-slate-950 font-black text-[10.5px] uppercase tracking-wider text-center shadow-md">
                           Apply With 1-Tap →
                         </div>
                       </div>
@@ -2057,8 +2055,8 @@ export function HowItWorksSection() {
         
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-14">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-blue-50 border border-blue-200 text-[#0C59D4] text-xs sm:text-[13px] font-bold uppercase tracking-wider shadow-sm mb-3.5">
-            <Sparkles className="w-3.5 h-3.5 text-[#0C59D4]" />
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-blue-50 border border-blue-200 text-[#2120EA] text-xs sm:text-[13px] font-bold uppercase tracking-wider shadow-sm mb-3.5">
+            <Sparkles className="w-3.5 h-3.5 text-[#2120EA]" />
             <span>HOW IT WORKS</span>
           </div>
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-slate-900 tracking-tight leading-tight">
@@ -2074,7 +2072,7 @@ export function HowItWorksSection() {
               onClick={() => setActiveTab("worker")}
               className={`flex items-center gap-2 px-4 sm:px-6 py-2.5 sm:py-3 rounded-xl text-xs sm:text-sm font-extrabold tracking-wide transition-all ${
                 activeTab === "worker"
-                  ? "bg-[#0C59D4] text-white shadow-md shadow-blue-600/25"
+                  ? "bg-[#2120EA] text-white shadow-md shadow-blue-600/25"
                   : "text-slate-600 hover:text-slate-900"
               }`}
             >
@@ -2115,7 +2113,7 @@ export function HowItWorksSection() {
           <div
             className={`lg:col-span-8 min-w-0 rounded-2xl sm:rounded-3xl p-3 sm:p-7 relative overflow-hidden shadow-2xl border transition-all duration-500 flex flex-col justify-between ${
               activeTab === "worker"
-                ? "bg-gradient-to-br from-[#0C59D4] via-[#0947A8] to-[#062F70] border-blue-400/30"
+                ? "bg-gradient-to-br from-[#2120EA] via-[#0947A8] to-[#062F70] border-blue-400/30"
                 : activeTab === "contractor"
                 ? "bg-gradient-to-br from-[#1E293B] via-[#0F172A] to-[#080D1A] border-amber-500/30"
                 : "bg-gradient-to-br from-[#0B1528] via-[#0A2540] to-[#021024] border-cyan-500/30"
@@ -2232,7 +2230,7 @@ export function HowItWorksSection() {
                           <Image src="/images/popular-searches/mason-rajmistri.webp" alt="Worker profile" fill unoptimized priority className="object-cover" />
                         </div>
                         <div>
-                          <div className="text-[11px] font-black text-[#0C59D4] leading-tight">DIGITAL LABOUR CHOWK</div>
+                          <div className="text-[11px] font-black text-[#2120EA] leading-tight">DIGITAL LABOUR CHOWK</div>
                           <span className="text-[9px] font-bold px-1.5 py-0.2 rounded bg-orange-100 text-[#E65100]">
                             WORKER REGISTRATION
                           </span>
@@ -2304,7 +2302,7 @@ export function HowItWorksSection() {
 
                         <div>
                           <label className="text-[10px] font-bold text-slate-600 block mb-0.5">Headcount Needed</label>
-                          <div className="px-2.5 py-1.5 rounded-lg bg-white border border-slate-300 text-xs font-bold text-[#0C59D4] shadow-xs">
+                          <div className="px-2.5 py-1.5 rounded-lg bg-white border border-slate-300 text-xs font-bold text-[#2120EA] shadow-xs">
                             15 Verified Craftsmen
                           </div>
                         </div>
@@ -2352,7 +2350,7 @@ export function HowItWorksSection() {
 
                         <div>
                           <label className="text-[10px] font-bold text-slate-600 block mb-0.5">Bulk Headcount Required</label>
-                          <div className="px-2.5 py-1.5 rounded-lg bg-white border border-slate-300 text-xs font-bold text-[#0C59D4] shadow-xs">
+                          <div className="px-2.5 py-1.5 rounded-lg bg-white border border-slate-300 text-xs font-bold text-[#2120EA] shadow-xs">
                             120 Verified Tradesmen
                           </div>
                         </div>
@@ -2566,7 +2564,7 @@ export function HowItWorksSection() {
                             <div className="text-[11px] font-bold text-slate-900">Bank Direct Pay</div>
                             <div className="text-[9px] text-slate-500">0% Commission Cut</div>
                           </div>
-                          <span className="text-[10px] font-extrabold text-[#0C59D4]">Active DBT</span>
+                          <span className="text-[10px] font-extrabold text-[#2120EA]">Active DBT</span>
                         </div>
                       </div>
 
@@ -2662,7 +2660,7 @@ export function HowItWorksSection() {
                             <div className="text-[11px] font-bold text-slate-900">ERP Data Sync</div>
                             <div className="text-[9px] text-slate-500">SAP & Oracle Ready</div>
                           </div>
-                          <span className="text-[10px] font-extrabold text-[#0C59D4]">Live Connected</span>
+                          <span className="text-[10px] font-extrabold text-[#2120EA]">Live Connected</span>
                         </div>
 
                         <div className="p-2 rounded-xl bg-white border border-slate-200 shadow-xs flex items-center justify-between">
@@ -2713,8 +2711,7 @@ export function HowItWorksSection() {
               src="/images/hero/construction_crew.jpg"
               alt="Construction site workers and supervisor"
               fill
-              priority
-              unoptimized
+              sizes="(max-width: 1024px) 100vw, 33vw"
               className="object-cover brightness-50 group-hover:scale-105 transition-transform duration-700"
             />
 
@@ -2938,7 +2935,7 @@ function ClientLogoMarqueeCard({ client }: { client: EnterpriseClientLogo }) {
         />
       </div>
       <div className="flex flex-col text-left">
-        <span className="text-xs sm:text-sm font-extrabold text-slate-900 tracking-tight group-hover:text-[#0C59D4] transition-colors whitespace-nowrap">
+        <span className="text-xs sm:text-sm font-extrabold text-slate-900 tracking-tight group-hover:text-[#2120EA] transition-colors whitespace-nowrap">
           {client.name}
         </span>
         <span className="text-[10px] text-slate-400 font-semibold tracking-wider uppercase whitespace-nowrap">
@@ -2958,7 +2955,6 @@ function EnterpriseMarqueeCard({ partner }: { partner: EnterprisePartner }) {
           src={partner.image}
           alt={`${partner.name} - ${partner.projectHighlight}`}
           fill
-          unoptimized
           sizes="360px"
           className="object-cover group-hover:scale-108 transition-transform duration-700 brightness-[0.92]"
         />
@@ -2998,7 +2994,7 @@ function EnterpriseMarqueeCard({ partner }: { partner: EnterprisePartner }) {
               />
             </div>
             <div className="min-w-0 flex-1">
-              <h3 className="text-sm sm:text-[15px] font-black text-slate-900 tracking-tight group-hover:text-[#0C59D4] transition-colors truncate">
+              <h3 className="text-sm sm:text-[15px] font-black text-slate-900 tracking-tight group-hover:text-[#2120EA] transition-colors truncate">
                 {partner.name}
               </h3>
               <p className="text-[11px] text-slate-500 font-medium truncate">
@@ -3108,7 +3104,7 @@ export function ContractorSavingsCalculator() {
                   <label className="text-sm sm:text-base font-extrabold text-slate-900">
                     Daily Tradesmen / Helpers Needed on Site:
                   </label>
-                  <span className="text-2xl font-black text-[#0C59D4] px-4 py-1 rounded-xl bg-blue-50 border border-blue-200">
+                  <span className="text-2xl font-black text-[#2120EA] px-4 py-1 rounded-xl bg-blue-50 border border-blue-200">
                     {workers} Workers
                   </span>
                 </div>
@@ -3119,7 +3115,7 @@ export function ContractorSavingsCalculator() {
                   step="1"
                   value={workers}
                   onChange={(e) => setWorkers(parseInt(e.target.value, 10))}
-                  className="w-full h-3 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-[#0C59D4]"
+                  className="w-full h-3 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-[#2120EA]"
                 />
                 <div className="flex justify-between text-xs text-slate-400 mt-2 font-medium">
                   <span>2 Workers (Small Job)</span>
@@ -3242,7 +3238,7 @@ export function ContractorSavingsCalculator() {
         {/* Specialized House Construction Cost Estimator Banner */}
         <div className="mt-6 rounded-2xl bg-gradient-to-r from-blue-900/5 via-amber-500/10 to-blue-900/5 border border-slate-200/90 p-4 sm:p-5 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-sm">
           <div className="flex items-center gap-3.5 text-center sm:text-left">
-            <div className="w-10 h-10 rounded-xl bg-[#0C59D4]/10 text-[#0C59D4] flex items-center justify-center shrink-0">
+            <div className="w-10 h-10 rounded-xl bg-[#2120EA]/10 text-[#2120EA] flex items-center justify-center shrink-0">
               <Calculator className="w-5 h-5" />
             </div>
             <div>
@@ -3256,7 +3252,7 @@ export function ContractorSavingsCalculator() {
           </div>
           <Link
             href="/cost-estimator"
-            className="shrink-0 inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#0C59D4] hover:bg-blue-700 text-white font-bold text-xs uppercase tracking-wider transition-all shadow-md shadow-blue-500/20 active:scale-98"
+            className="shrink-0 inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#2120EA] hover:bg-[#1A1ABB] text-white font-heading font-bold text-xs uppercase tracking-wider transition-all shadow-md shadow-[#2120EA]/20 active:scale-98"
           >
             <span>Launch Cost Estimator</span>
             <ArrowRight className="w-3.5 h-3.5" />
@@ -3451,7 +3447,7 @@ export function HomeFAQSection() {
                     value={askQuery}
                     onChange={(e) => setAskQuery(e.target.value)}
                     placeholder={PROMPTS[promptIdx]}
-                    className="w-full pl-3 pr-10 py-2 rounded-xl bg-white/10 border border-white/15 text-xs text-white placeholder-slate-400 focus:outline-none focus:border-[#0C59D4] focus:bg-white/15 transition-all"
+                    className="w-full pl-3 pr-10 py-2 rounded-xl bg-white/10 border border-white/15 text-xs text-white placeholder-slate-400 focus:outline-none focus:border-[#2120EA] focus:bg-white/15 transition-all"
                   />
                   <button
                     type="submit"
@@ -3781,8 +3777,6 @@ export function NewsAndMediaSection() {
                     src={card.image}
                     alt={card.displayTitle}
                     fill
-                    unoptimized
-                    priority
                     sizes="(max-width: 640px) 210px, (max-width: 1024px) 250px, 285px"
                     className="object-cover group-hover/card:scale-105 transition-transform duration-700 select-none pointer-events-none"
                   />
@@ -3972,7 +3966,7 @@ export function QuickLeadCapture() {
                     placeholder="+91 98765 43210"
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
-                    className="w-full px-4 py-3 rounded-xl bg-[#111113] border border-white/10 text-white placeholder-neutral-500 text-sm focus:outline-none focus:border-[#0C59D4] font-medium transition-colors"
+                    className="w-full px-4 py-3 rounded-xl bg-[#111113] border border-white/10 text-white placeholder-neutral-500 text-sm focus:outline-none focus:border-[#2120EA] font-medium transition-colors"
                   />
                 </div>
 
@@ -3986,14 +3980,14 @@ export function QuickLeadCapture() {
                     placeholder="e.g. Noida, Gurgaon, Pune"
                     value={city}
                     onChange={(e) => setCity(e.target.value)}
-                    className="w-full px-4 py-3 rounded-xl bg-[#111113] border border-white/10 text-white placeholder-neutral-500 text-sm focus:outline-none focus:border-[#0C59D4] font-medium transition-colors"
+                    className="w-full px-4 py-3 rounded-xl bg-[#111113] border border-white/10 text-white placeholder-neutral-500 text-sm focus:outline-none focus:border-[#2120EA] font-medium transition-colors"
                   />
                 </div>
 
                 <div className="sm:col-span-2 lg:col-span-1 flex items-end">
                   <button
                     type="submit"
-                    className="w-full py-3 px-6 rounded-xl bg-[#0C59D4] hover:bg-[#0947A8] text-white font-extrabold text-xs sm:text-sm uppercase tracking-wider shadow-lg shadow-blue-600/30 transition-all flex items-center justify-center gap-2 transform active:scale-98 cursor-pointer"
+                    className="w-full py-3 px-6 rounded-xl bg-[#2120EA] hover:bg-[#1A1ABB] text-white font-heading font-extrabold text-xs sm:text-sm uppercase tracking-wider shadow-lg shadow-[#2120EA]/30 transition-all flex items-center justify-center gap-2 transform active:scale-98 cursor-pointer"
                   >
                     <span>Request Callback (15m)</span>
                     <ArrowRight className="w-4 h-4" />

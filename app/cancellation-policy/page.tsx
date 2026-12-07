@@ -24,7 +24,7 @@ export default function CancellationPolicyPage() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Breadcrumb */}
         <nav className="flex items-center gap-2 text-xs text-slate-500 mb-6">
-          <Link href="/" className="hover:text-[#0C59D4] transition-colors">
+          <Link href="/" className="hover:text-[#2120EA] transition-colors">
             Home
           </Link>
           <ChevronRight className="w-3 h-3 text-slate-400" />
@@ -37,11 +37,11 @@ export default function CancellationPolicyPage() {
         <div className="bg-white rounded-2xl border border-slate-200/90 p-6 sm:p-8 mb-8 shadow-xs">
           <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-100 pb-5 mb-5">
             <div className="flex items-center gap-3">
-              <div className="w-12 h-12 rounded-xl bg-blue-50 text-[#0C59D4] flex items-center justify-center font-bold">
+              <div className="w-12 h-12 rounded-xl bg-blue-50 text-[#2120EA] flex items-center justify-center font-bold">
                 <Clock className="w-6 h-6" />
               </div>
               <div>
-                <span className="text-[11px] font-black tracking-widest text-[#0C59D4] uppercase block">
+                <span className="text-[11px] font-black tracking-widest text-[#2120EA] uppercase block">
                   Service Level Agreement
                 </span>
                 <h1 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
@@ -101,7 +101,7 @@ export default function CancellationPolicyPage() {
             {/* Section 1: Statutory Nature & Contractual Entitlement */}
             <section className="bg-white rounded-2xl border border-slate-200/90 p-6 sm:p-7 shadow-xs">
               <h2 className="text-lg font-bold text-slate-900 mb-3 flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-[#0C59D4]"></span>
+                <span className="w-2 h-2 rounded-full bg-[#2120EA]"></span>
                 1. Nature of Cancellation Entitlement
               </h2>
               <div className="space-y-3 text-sm text-slate-600 leading-relaxed">
@@ -117,7 +117,7 @@ export default function CancellationPolicyPage() {
             {/* Section 2: Cancellation Timeline & Charge Matrix */}
             <section className="bg-white rounded-2xl border border-slate-200/90 p-6 sm:p-7 shadow-xs">
               <h2 className="text-lg font-bold text-slate-900 mb-4 flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-[#0C59D4]"></span>
+                <span className="w-2 h-2 rounded-full bg-[#2120EA]"></span>
                 2. Cancellation Windows & Applicable Charges
               </h2>
 
@@ -211,7 +211,7 @@ export default function CancellationPolicyPage() {
             {/* Section 3: Reason for Cancellation Fee */}
             <section className="bg-white rounded-2xl border border-slate-200/90 p-6 sm:p-7 shadow-xs">
               <h2 className="text-lg font-bold text-slate-900 mb-3 flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-[#0C59D4]"></span>
+                <span className="w-2 h-2 rounded-full bg-[#2120EA]"></span>
                 3. Purpose of Compensation
               </h2>
               <div className="space-y-3 text-sm text-slate-600 leading-relaxed">
@@ -219,7 +219,7 @@ export default function CancellationPolicyPage() {
                   A cancellation fee is levied strictly to <strong>compensate the Independent Professional</strong>. Construction workers and trade mistris allocate their day and forego alternative daily wage opportunities at local physical chowks once a digital assignment is confirmed.
                 </p>
                 <div className="p-4 rounded-xl bg-blue-50/70 border border-blue-200/60 flex items-start gap-3">
-                  <Info className="w-5 h-5 text-[#0C59D4] flex-shrink-0 mt-0.5" />
+                  <Info className="w-5 h-5 text-[#2120EA] flex-shrink-0 mt-0.5" />
                   <p className="text-xs text-slate-700 leading-relaxed">
                     <strong>Discretionary Waiver:</strong> Cancellation fees may, at our absolute discretion, be waived where you were unable to cancel due to verifiable emergency circumstances or force majeure beyond your control. Where fees are waived, DLC acts as the authorized agent of the Independent Professional.
                   </p>
@@ -230,7 +230,7 @@ export default function CancellationPolicyPage() {
             {/* Section 4: How to Cancel */}
             <section className="bg-white rounded-2xl border border-slate-200/90 p-6 sm:p-7 shadow-xs">
               <h2 className="text-lg font-bold text-slate-900 mb-3 flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-[#0C59D4]"></span>
+                <span className="w-2 h-2 rounded-full bg-[#2120EA]"></span>
                 4. Step-by-Step Cancellation Process
               </h2>
               <ol className="space-y-3 text-sm text-slate-600 list-decimal list-inside leading-relaxed">

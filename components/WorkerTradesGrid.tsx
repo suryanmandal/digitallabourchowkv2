@@ -18,77 +18,77 @@ const TRADES_DATA: TradeCard[] = [
     title: "General Labour /",
     subtitle: "Helpers",
     category: "Category Name",
-    gif: "/workers-gif/labour.gif",
+    gif: "/workers-gif/labour.webp",
   },
   {
     id: "mason",
     title: "Masons /",
     subtitle: "Rajmistri",
     category: "Category Name",
-    gif: "/workers-gif/mason.gif",
+    gif: "/workers-gif/mason.webp",
   },
   {
     id: "carpenter",
     title: "Carpenters /",
     subtitle: "Badhai",
     category: "Category Name",
-    gif: "/workers-gif/carpenter.gif",
+    gif: "/workers-gif/carpenter.webp",
   },
   {
     id: "painter",
     title: "Painters /",
     subtitle: "Rangsaaz",
     category: "Category Name",
-    gif: "/workers-gif/painter.gif",
+    gif: "/workers-gif/painter.webp",
   },
   {
     id: "electrician",
     title: "Electricians /",
     subtitle: "Bijli Mistri",
     category: "Category Name",
-    gif: "/workers-gif/electrician.gif",
+    gif: "/workers-gif/electrician.webp",
   },
   {
     id: "plumber",
     title: "Plumbers /",
     subtitle: "Nalsaaz",
     category: "Category Name",
-    gif: "/workers-gif/plumber.gif",
+    gif: "/workers-gif/plumber.webp",
   },
   {
     id: "welder",
     title: "Welders /",
     subtitle: "Fabrication",
     category: "Category Name",
-    gif: "/workers-gif/welder.gif",
+    gif: "/workers-gif/welder.webp",
   },
   {
     id: "iti",
     title: "ITI Tech /",
     subtitle: "Machinists",
     category: "Category Name",
-    gif: "/workers-gif/iti.gif",
+    gif: "/workers-gif/iti.webp",
   },
   {
     id: "foreman",
     title: "Foreman /",
     subtitle: "In-Charge",
     category: "Category Name",
-    gif: "/workers-gif/foreman.gif",
+    gif: "/workers-gif/foreman.webp",
   },
   {
     id: "supervisor",
     title: "Supervisor /",
     subtitle: "Nirman Ops",
     category: "Category Name",
-    gif: "/workers-gif/supervisor.gif",
+    gif: "/workers-gif/supervisor.webp",
   },
   {
     id: "engineer",
     title: "Engineers /",
     subtitle: "Site Planners",
     category: "Category Name",
-    gif: "/workers-gif/engineer.gif",
+    gif: "/workers-gif/engineer.webp",
   },
 ];
 
@@ -111,7 +111,7 @@ export default function WorkerTradesGrid() {
 
           <h2 className="text-2xl sm:text-4xl lg:text-5xl font-black text-slate-950 tracking-tight leading-tight">
             Sabhi Shramik Shreniyan, <br />
-            <span className="text-[#0C59D4]">Ek Hi Platform Par Uplabdh</span>
+            <span className="text-[#2120EA]">Ek Hi Platform Par Uplabdh</span>
           </h2>
         </div>
 
@@ -144,7 +144,7 @@ export default function WorkerTradesGrid() {
                     {trade.category}
                   </span>
 
-                  <h3 className="text-[16px] sm:text-[17px] lg:text-[18.5px] xl:text-[19.5px] font-black text-black leading-[1.12] tracking-tight group-hover:text-[#0C59D4] transition-colors">
+                  <h3 className="text-[16px] sm:text-[17px] lg:text-[18.5px] xl:text-[19.5px] font-black text-black leading-[1.12] tracking-tight group-hover:text-[#2120EA] transition-colors">
                     <span className="block whitespace-nowrap">{trade.title}</span>
                     <span className="block whitespace-nowrap">{trade.subtitle}</span>
                   </h3>
@@ -172,6 +172,7 @@ export default function WorkerTradesGrid() {
                         src={trade.gif}
                         alt={`${trade.title} ${trade.subtitle}`}
                         fill
+                        sizes="(max-width: 768px) 54vw, 220px"
                         className={`object-cover transition-transform duration-300 group-hover:scale-105 ${
                           trade.id === "iti"
                             ? "object-[68%_bottom]"
@@ -180,6 +181,7 @@ export default function WorkerTradesGrid() {
                             : "object-bottom"
                         }`}
                         unoptimized
+                        loading={idx < 3 ? "eager" : "lazy"}
                         priority={idx < 3}
                       />
                     </div>
@@ -211,7 +213,7 @@ export default function WorkerTradesGrid() {
                   Google Play Store
                 </span>
 
-                <h3 className="text-[17px] sm:text-[18px] lg:text-[19px] xl:text-[20px] font-black text-black leading-[1.12] tracking-tight group-hover:text-[#0C59D4] transition-colors">
+                <h3 className="text-[17px] sm:text-[18px] lg:text-[19px] xl:text-[20px] font-black text-black leading-[1.12] tracking-tight group-hover:text-[#2120EA] transition-colors">
                   <span className="block">Download /</span>
                   <span className="block">DLC App</span>
                 </h3>
@@ -228,7 +230,7 @@ export default function WorkerTradesGrid() {
                 >
                   <div className="w-24 sm:w-28 p-2.5 sm:p-3 rounded-2xl bg-white border border-slate-200/80 shadow-xl flex flex-col items-center justify-center transition-transform duration-300 group-hover:scale-105 group-hover:-translate-y-1">
                     <QrCode className="w-12 h-12 sm:w-14 sm:h-14 text-slate-950 mb-1" />
-                    <span className="text-[7px] sm:text-[8px] font-black tracking-widest text-[#0C59D4] uppercase text-center block">
+                    <span className="text-[7px] sm:text-[8px] font-black tracking-widest text-[#2120EA] uppercase text-center block">
                       SCAN TO INSTALL
                     </span>
                     <div className="flex items-center gap-1 text-amber-500 mt-1">
@@ -266,7 +268,7 @@ export default function WorkerTradesGrid() {
 
           <a
             href="tel:18002020991"
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#0C59D4] hover:bg-blue-700 text-white font-bold text-xs sm:text-sm shadow-sm transition-colors shrink-0"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#2120EA] hover:bg-blue-700 text-white font-bold text-xs sm:text-sm shadow-sm transition-colors shrink-0"
           >
             <span>Call Worker Helpline: 1800-202-0991</span>
           </a>
