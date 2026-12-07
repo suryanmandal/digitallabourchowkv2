@@ -223,20 +223,39 @@ export default function BusinessPage() {
     [activeSegmentId]
   );
 
-  // Sync deep links like /business#general-contractor from Navbar/Footer
+  // Sync deep links like /business#general-contractor from Navbar/Footer links and tabs
   useEffect(() => {
-    const syncFromHash = () => {
-      const hash = window.location.hash.replace("#", "") as SegmentId;
+    const applyHash = (rawHash: string) => {
+      const hash = rawHash.replace(/^#/, "") as SegmentId;
       if (SEGMENTS.some((s) => s.id === hash)) {
         setActiveSegmentId(hash);
       }
     };
+
+    const syncFromHash = () => applyHash(window.location.hash);
+
+    // Next.js <Link href="/business#..."> updates history without firing native hashchange.
+    const handleDocumentClick = (e: MouseEvent) => {
+      const target = e.target as Element | null;
+      const anchor = target?.closest("a[href*='#']") as HTMLAnchorElement | null;
+      const href = anchor?.getAttribute("href");
+      if (!href) return;
+      const hashIndex = href.indexOf("#");
+      if (hashIndex >= 0) {
+        applyHash(href.slice(hashIndex + 1));
+        window.setTimeout(syncFromHash, 0);
+        window.setTimeout(syncFromHash, 120);
+      }
+    };
+
     syncFromHash();
     window.addEventListener("hashchange", syncFromHash);
     window.addEventListener("popstate", syncFromHash);
+    document.addEventListener("click", handleDocumentClick);
     return () => {
       window.removeEventListener("hashchange", syncFromHash);
       window.removeEventListener("popstate", syncFromHash);
+      document.removeEventListener("click", handleDocumentClick);
     };
   }, []);
 
@@ -606,11 +625,11 @@ export default function BusinessPage() {
       {/* CHAPTER 3: CATEGORIZED BUSINESS SOLUTIONS (TABBED + ANCHORED WORKBENCH)   */}
       {/* ========================================================================= */}
       <section id="business-solutions" className="py-20 sm:py-24 lg:py-28 bg-slate-50 relative">
-        {/* Preserve Navbar / Footer hash deep-link targets */}
-        <span id="contractor" className="sr-only scroll-mt-28" />
-        <span id="general-contractor" className="sr-only scroll-mt-28" />
-        <span id="builder-developer" className="sr-only scroll-mt-28" />
-        <span id="staffing-agency" className="sr-only scroll-mt-28" />
+        {/* Preserve Navbar / Footer hash deep-link scroll targets without sr-only clipping */}
+        <div id="contractor" aria-hidden="true" className="h-0 w-full scroll-mt-28" />
+        <div id="general-contractor" aria-hidden="true" className="h-0 w-full scroll-mt-28" />
+        <div id="builder-developer" aria-hidden="true" className="h-0 w-full scroll-mt-28" />
+        <div id="staffing-agency" aria-hidden="true" className="h-0 w-full scroll-mt-28" />
 
         <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12">
           <div className="max-w-2xl mb-10">

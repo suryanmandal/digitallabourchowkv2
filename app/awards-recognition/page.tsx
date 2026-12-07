@@ -403,7 +403,7 @@ export default function AwardsRecognitionPage() {
       {/* ========================================================================= */}
       {/* SECTION 1: HERO HEADER                                                    */}
       {/* ========================================================================= */}
-      <section className="relative w-full bg-gradient-to-b from-white to-slate-50 pt-12 pb-14 lg:pt-20 lg:pb-16 border-b border-slate-200/80">
+      <section className="relative w-full bg-gradient-to-b from-white to-slate-50 pt-10 pb-8 lg:pt-14 lg:pb-10 border-b border-slate-200/80">
         <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12">
           <div className="flex items-center gap-2 text-xs font-bold text-slate-500 uppercase tracking-widest mb-4">
             <Link href="/" className="hover:text-[#0C59D4] transition-colors">
@@ -440,10 +440,10 @@ export default function AwardsRecognitionPage() {
       {/* ========================================================================= */}
       {/* SECTION 2: YEAR TIMELINE + 4x2 GRID / HORIZONTAL ROW BY YEAR              */}
       {/* ========================================================================= */}
-      <section className="w-full py-14 sm:py-20 px-4 sm:px-8 lg:px-12 max-w-7xl mx-auto">
+      <section className="w-full pt-6 pb-12 sm:pt-8 sm:pb-16 px-4 sm:px-8 lg:px-12 max-w-7xl mx-auto">
         {/* Clean Numbered Year Timeline Bar */}
-        <div className="mb-10">
-          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b border-slate-200 pb-5">
+        <div className="mb-6">
+          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b border-slate-200 pb-3.5">
             <nav
               aria-label="Achievement Year Timeline"
               className="relative flex items-center gap-2 sm:gap-3 overflow-x-auto py-1 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden"
