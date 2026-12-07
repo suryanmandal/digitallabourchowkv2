@@ -111,7 +111,7 @@ export default function Header() {
   };
 
   return (
-    <header className="w-full bg-white sticky top-0 z-50 shadow-xs" ref={navContainerRef}>
+    <header className="w-full bg-white sticky top-0 z-50 isolate shadow-xs" ref={navContainerRef}>
       {/* ========================================================================= */}
       {/* 1. TOP UTILITY BAR                                                        */}
       {/* ========================================================================= */}

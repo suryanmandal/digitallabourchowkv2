@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import fs from "fs";
 import path from "path";
 import { supabaseAdmin } from "@/lib/supabase";
+import { requireAdminPermission } from "@/lib/admin-store";
 
 export const dynamic = "force-dynamic";
 
@@ -12,10 +13,13 @@ interface ContactInquiry {
   formattedPhone: string;
   email?: string;
   type: string;
+  trade?: string;
+  headcount?: string;
+  city?: string;
   message: string;
-  createdAt: string;
-  ipAddress?: string;
-  userAgent?: string;
+  source?: string;
+  createdAt?: string;
+  created_at?: string;
 }
 
 // In-memory rate limiting store: IP -> last submission timestamp
@@ -232,29 +236,38 @@ export async function POST(request: Request) {
       console.error("Supabase connection exception:", dbErr);
     }
 
-    // 10. Persist to Local JSON Datastore (Zero-Dependency Fallback)
-    const newInquiry: ContactInquiry = {
-      id: supabaseId || `inq-${Date.now()}-${Math.random().toString(36).substring(2, 7)}`,
-      name: cleanName,
-      phone: tenDigitPhone,
-      formattedPhone: `+91 ${tenDigitPhone.slice(0, 5)} ${tenDigitPhone.slice(5)}`,
-      email: cleanEmail,
-      type: cleanType,
-      message: cleanMessage,
-      createdAt: new Date().toISOString(),
-      ipAddress: ip,
-      userAgent: request.headers.get("user-agent") || undefined,
-    };
+    // 10. Persist to Local JSON ONLY as an offline/dev fallback when Supabase fails.
+    // Never write PII (or client IPs / User-Agents) to disk when Supabase already stores it safely.
+    const fallbackId = supabaseId || `inq-${Date.now()}-${Math.random().toString(36).substring(2, 7)}`;
+    let persistedLocally = false;
 
-    const inquiries = loadInquiries();
-    inquiries.unshift(newInquiry);
-    saveInquiries(inquiries);
+    if (!supabaseId && process.env.NODE_ENV !== "production") {
+      const fallbackInquiry: ContactInquiry = {
+        id: fallbackId,
+        name: cleanName,
+        phone: tenDigitPhone,
+        formattedPhone: `+91 ${tenDigitPhone.slice(0, 5)} ${tenDigitPhone.slice(5)}`,
+        email: cleanEmail,
+        type: cleanType,
+        trade: body.trade || undefined,
+        headcount: body.headcount || undefined,
+        city: body.city || "Delhi NCR",
+        message: cleanMessage,
+        source: body.source || "Website Contact Form",
+        createdAt: new Date().toISOString(),
+      };
+
+      const inquiries = loadInquiries();
+      inquiries.unshift(fallbackInquiry);
+      persistedLocally = saveInquiries(inquiries);
+    }
 
     return NextResponse.json({
       success: true,
       message: "Your inquiry has been securely verified and submitted to our workforce desk.",
-      inquiryId: newInquiry.id,
+      inquiryId: fallbackId,
       persistedToSupabase: Boolean(supabaseId),
+      persistedLocally,
     });
   } catch (error) {
     console.error("Contact API error:", error);
@@ -265,8 +278,11 @@ export async function POST(request: Request) {
   }
 }
 
-// GET /api/contact - Admin retrieval of inquiries (Reads from Supabase first)
+// GET /api/contact - Protected Admin retrieval of inquiries ("inquiries" permission required)
 export async function GET() {
+  const auth = await requireAdminPermission("inquiries");
+  if ("errorResponse" in auth) return auth.errorResponse;
+
   try {
     const { data, error, count } = await supabaseAdmin
       .from("inquiries")
@@ -285,11 +301,14 @@ export async function GET() {
     console.error("Supabase fetch failed, falling back to local storage:", err);
   }
 
-  const inquiries = loadInquiries();
+  // Strip any legacy ipAddress/userAgent fields from local snapshot responses
+  const rawInquiries = loadInquiries() as Array<ContactInquiry & { ipAddress?: string; userAgent?: string }>;
+  const safeInquiries = rawInquiries.map(({ ipAddress: _ip, userAgent: _ua, ...rest }) => rest);
+
   return NextResponse.json({
     success: true,
     source: "local_fallback",
-    total: inquiries.length,
-    inquiries,
+    total: safeInquiries.length,
+    inquiries: safeInquiries,
   });
 }

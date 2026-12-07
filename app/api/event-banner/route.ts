@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import fs from "fs";
 import path from "path";
+import { requireAdminPermission } from "@/lib/admin-store";
 
 export interface EventBannerConfig {
   badgeText: string;
@@ -64,8 +65,11 @@ export async function GET() {
   return NextResponse.json({ success: true, banner: config });
 }
 
-// PUT /api/event-banner
+// PUT /api/event-banner ("event_banner" permission required)
 export async function PUT(request: Request) {
+  const auth = await requireAdminPermission("event_banner");
+  if ("errorResponse" in auth) return auth.errorResponse;
+
   try {
     const body = await request.json();
 

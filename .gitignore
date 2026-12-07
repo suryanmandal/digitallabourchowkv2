@@ -27,6 +27,10 @@ yarn-error.log*
 .env*.local
 .env
 
+# local lead PII fallback & local admin users store (never commit to git)
+data/inquiries.json
+data/admin-users.json
+
 # vercel
 .vercel
 

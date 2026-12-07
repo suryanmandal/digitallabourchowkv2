@@ -59,7 +59,7 @@ export function BuilderEnquiryCard({
     setError("");
     setIsSubmitting(true);
     try {
-      await fetch("/api/contact", {
+      const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -73,11 +73,16 @@ export function BuilderEnquiryCard({
           source,
         }),
       });
+      const result = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        setError(result.error || "Unable to submit request. Please check your mobile number.");
+        phoneInputRef.current?.focus();
+        return;
+      }
       setIsSubmitted(true);
     } catch (err) {
       console.error("Builder submission error:", err);
-      // Keep confirmation responsive so the user isn't blocked on transient network errors
-      setIsSubmitted(true);
+      setError("Network error while submitting. Please try again.");
     } finally {
       setIsSubmitting(false);
     }

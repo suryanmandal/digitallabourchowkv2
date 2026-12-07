@@ -40,7 +40,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`${poppins.variable} ${roboto.variable}`}>
-      <body className="font-sans min-h-screen bg-white text-[#1E1926] overflow-x-hidden flex flex-col">
+      <body className="font-sans min-h-screen bg-white text-[#1E1926] overflow-x-clip flex flex-col">
         <GoogleTranslateProvider>
           {/* GLOBAL HEADER: Utility Bar, Brand Nav & Mega Menus */}
           <Header />

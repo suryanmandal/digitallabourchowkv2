@@ -2,6 +2,8 @@ import { NextRequest, NextResponse } from "next/server";
 import fs from "fs";
 import path from "path";
 import { supabaseAdmin } from "@/lib/supabase";
+import { getAuthenticatedAdminUser, requireAdminPermission } from "@/lib/admin-store";
+import { hasPermission } from "@/lib/admin-permissions";
 
 export const dynamic = "force-dynamic";
 
@@ -178,8 +180,15 @@ export async function GET(req: NextRequest) {
       return NextResponse.json({ recommendations: combined });
     }
 
-    // Filter list
+    // Filter list (non-published drafts require authenticated "blogs" permission)
     let filtered = blogs;
+    const requestedDraftsOrAll = !status || status === "all" || status === "draft";
+    if (requestedDraftsOrAll) {
+      const authUser = await getAuthenticatedAdminUser();
+      if (!hasPermission(authUser, "blogs")) {
+        filtered = filtered.filter((b) => b.status === "published");
+      }
+    }
 
     if (status && status !== "all") {
       filtered = filtered.filter((b) => b.status === status);
@@ -215,8 +224,11 @@ export async function GET(req: NextRequest) {
   }
 }
 
-// POST: Create a new blog post / story
+// POST: Create a new blog post / story ("blogs" permission required)
 export async function POST(req: NextRequest) {
+  const auth = await requireAdminPermission("blogs");
+  if ("errorResponse" in auth) return auth.errorResponse;
+
   try {
     const body = await req.json();
     const {
@@ -300,8 +312,11 @@ export async function POST(req: NextRequest) {
   }
 }
 
-// PUT: Update an existing blog post
+// PUT: Update an existing blog post ("blogs" permission required)
 export async function PUT(req: NextRequest) {
+  const auth = await requireAdminPermission("blogs");
+  if ("errorResponse" in auth) return auth.errorResponse;
+
   try {
     const body = await req.json();
     const { id, ...updates } = body;
@@ -364,8 +379,11 @@ export async function PUT(req: NextRequest) {
   }
 }
 
-// DELETE: Delete a blog post
+// DELETE: Delete a blog post ("blogs" permission required)
 export async function DELETE(req: NextRequest) {
+  const auth = await requireAdminPermission("blogs");
+  if ("errorResponse" in auth) return auth.errorResponse;
+
   try {
     const { searchParams } = new URL(req.url);
     const id = searchParams.get("id");

@@ -1,9 +1,13 @@
 import { NextRequest, NextResponse } from "next/server";
 import { supabaseAdmin } from "@/lib/supabase";
+import { requireAdminPermission } from "@/lib/admin-store";
 
 export const dynamic = "force-dynamic";
 
 export async function POST(req: NextRequest) {
+  const auth = await requireAdminPermission("blogs");
+  if ("errorResponse" in auth) return auth.errorResponse;
+
   try {
     const formData = await req.formData();
     const file = formData.get("file") as File | null;
@@ -12,18 +16,17 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: "No file provided" }, { status: 400 });
     }
 
-    // Validate mime type (images only)
+    // Validate mime type (raster images only; exclude SVG to prevent stored XSS)
     const allowedTypes = [
       "image/jpeg",
       "image/png",
       "image/webp",
       "image/gif",
-      "image/svg+xml",
       "image/avif",
     ];
     if (!allowedTypes.includes(file.type)) {
       return NextResponse.json(
-        { error: "Invalid file format. Only JPEG, PNG, WebP, AVIF, SVG, and GIF are permitted." },
+        { error: "Invalid file format. Only JPEG, PNG, WebP, AVIF, and GIF are permitted." },
         { status: 400 }
       );
     }
