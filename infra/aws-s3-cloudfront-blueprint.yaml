@@ -1,0 +1,170 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: >
+  Digital Labour Chowk (dlc-website-v2) Static S3 + CloudFront Hosting Blueprint.
+  Upload this template once in AWS CloudFormation Console to provision:
+  1) Private S3 Origin Bucket for static Next.js export (out/)
+  2) CloudFront CDN with Origin Access Control (OAC) & automatic HTTPS
+  3) CloudFront Function for clean Next.js trailing/extensionless URL routing
+  4) Dedicated IAM Role/User credentials hint for GitHub Actions auto-deploy
+
+Parameters:
+  ProjectName:
+    Type: String
+    Default: dlc-website-v2
+    AllowedPattern: "^[a-z0-9-]+$"
+    Description: Lowercase prefix for S3 bucket and CloudFront resources (must be globally unique with account ID).
+
+  PriceClass:
+    Type: String
+    Default: PriceClass_200
+    AllowedValues:
+      - PriceClass_100
+      - PriceClass_200
+      - PriceClass_All
+    Description: >
+      PriceClass_200 includes India (Mumbai/Chennai/Delhi/Hyderabad), Asia, Europe, and North America.
+
+Resources:
+  DlcWebsiteBucket:
+    Type: AWS::S3::Bucket
+    Properties:
+      BucketName: !Sub "${ProjectName}-${AWS::AccountId}-${AWS::Region}"
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        BlockPublicPolicy: true
+        IgnorePublicAcls: true
+        RestrictPublicBuckets: true
+      BucketEncryption:
+        ServerSideEncryptionConfiguration:
+          - ServerSideEncryptionByDefault:
+              SSEAlgorithm: AES256
+      VersioningConfiguration:
+        Status: Enabled
+
+  DlcCloudFrontOAC:
+    Type: AWS::CloudFront::OriginAccessControl
+    Properties:
+      OriginAccessControlConfig:
+        Name: !Sub "${ProjectName}-oac"
+        Description: !Sub "OAC for ${ProjectName} private S3 bucket"
+        OriginAccessControlOriginType: s3
+        SigningBehavior: always
+        SigningProtocol: sigv4
+
+  DlcCleanUrlFunction:
+    Type: AWS::CloudFront::Function
+    Properties:
+      Name: !Sub "${ProjectName}-clean-urls"
+      AutoPublish: true
+      FunctionConfig:
+        Comment: "Rewrites clean Next.js static export routes (/about-us -> /about-us.html or /index.html)"
+        Runtime: cloudfront-js-2.0
+      FunctionCode: |
+        function handler(event) {
+          var request = event.request;
+          var uri = request.uri;
+          if (uri === '/' || uri === '') {
+            request.uri = '/index.html';
+          } else if (uri.endsWith('/')) {
+            request.uri += 'index.html';
+          } else if (!uri.includes('.')) {
+            request.uri += '.html';
+          }
+          return request;
+        }
+
+  DlcCloudFrontDistribution:
+    Type: AWS::CloudFront::Distribution
+    Properties:
+      DistributionConfig:
+        Enabled: true
+        Comment: !Sub "${ProjectName} S3 + CloudFront CDN"
+        DefaultRootObject: index.html
+        PriceClass: !Ref PriceClass
+        HttpVersion: http2and3
+        IPV6Enabled: true
+        Origins:
+          - Id: S3Origin
+            DomainName: !GetAtt DlcWebsiteBucket.RegionalDomainName
+            OriginAccessControlId: !GetAtt DlcCloudFrontOAC.Id
+            S3OriginConfig:
+              OriginAccessIdentity: ""
+        DefaultCacheBehavior:
+          TargetOriginId: S3Origin
+          ViewerProtocolPolicy: redirect-to-https
+          AllowedMethods:
+            - GET
+            - HEAD
+            - OPTIONS
+          CachedMethods:
+            - GET
+            - HEAD
+          Compress: true
+          # AWS Managed CachingOptimized Policy
+          CachePolicyId: 658327ea-f89d-4fab-a63d-7e88639e58f6
+          FunctionAssociations:
+            - EventType: viewer-request
+              FunctionARN: !GetAtt DlcCleanUrlFunction.FunctionARN
+        CustomErrorResponses:
+          - ErrorCode: 403
+            ResponseCode: 404
+            ResponsePagePath: /404.html
+            ErrorCachingMinTTL: 60
+          - ErrorCode: 404
+            ResponseCode: 404
+            ResponsePagePath: /404.html
+            ErrorCachingMinTTL: 60
+
+  DlcWebsiteBucketPolicy:
+    Type: AWS::S3::BucketPolicy
+    Properties:
+      Bucket: !Ref DlcWebsiteBucket
+      PolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Sid: AllowCloudFrontOACReadOnly
+            Effect: Allow
+            Principal:
+              Service: cloudfront.amazonaws.com
+            Action: s3:GetObject
+            Resource: !Sub "${DlcWebsiteBucket.Arn}/*"
+            Condition:
+              StringEquals:
+                AWS:SourceArn: !Sub "arn:aws:cloudfront::${AWS::AccountId}:distribution/${DlcCloudFrontDistribution.Id}"
+
+  DlcGithubDeployUser:
+    Type: AWS::IAM::User
+    Properties:
+      UserName: !Sub "${ProjectName}-github-deployer"
+      Policies:
+        - PolicyName: !Sub "${ProjectName}-s3-cloudfront-deploy"
+          PolicyDocument:
+            Version: "2012-10-17"
+            Statement:
+              - Effect: Allow
+                Action:
+                  - s3:ListBucket
+                Resource: !GetAtt DlcWebsiteBucket.Arn
+              - Effect: Allow
+                Action:
+                  - s3:PutObject
+                  - s3:DeleteObject
+                Resource: !Sub "${DlcWebsiteBucket.Arn}/*"
+              - Effect: Allow
+                Action:
+                  - cloudfront:CreateInvalidation
+                Resource: !Sub "arn:aws:cloudfront::${AWS::AccountId}:distribution/${DlcCloudFrontDistribution.Id}"
+
+Outputs:
+  S3BucketName:
+    Description: "Copy into GitHub Actions Secret AWS_S3_BUCKET"
+    Value: !Ref DlcWebsiteBucket
+  CloudFrontDistributionId:
+    Description: "Copy into GitHub Actions Secret AWS_CLOUDFRONT_ID"
+    Value: !Ref DlcCloudFrontDistribution
+  WebsiteHttpsUrl:
+    Description: "Live CloudFront HTTPS URL serving your S3 bucket"
+    Value: !Sub "https://${DlcCloudFrontDistribution.DomainName}"
+  DeployIamUserName:
+    Description: "Create an Access Key for this IAM user in AWS IAM -> Users -> Security credentials"
+    Value: !Ref DlcGithubDeployUser

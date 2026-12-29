@@ -24,7 +24,7 @@ import {
   Calendar,
   Upload,
 } from "lucide-react";
-import { BlogPost } from "@/app/api/blogs/route";
+import { BlogPost } from "@/lib/content-types";
 
 const PRESET_COVERS = [
   { label: "Chenab Bridge", url: "/images/blogs/chenab-bridge.jpg" },

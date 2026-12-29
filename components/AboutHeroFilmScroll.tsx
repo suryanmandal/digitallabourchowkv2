@@ -1,8 +1,7 @@
 "use client";
 
-import React, { useEffect, useRef, useState, useCallback } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import Link from "next/link";
 import {
   ArrowRight,
   ChevronDown,
@@ -15,6 +14,8 @@ import {
   HardHat,
   Building2,
   MapPin,
+  Pause,
+  Play,
 } from "lucide-react";
 
 interface SceneMeta {
@@ -111,30 +112,26 @@ interface Leaf {
   opacity: number;
 }
 
+const AUTO_ADVANCE_MS = 2400;
+
 export default function AboutHeroFilmScroll() {
-  const containerRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const [progress, setProgress] = useState(0);
+  const activeSceneRef = useRef(0);
   const [activeScene, setActiveScene] = useState(0);
-  const [headerHeight, setHeaderHeight] = useState(105);
-  const [isMobile, setIsMobile] = useState(false);
+  const [isPlaying, setIsPlaying] = useState(true);
+  const [isHovered, setIsHovered] = useState(false);
+  const [headerHeight, setHeaderHeight] = useState(110);
 
-  // Detect mobile viewport (< 640px)
   useEffect(() => {
-    const checkMobile = () => {
-      setIsMobile(window.innerWidth < 640);
-    };
-    checkMobile();
-    window.addEventListener("resize", checkMobile);
-    return () => window.removeEventListener("resize", checkMobile);
-  }, []);
+    activeSceneRef.current = activeScene;
+  }, [activeScene]);
 
-  // Measure dynamic site header height to eliminate any margin between header and film
+  // Measure dynamic site header height so hero fits cleanly in the first viewport fold
   useEffect(() => {
     const updateHeaderHeight = () => {
       const headerEl = document.querySelector("header");
       if (headerEl) {
-        setHeaderHeight(headerEl.getBoundingClientRect().height);
+        setHeaderHeight(Math.round(headerEl.getBoundingClientRect().height));
       }
     };
     updateHeaderHeight();
@@ -143,49 +140,23 @@ export default function AboutHeroFilmScroll() {
   }, []);
 
   // ---------------------------------------------------------------------------
-  // 1. SCROLL PROGRESS ENGINE (Universal Smooth RAF Tracking for Mobile & Desktop)
+  // 1. AUTOSCROLL / AUTO-ADVANCING CINEMA STORY ENGINE (Zero Scroll-Pin Trap)
   // ---------------------------------------------------------------------------
   useEffect(() => {
-    let animId: number;
+    if (!isPlaying || isHovered) return;
 
-    const handleScroll = () => {
-      if (!containerRef.current) return;
-      const rect = containerRef.current.getBoundingClientRect();
-      const totalScrollable = containerRef.current.offsetHeight - window.innerHeight;
-      if (totalScrollable <= 0) return;
+    const timer = window.setInterval(() => {
+      setActiveScene((prev) => (prev + 1) % SCENES.length);
+    }, AUTO_ADVANCE_MS);
 
-      const currentScroll = -rect.top;
-      const p = Math.max(0, Math.min(1, currentScroll / totalScrollable));
-      setProgress(p);
+    return () => window.clearInterval(timer);
+  }, [isPlaying, isHovered]);
 
-      const sceneIdx = Math.min(SCENES.length - 1, Math.floor(p * SCENES.length));
-      setActiveScene(sceneIdx);
-    };
-
-    const onScroll = () => {
-      cancelAnimationFrame(animId);
-      animId = requestAnimationFrame(handleScroll);
-    };
-
-    window.addEventListener("scroll", onScroll, { passive: true });
-    handleScroll();
-
-    return () => {
-      window.removeEventListener("scroll", onScroll);
-      cancelAnimationFrame(animId);
-    };
-  }, []);
-
-  // Jump to specific scene dot
-  const scrollToScene = (sceneIdx: number) => {
-    if (!containerRef.current) return;
-    const totalScrollable = containerRef.current.offsetHeight - window.innerHeight;
-    const targetProgress = sceneIdx / (SCENES.length - 1);
-    const targetY = containerRef.current.offsetTop + targetProgress * totalScrollable;
-    window.scrollTo({ top: targetY, behavior: "smooth" });
+  const goToScene = (idx: number) => {
+    setActiveScene((idx + SCENES.length) % SCENES.length);
   };
 
-  // Touch swipe support (horizontal swipe jumps scenes smoothly via smooth scroll)
+  // Horizontal touch swipe support for mobile/tablet
   const touchStartX = useRef<number | null>(null);
   const touchStartY = useRef<number | null>(null);
 
@@ -201,11 +172,9 @@ export default function AboutHeroFilmScroll() {
 
     if (Math.abs(deltaX) > Math.abs(deltaY) && Math.abs(deltaX) > 35) {
       if (deltaX < 0) {
-        // Swiped left -> next scene
-        scrollToScene((activeScene + 1) % SCENES.length);
+        goToScene(activeScene + 1);
       } else {
-        // Swiped right -> prev scene
-        scrollToScene((activeScene - 1 + SCENES.length) % SCENES.length);
+        goToScene(activeScene - 1);
       }
     }
     touchStartX.current = null;
@@ -234,7 +203,7 @@ export default function AboutHeroFilmScroll() {
 
     const leafColors = ["#48762B", "#5E8F35", "#3D6222", "#7AA845", "#517E30"];
     const leaves: Leaf[] = [];
-    const NUM_LEAVES = 28;
+    const NUM_LEAVES = 24;
 
     const spawnLeaf = (resetAnywhere = false): Leaf => {
       const startX = resetAnywhere
@@ -264,19 +233,17 @@ export default function AboutHeroFilmScroll() {
     }
 
     let time = 0;
+    let leafFade = 1;
     const render = () => {
       time += 0.02;
       ctx.clearRect(0, 0, width, height);
 
-      // Leaves blow ONLY in Scene 1 (fading completely to 0 by progress 0.16)
-      const globalLeafOpacity = progress <= 0.10
-        ? 1
-        : Math.max(0, 1 - (progress - 0.10) / 0.06);
+      const targetFade = activeSceneRef.current === 0 ? 1 : 0;
+      leafFade += (targetFade - leafFade) * 0.08;
 
-      if (globalLeafOpacity > 0.01) {
+      if (leafFade > 0.01) {
         for (let i = 0; i < leaves.length; i++) {
           const l = leaves[i];
-
           l.x += l.vx + Math.sin(time + l.flip) * 0.9;
           l.y += l.vy;
           l.rotation += l.vRot;
@@ -291,7 +258,7 @@ export default function AboutHeroFilmScroll() {
           ctx.translate(l.x, l.y);
           ctx.rotate(l.rotation);
           ctx.scale(Math.cos(l.flip), 1);
-          ctx.globalAlpha = l.opacity * globalLeafOpacity;
+          ctx.globalAlpha = l.opacity * leafFade;
 
           ctx.beginPath();
           const s = l.size;
@@ -321,72 +288,41 @@ export default function AboutHeroFilmScroll() {
       window.removeEventListener("resize", handleResize);
       cancelAnimationFrame(animId);
     };
-  }, [progress]);
-
-  // ---------------------------------------------------------------------------
-  // 3. ZERO-FLICKER MATHEMATICAL CROSSFADE
-  // ---------------------------------------------------------------------------
-  const getSceneOpacities = useCallback((p: number) => {
-    const num = SCENES.length;
-    const scaled = p * (num - 1);
-    const base = Math.floor(scaled);
-    const frac = scaled - base;
-
-    const opacities = new Array(num).fill(0);
-    if (base >= num - 1) {
-      opacities[num - 1] = 1;
-    } else {
-      const ease = (1 - Math.cos(frac * Math.PI)) / 2;
-      opacities[base] = 1 - ease;
-      opacities[base + 1] = ease;
-    }
-    return opacities;
   }, []);
 
-  const opacities = getSceneOpacities(progress);
-
-  // ---------------------------------------------------------------------------
-  // 4. SCENE 1 BRAND TITLE: Prominently visible in Scene 1; vanishes on scroll
-  // ---------------------------------------------------------------------------
-  const scene1TextOpacity = activeScene === 0 ? Math.max(0, 1 - progress / 0.08) : 0;
-  const isScene1TextVisible = scene1TextOpacity > 0.001;
-
   return (
-    <div
-      ref={containerRef}
-      className="relative w-full h-[320vh] sm:h-[450vh] bg-white m-0 p-0"
+    <section
+      className="relative w-full bg-white m-0 p-0 border-b border-slate-200/80"
       style={{
-        ['--header-height' as string]: `${headerHeight}px`,
+        ["--header-height" as string]: `${headerHeight}px`,
       }}
-      aria-label="DLC Visual Journey Scroll Story"
+      aria-label="DLC Auto-Playing Visual Journey"
+      onMouseEnter={() => setIsHovered(true)}
+      onMouseLeave={() => setIsHovered(false)}
     >
-      {/* STICKY VIEWPORT CONTAINER: Locked to viewport height below header */}
+      {/* NORMAL SINGLE-VIEWPORT CONTAINER (No 450vh Scroll Lock) */}
       <div
-        className="sticky w-full h-[calc(100dvh-var(--header-height))] sm:h-[calc(100vh-var(--header-height))] overflow-hidden select-none bg-white flex flex-col justify-between sm:justify-center"
-        style={{
-          top: `${headerHeight}px`,
-        }}
+        className="relative w-full sm:h-[calc(100vh-var(--header-height))] sm:min-h-[540px] sm:max-h-[760px] overflow-hidden select-none bg-white flex flex-col justify-between sm:justify-center"
         onTouchStart={handleTouchStart}
         onTouchEnd={handleTouchEnd}
       >
         {/* =================================================================== */}
-        {/* TOP CINEMATIC STAGE: 16:9 on Mobile (No Cropping), Full on Desktop  */}
+        {/* CINEMATIC AUTO-PLAYING STAGE (16:9 on Mobile, Full Bleed on Desktop) */}
         {/* =================================================================== */}
         <div className="relative w-full aspect-[16/9] sm:aspect-auto sm:h-full overflow-hidden shrink-0 bg-[#EBF3FB]">
-          {/* Isolated Atmosphere Gradient Inside 16:9 Stage Only */}
           <div className="absolute inset-0 bg-gradient-to-b from-[#E2EFFB] via-[#EAF3FA] to-[#DCEBFA] pointer-events-none" />
 
-          {/* STACKED 6 SCENE FRAMES */}
+          {/* STACKED 6 AUTO-CROSSFADING SCENE FRAMES */}
           {SCENES.map((scene, idx) => {
-            const op = opacities[idx];
+            const isActive = idx === activeScene;
             return (
               <div
                 key={scene.id}
-                className="absolute inset-0 w-full h-full will-change-transform"
+                className="absolute inset-0 w-full h-full transition-opacity duration-500 ease-in-out"
                 style={{
-                  opacity: op,
-                  pointerEvents: op > 0.5 ? "auto" : "none",
-                  zIndex: Math.round(op * 10),
+                  opacity: isActive ? 1 : 0,
+                  pointerEvents: isActive ? "auto" : "none",
+                  zIndex: isActive ? 10 : 1,
                 }}
               >
                 <Image
@@ -394,7 +330,7 @@ export default function AboutHeroFilmScroll() {
                   alt={scene.alt}
                   fill
                   priority={idx <= 1}
-                  quality={75}
+                  quality={80}
                   sizes="100vw"
                   className="object-cover object-top select-none w-full h-full"
                 />
@@ -402,114 +338,142 @@ export default function AboutHeroFilmScroll() {
             );
           })}
 
-          {/* CANVAS OVERLAY: Calming Wind-Blown Leaves Simulation (Scene 1 Only) */}
+          {/* CANVAS OVERLAY: Wind-Blown Leaves Simulation (Scene 1 Only) */}
           <canvas
             ref={canvasRef}
             className="absolute inset-0 w-full h-full pointer-events-none z-20"
           />
 
-          {/* Mobile Navigation Chevron Arrows */}
+          {/* Top-Right Auto-Play Status Pill (Desktop) */}
+          <div className="hidden sm:flex items-center gap-2 absolute top-4 right-6 z-40 px-3 py-1.5 rounded-full bg-black/55 backdrop-blur-md border border-white/20 text-white text-[11px] font-mono">
+            <span
+              className={`w-2 h-2 rounded-full ${
+                isPlaying && !isHovered ? "bg-[#00CA98] animate-pulse" : "bg-amber-400"
+              }`}
+            />
+            <span>{SCENES[activeScene].actTitle}</span>
+          </div>
+
+          {/* Floating Prev / Next Arrow Controls (Desktop & Tablet) */}
           <button
             type="button"
-            onClick={() => scrollToScene((activeScene - 1 + SCENES.length) % SCENES.length)}
-            className="sm:hidden absolute left-2 top-1/2 -translate-y-1/2 z-40 w-7 h-7 rounded-full bg-black/45 backdrop-blur-xs text-white flex items-center justify-center border border-white/20 active:scale-90 transition-transform shadow-md cursor-pointer"
+            onClick={() => goToScene(activeScene - 1)}
+            className="hidden sm:flex absolute left-5 top-1/2 -translate-y-1/2 z-40 w-10 h-10 rounded-full bg-black/45 hover:bg-black/70 backdrop-blur-xs text-white items-center justify-center border border-white/20 active:scale-90 transition-all shadow-md cursor-pointer"
             aria-label="Previous scene"
           >
-            <ChevronLeft className="w-4 h-4" />
+            <ChevronLeft className="w-5 h-5" />
           </button>
           <button
             type="button"
-            onClick={() => scrollToScene((activeScene + 1) % SCENES.length)}
-            className="sm:hidden absolute right-2 top-1/2 -translate-y-1/2 z-40 w-7 h-7 rounded-full bg-black/45 backdrop-blur-xs text-white flex items-center justify-center border border-white/20 active:scale-90 transition-transform shadow-md cursor-pointer"
+            onClick={() => goToScene(activeScene + 1)}
+            className="hidden sm:flex absolute right-5 top-1/2 -translate-y-1/2 z-40 w-10 h-10 rounded-full bg-black/45 hover:bg-black/70 backdrop-blur-xs text-white items-center justify-center border border-white/20 active:scale-90 transition-all shadow-md cursor-pointer"
             aria-label="Next scene"
           >
-            <ChevronRight className="w-4 h-4" />
+            <ChevronRight className="w-5 h-5" />
           </button>
 
           {/* =============================================================== */}
           {/* SCENE 1 BRAND TITLE: "Digital Labour Chowk" + Punchline          */}
           {/* =============================================================== */}
-          {isScene1TextVisible && (
-            <div
-              className="absolute inset-y-0 left-0 w-[72%] sm:w-[58%] lg:w-[48%] p-3 sm:p-12 lg:p-16 flex flex-col justify-center pointer-events-none transition-opacity duration-300"
-              style={{
-                zIndex: 40,
-                opacity: scene1TextOpacity,
-              }}
+          <div
+            className={`absolute inset-y-0 left-0 w-[78%] sm:w-[58%] lg:w-[48%] px-4 py-3 sm:py-12 sm:pl-18 sm:pr-12 lg:pl-20 lg:pr-16 flex flex-col justify-center transition-opacity duration-500 ${
+              activeScene === 0 ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
+            }`}
+            style={{ zIndex: 35 }}
+          >
+            <div className="inline-flex items-center gap-1 sm:gap-2 px-2 sm:px-3.5 py-0.5 sm:py-1 rounded-full bg-white/95 backdrop-blur-md border border-blue-200/80 text-[#2120EA] text-[8px] sm:text-xs font-black uppercase tracking-wider mb-1 sm:mb-3.5 shadow-sm w-fit">
+              <Sparkles className="w-2.5 h-2.5 sm:w-3.5 sm:h-3.5 text-[#2120EA]" />
+              <span>One Nation • One Labour Chowk</span>
+            </div>
+
+            <h1 className="text-base sm:text-5xl lg:text-6xl xl:text-7xl font-black text-[#1E1926] tracking-tight leading-[1.08] mb-0.5 sm:mb-3 drop-shadow-sm">
+              Digital Labour <span className="text-[#2120EA]">Chowk</span>
+            </h1>
+
+            <p className="text-[10px] sm:text-xl lg:text-2xl font-black text-slate-800 tracking-tight leading-snug max-w-md drop-shadow-xs">
+              India&apos;s 1st Digital Construction Workforce Platform.
+            </p>
+
+            <a
+              href="#about-story"
+              className="mt-1.5 sm:mt-6 inline-flex items-center gap-1 sm:gap-2 text-[8px] sm:text-xs font-heading font-bold text-[#2120EA] bg-white/95 hover:bg-white backdrop-blur-sm px-2.5 sm:px-4 py-1 sm:py-2 rounded-md sm:rounded-xl border border-blue-200 shadow-sm w-fit transition-colors"
             >
-              <div className="inline-flex items-center gap-1 sm:gap-2 px-2 sm:px-3.5 py-0.5 sm:py-1 rounded-full bg-white/95 backdrop-blur-md border border-blue-200/80 text-[#2120EA] text-[8px] sm:text-xs font-black uppercase tracking-wider mb-1 sm:mb-3.5 shadow-sm w-fit">
-                <Sparkles className="w-2.5 h-2.5 sm:w-3.5 sm:h-3.5 text-[#2120EA]" />
-                <span>One Nation • One Labour Chowk</span>
+              <span>Explore Our Story</span>
+              <ChevronDown className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
+            </a>
+          </div>
+
+          {/* =============================================================== */}
+          {/* READY TO DEPLOY CTA OVERLAY (Shown on Scenes 5 & 6)             */}
+          {/* =============================================================== */}
+          <div
+            className={`absolute inset-x-2 sm:inset-x-0 bottom-11 sm:bottom-20 z-40 flex items-center justify-center p-0.5 sm:p-3 transition-opacity duration-500 ${
+              activeScene >= 4 ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
+            }`}
+          >
+            <div className="bg-white/95 backdrop-blur-xl border border-slate-200/90 rounded-xl sm:rounded-2xl p-2 sm:p-4 shadow-2xl max-w-lg w-full flex items-center justify-between gap-2.5 sm:gap-4">
+              <div className="min-w-0">
+                <h4 className="text-[11px] sm:text-sm font-black text-[#1E1926] tracking-tight flex items-center gap-1 sm:gap-1.5 truncate">
+                  <span>Ready to Deploy?</span>
+                  <CheckCircle2 className="w-3.5 h-3.5 text-[#00CA98] shrink-0" />
+                </h4>
+                <p className="text-[9px] sm:text-[11px] text-[#78787C] font-medium truncate mt-0.5">
+                  Join 350,000+ workers
+                </p>
               </div>
 
-              <h1 className="text-base sm:text-5xl lg:text-7xl font-black text-slate-900 tracking-tight leading-[1.08] mb-0.5 sm:mb-3 drop-shadow-sm">
-                Digital Labour <span className="text-[#2120EA]">Chowk</span>
-              </h1>
-
-              {/* Short Single Punchline */}
-              <p className="text-[10px] sm:text-xl lg:text-2xl font-black text-slate-800 tracking-tight leading-snug max-w-md drop-shadow-xs">
-                India&apos;s 1st Digital Construction Workforce Platform.
-              </p>
-
-              <div className="mt-1.5 sm:mt-6 inline-flex items-center gap-1 sm:gap-2 text-[8px] sm:text-xs font-bold text-[#2120EA] bg-white/95 backdrop-blur-sm px-2 sm:px-4 py-0.5 sm:py-2 rounded-md sm:rounded-xl border border-blue-200 shadow-sm w-fit">
-                <span>Scroll down to explore</span>
-                <ChevronDown className="w-3 h-3 sm:w-3.5 sm:h-3.5 animate-bounce" />
+              <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+                <a
+                  href="https://play.google.com/store/apps"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 sm:gap-1.5 px-3 sm:px-4 py-1.5 sm:py-2 rounded-lg sm:rounded-xl bg-[#2120EA] hover:bg-[#1A1ABB] text-white font-heading font-bold text-[10px] sm:text-[11px] uppercase tracking-wider shadow-sm transition-all active:scale-95"
+                >
+                  <Download className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
+                  <span>GET APP</span>
+                </a>
+                <a
+                  href="https://onboarding.digitallabourchowk.com/login"
+                  className="inline-flex items-center gap-1 px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-lg sm:rounded-xl bg-[#F1F4F9] hover:bg-slate-200 text-[#1E1926] font-heading font-bold text-[10px] sm:text-[11px] transition-colors"
+                >
+                  <span>Portal</span>
+                  <ArrowRight className="w-2.5 h-2.5 sm:w-3 sm:h-3" />
+                </a>
               </div>
             </div>
-          )}
+          </div>
 
           {/* =============================================================== */}
-          {/* READY TO DEPLOY: Overlays at bottom of main section in last scene */}
-          {/* Present in both phone and desktop previews                      */}
+          {/* FLOATING BOTTOM AUTO-PLAY CONTROLS & SUBTITLE PILL              */}
           {/* =============================================================== */}
-          {(activeScene >= 4 || progress >= 0.70) && (
-            <div
-              className="absolute inset-x-2 sm:inset-x-0 bottom-11 sm:bottom-22 z-40 flex items-center justify-center p-0.5 sm:p-3 pointer-events-auto transition-opacity duration-300"
-              style={{
-                opacity: activeScene >= 4 || progress >= 0.75 ? 1 : Math.min(1, (progress - 0.70) / 0.05),
-              }}
-            >
-              <div className="bg-white/95 backdrop-blur-xl border border-slate-200/90 rounded-xl sm:rounded-2xl p-2 sm:p-4 shadow-2xl max-w-lg w-full flex items-center justify-between gap-2.5 sm:gap-4">
-                <div className="min-w-0">
-                  <h4 className="text-[11px] sm:text-sm font-black text-slate-900 tracking-tight flex items-center gap-1 sm:gap-1.5 truncate">
-                    <span>Ready to Deploy?</span>
-                    <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
-                  </h4>
-                  <p className="text-[9px] sm:text-[11px] text-slate-500 font-medium truncate mt-0.5">
-                    Join 350,000+ workers
-                  </p>
-                </div>
-
-                <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
-                  <a
-                    href="https://play.google.com/store/apps"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 sm:gap-1.5 px-3 sm:px-4 py-1.5 sm:py-2 rounded-lg sm:rounded-xl bg-[#2120EA] hover:bg-blue-700 text-white font-bold text-[10px] sm:text-[11px] uppercase tracking-wider shadow-sm transition-all active:scale-95"
-                  >
-                    <Download className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
-                    <span>GET APP</span>
-                  </a>
-                  <a
-                    href="https://onboarding.digitallabourchowk.com/login"
-                    className="inline-flex items-center gap-1 px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-lg sm:rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-[10px] sm:text-[11px] transition-colors"
-                  >
-                    <span>Portal</span>
-                    <ArrowRight className="w-2.5 h-2.5 sm:w-3 sm:h-3" />
-                  </a>
-                </div>
-              </div>
-            </div>
-          )}
-
-          {/* =============================================================== */}
-          {/* FLOATING BOTTOM STORY SUBTITLE & PROGRESS BAR (Act Slider)      */}
-          {/* Overlays at the bottom of the main film section on mobile & desktop */}
-          {/* =============================================================== */}
-          <div className="absolute inset-x-0 bottom-2 sm:bottom-6 z-30 flex flex-col items-center px-2 sm:px-6 pointer-events-none">
-            <div className="bg-[#080C16]/88 backdrop-blur-md border border-white/20 text-white rounded-full px-2.5 py-1 sm:px-6 sm:py-2.5 shadow-2xl flex items-center gap-2 sm:gap-4 max-w-2xl w-full justify-between pointer-events-auto">
+          <div className="absolute inset-x-0 bottom-2 sm:bottom-5 z-40 flex flex-col items-center px-2 sm:px-6 pointer-events-none">
+            <div className="bg-[#080C16]/88 backdrop-blur-md border border-white/20 text-white rounded-full px-2.5 py-1 sm:px-5 sm:py-2 shadow-2xl flex items-center gap-2 sm:gap-3.5 max-w-3xl w-full justify-between pointer-events-auto">
               <div className="flex items-center gap-1.5 sm:gap-2.5 min-w-0">
-                <span className="text-[9px] sm:text-xs font-mono font-bold text-blue-400 uppercase tracking-wider bg-blue-500/20 border border-blue-400/30 px-1.5 sm:px-2 py-0.5 rounded shrink-0">
+                <button
+                  type="button"
+                  onClick={() => goToScene(activeScene - 1)}
+                  className="sm:hidden w-5 h-5 rounded-full bg-white/10 text-white flex items-center justify-center shrink-0 cursor-pointer"
+                  aria-label="Previous scene (mobile)"
+                >
+                  <ChevronLeft className="w-3 h-3" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setIsPlaying((p) => !p)}
+                  className="w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center shrink-0 transition cursor-pointer"
+                  aria-label={isPlaying ? "Pause story slideshow" : "Play story slideshow"}
+                >
+                  {isPlaying ? <Pause className="w-3 h-3" /> : <Play className="w-3 h-3 ml-0.5" />}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => goToScene(activeScene + 1)}
+                  className="sm:hidden w-5 h-5 rounded-full bg-white/10 text-white flex items-center justify-center shrink-0 cursor-pointer"
+                  aria-label="Next scene (mobile)"
+                >
+                  <ChevronRight className="w-3 h-3" />
+                </button>
+                <span className="text-[9px] sm:text-xs font-mono font-bold text-[#00A2FF] uppercase tracking-wider bg-blue-500/20 border border-blue-400/30 px-1.5 sm:px-2 py-0.5 rounded shrink-0">
                   0{activeScene + 1}/06
                 </span>
                 <p className="text-[10px] sm:text-xs md:text-sm font-medium text-slate-200 truncate">
@@ -523,9 +487,9 @@ export default function AboutHeroFilmScroll() {
                   <button
                     key={s.id}
                     type="button"
-                    onClick={() => scrollToScene(idx)}
+                    onClick={() => goToScene(idx)}
                     className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
-                      activeScene === idx ? "w-3.5 sm:w-5 bg-blue-400" : "w-1.5 bg-white/35 hover:bg-white/60"
+                      activeScene === idx ? "w-4 sm:w-6 bg-[#00A2FF]" : "w-1.5 bg-white/35 hover:bg-white/60"
                     }`}
                     aria-label={`Jump to scene ${idx + 1}`}
                   />
@@ -536,31 +500,29 @@ export default function AboutHeroFilmScroll() {
         </div>
 
         {/* =================================================================== */}
-        {/* MOBILE DOCK: Prominent Platform Statistics Flush Below Film        */}
+        {/* MOBILE DOCK: Prominent Platform Statistics Below Auto-Play Hero     */}
         {/* =================================================================== */}
-        <div className="sm:hidden flex-1 w-full bg-white border-t border-slate-200/90 flex flex-col justify-between p-3.5 pb-4 z-30 shadow-md">
-          {/* Section Trust Header */}
+        <div className="sm:hidden w-full bg-white border-t border-slate-200/90 flex flex-col justify-between p-3.5 pb-4 z-30 shadow-xs">
           <div className="flex items-center justify-between pb-2 border-b border-slate-100 shrink-0">
-            <span className="text-[11px] font-black text-slate-900 uppercase tracking-wider flex items-center gap-1.5">
-              <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+            <span className="text-[11px] font-black text-[#1E1926] uppercase tracking-wider flex items-center gap-1.5">
+              <span className="w-2 h-2 rounded-full bg-[#00CA98] animate-pulse" />
               DLC Platform Scale
             </span>
-            <span className="text-[9px] font-bold text-[#2120EA] bg-blue-50 px-2 py-0.5 rounded-full border border-blue-100 uppercase tracking-wider">
+            <span className="text-[9px] font-bold text-[#2120EA] bg-[#F1F4F9] px-2 py-0.5 rounded-full border border-blue-100 uppercase tracking-wider">
               Live Network
             </span>
           </div>
 
-          {/* 4 PROMINENT PLATFORM STATISTICS EXPANDED TO FILL SPACE */}
-          <div className="flex-1 grid grid-cols-2 gap-3 py-2.5">
+          <div className="grid grid-cols-2 gap-2.5 py-2.5">
             {STATS.map((s, idx) => {
               const IconComp = s.icon;
               return (
                 <div
                   key={idx}
-                  className="flex flex-col justify-between bg-gradient-to-br from-slate-50 to-blue-50/40 rounded-2xl p-3.5 border border-blue-100/80 shadow-xs h-full"
+                  className="flex flex-col justify-between bg-gradient-to-br from-[#F1F4F9] to-blue-50/40 rounded-2xl p-3 border border-blue-100/80 shadow-xs"
                 >
                   <div className="flex items-center justify-between">
-                    <span className="text-3xl font-black text-[#2120EA] tracking-tight leading-none">
+                    <span className="text-2xl font-black font-heading tabular-nums text-[#2120EA] tracking-tight leading-none">
                       {s.value}
                     </span>
                     <div className="w-7 h-7 rounded-xl bg-blue-100/80 flex items-center justify-center text-[#2120EA] shrink-0">
@@ -568,10 +530,10 @@ export default function AboutHeroFilmScroll() {
                     </div>
                   </div>
                   <div className="mt-2">
-                    <span className="text-xs sm:text-sm font-black text-slate-900 leading-snug block">
+                    <span className="text-xs font-black text-[#1E1926] leading-snug block">
                       {s.label}
                     </span>
-                    <span className="text-[10px] sm:text-[11px] text-slate-500 font-medium leading-tight block mt-0.5">
+                    <span className="text-[10px] text-[#78787C] font-medium leading-tight block mt-0.5">
                       {s.sub}
                     </span>
                   </div>
@@ -579,20 +541,8 @@ export default function AboutHeroFilmScroll() {
               );
             })}
           </div>
-
-          {/* Trust Highlights & Scroll Prompt */}
-          <div className="pt-2 border-t border-slate-100 flex items-center justify-between text-[10px] text-slate-500 font-medium shrink-0">
-            <div className="flex items-center gap-1 text-[#2120EA] font-bold">
-              <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
-              <span>0% Fee • Aadhaar KYC Verified</span>
-            </div>
-            <div className="flex items-center gap-1 font-bold text-slate-400">
-              <span>Scroll down</span>
-              <ChevronDown className="w-3.5 h-3.5 animate-bounce text-[#2120EA]" />
-            </div>
-          </div>
         </div>
       </div>
-    </div>
+    </section>
   );
 }

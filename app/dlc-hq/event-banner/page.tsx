@@ -17,7 +17,7 @@ import {
   ArrowRight,
   ShieldCheck,
 } from "lucide-react";
-import { EventBannerConfig } from "@/app/api/event-banner/route";
+import { EventBannerConfig } from "@/lib/content-types";
 
 const PRESET_EVENT_COVERS = [
   {

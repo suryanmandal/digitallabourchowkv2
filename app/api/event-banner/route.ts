@@ -3,20 +3,8 @@ import fs from "fs";
 import path from "path";
 import { requireAdminPermission } from "@/lib/admin-store";
 
-export interface EventBannerConfig {
-  badgeText: string;
-  titlePrefix: string;
-  titleMain: string;
-  category: string;
-  imageUrl: string;
-  fallbackImageUrl?: string;
-  countdownTarget: string;
-  location: string;
-  buttonText: string;
-  buttonLink: string;
-  isActive: boolean;
-  updatedAt?: string;
-}
+import { EventBannerConfig } from "@/lib/content-types";
+export type { EventBannerConfig };
 
 const DATA_FILE = path.join(process.cwd(), "data", "event-banner.json");
 

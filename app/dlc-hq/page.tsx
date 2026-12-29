@@ -14,7 +14,7 @@ import {
   PhoneCall,
   ShieldCheck,
 } from "lucide-react";
-import { BlogPost } from "@/app/api/blogs/route";
+import { BlogPost } from "@/lib/content-types";
 import { hasPermission, SafeAdminUser } from "@/lib/admin-permissions";
 
 interface LeadPreview {

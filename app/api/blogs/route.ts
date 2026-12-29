@@ -9,24 +9,8 @@ export const dynamic = "force-dynamic";
 
 const blogsFilePath = path.join(process.cwd(), "data", "blogs.json");
 
-export interface BlogPost {
-  id: string;
-  postType: "story" | "post";
-  title: string;
-  slug: string;
-  category: string;
-  author: string;
-  date: string;
-  readTime: string;
-  coverImage: string;
-  excerpt: string;
-  content: string;
-  status: "published" | "draft";
-  views?: number;
-  tags?: string[];
-  createdAt: string;
-  updatedAt: string;
-}
+import { BlogPost } from "@/lib/content-types";
+export type { BlogPost };
 
 function mapDbRowToBlogPost(row: any): BlogPost {
   return {

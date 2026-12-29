@@ -21,7 +21,7 @@ import {
   HardHat,
   Search,
 } from "lucide-react";
-import { BlogPost } from "@/app/api/blogs/route";
+import { BlogPost } from "@/lib/content-types";
 
 export default function BlogListingPage() {
   const [blogs, setBlogs] = useState<BlogPost[]>([]);

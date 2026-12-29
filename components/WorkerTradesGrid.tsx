@@ -2,7 +2,7 @@
 
 import React from "react";
 import Image from "next/image";
-import { Sparkles, QrCode, Star, HardHat } from "lucide-react";
+import { QrCode, Star, HardHat } from "lucide-react";
 
 interface TradeCard {
   id: string;
@@ -97,23 +97,11 @@ export default function WorkerTradesGrid() {
     "https://play.google.com/store/apps/details?id=com.digitallabourchowk.dlc";
 
   return (
-    <section className="w-full bg-white py-14 sm:py-20 px-4 sm:px-6 lg:px-8 border-b border-slate-200">
+    <section
+      id="worker-grid"
+      className="w-full bg-white pt-10 sm:pt-14 pb-14 sm:pb-20 px-4 sm:px-6 lg:px-8 border-b border-slate-200 scroll-mt-28"
+    >
       <div className="max-w-6xl mx-auto">
-        
-        {/* =========================================================================
-            SECTION HEADER
-           ========================================================================= */}
-        <div className="text-center max-w-2xl mx-auto mb-12 sm:mb-16">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 border border-blue-200 text-blue-700 text-xs sm:text-sm font-bold mb-3 shadow-sm">
-            <Sparkles className="w-4 h-4 text-amber-500" />
-            <span>11 Core Crafts & Leadership Roles • Direct App Hiring</span>
-          </div>
-
-          <h2 className="text-2xl sm:text-4xl lg:text-5xl font-black text-slate-950 tracking-tight leading-tight">
-            Sabhi Shramik Shreniyan, <br />
-            <span className="text-[#2120EA]">Ek Hi Platform Par Uplabdh</span>
-          </h2>
-        </div>
 
         {/* =========================================================================
             3-COLUMN CALIBRATED GRID (DESKTOP & MOBILE BALANCED)

@@ -616,12 +616,9 @@ export function SuperFounderBanner() {
 // =============================================================================
 interface CurtainCard {
   id: string;
-  buttonText: string;
   buttonHref: string;
-  buttonColor: string;
-  buttonHoverColor: string;
-  buttonShadow: string;
-  imageSrc: string;
+  desktopImageSrc: string;
+  mobileImageSrc: string;
   imageAlt: string;
   zIndex: number;
 }
@@ -629,106 +626,117 @@ interface CurtainCard {
 const CURTAIN_CARDS: CurtainCard[] = [
   {
     id: "find-job",
-    buttonText: "FIND JOB",
     buttonHref: "/worker",
-    buttonColor: "bg-[#2120EA]",
-    buttonHoverColor: "hover:bg-[#0947A8]",
-    buttonShadow: "shadow-blue-600/35",
-    imageSrc: "/images/black.webp",
-    imageAlt: "Digital Labour Chowk - Find Job for skilled construction craftsmen",
+    desktopImageSrc: "/images/unified-workforce.webp",
+    mobileImageSrc: "/images/unified-workforce-mobile.webp",
+    imageAlt: "01 The Workforce - The chowk, now on every phone. 3,50,000+ verified workers on Digital Labour Chowk.",
     zIndex: 10,
   },
   {
     id: "find-workers",
-    buttonText: "FIND WORKERS",
     buttonHref: "https://onboarding.digitallabourchowk.com/login",
-    buttonColor: "bg-[#D4A017]",
-    buttonHoverColor: "hover:bg-[#B8860B]",
-    buttonShadow: "shadow-amber-600/35",
-    imageSrc: "/images/black.webp",
-    imageAlt: "Digital Labour Chowk - Find Workers for contractors and builders",
+    desktopImageSrc: "/images/unified-contractors.webp",
+    mobileImageSrc: "/images/unified-contractors-mobile.webp",
+    imageAlt: "02 The Contractors - No more morning chowk rounds. Crew Matched Instantly.",
     zIndex: 20,
   },
   {
     id: "find-business",
-    buttonText: "FIND BUSINESS",
     buttonHref: "/business",
-    buttonColor: "bg-[#16A34A]",
-    buttonHoverColor: "hover:bg-[#15803D]",
-    buttonShadow: "shadow-green-600/35",
-    imageSrc: "/images/black.webp",
-    imageAlt: "Digital Labour Chowk - Find Business for enterprise partners and developers",
+    desktopImageSrc: "/images/unified-industry.webp",
+    mobileImageSrc: "/images/unified-industry-mobile.webp",
+    imageAlt: "03 The Industry - India is building. We staff it. 98.4% reliability across 6,000+ cities.",
     zIndex: 30,
   },
 ];
 
 export function CurtainRevealSection() {
   return (
-    <section className="w-full bg-white pt-16 sm:pt-20 pb-6 relative">
-      {/* SECTION HEADER */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center mb-8 sm:mb-10">
-        {/* Top Unified Platform Pill Badge */}
-        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#FFF5EE] border border-[#FFD8BE] text-[#E65100] text-xs sm:text-[13px] font-bold uppercase tracking-wider shadow-sm mb-3">
-          <Sparkles className="w-3.5 h-3.5 text-[#E65100] fill-[#E65100]" />
-          <span>ONE UNIFIED PLATFORM</span>
-        </div>
+    <section className="w-full bg-white pt-10 sm:pt-14 pb-10 relative">
+      {/* STICKY SECTION HEADER: Stays pinned right beneath navbar ("break" stays on ONE UNIFIED PLATFORM) */}
+      <div className="sticky top-[94px] sm:top-[110px] z-40 w-full bg-white/95 backdrop-blur-xs border-b border-slate-100/80 py-3 sm:py-4">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          {/* Top Unified Platform Pill Badge */}
+          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#FFF5EE] border border-[#FFD8BE] text-[#E65100] text-[11px] sm:text-xs font-bold uppercase tracking-wider shadow-xs mb-1.5 sm:mb-2">
+            <Sparkles className="w-3 h-3 text-[#E65100] fill-[#E65100]" />
+            <span>ONE UNIFIED PLATFORM</span>
+          </div>
 
-        {/* Main Title */}
-        <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-slate-900 tracking-tight leading-tight">
-          Connecting the Construction Workforce
-        </h2>
-        {/* <p className="mt-3 sm:mt-4 text-sm sm:text-base md:text-lg text-slate-600 max-w-3xl mx-auto font-normal leading-relaxed">
-          Empowering workers, contractors, and businesses with a transparent, direct hiring ecosystem.
-        </p> */}
+          {/* Main Title */}
+          <h2 className="text-2xl sm:text-3xl md:text-4xl font-black text-[#1E1926] tracking-tight leading-tight">
+            Connecting the Construction Workforce
+          </h2>
+        </div>
       </div>
 
-      {/* CURTAIN REVEAL CARDS STACKING TRACK */}
-      <div className="max-w-8xl mx-auto px-4 sm:px-6 relative">
+      {/* CURTAIN REVEAL STACKING TRACK
+          - Phone & Tablet (< lg): Identical full-frame 4:5 portrait WebP posters (max-w-[440px], edge-to-edge fill)
+          - Desktop (lg+): Full-width widescreen 2000x857 WebP banners */}
+      <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 pt-5 sm:pt-6 relative">
         {CURTAIN_CARDS.map((card, index) => {
           const isFirst = index === 0;
           const isLast = index === CURTAIN_CARDS.length - 1;
+          const isExternal = card.buttonHref.startsWith("http");
+
+          const frameContent = (
+            <div
+              className={`relative mx-auto w-full max-w-[440px] lg:max-w-none aspect-[4/5] lg:aspect-[2000/934] rounded-2xl lg:rounded-3xl border border-slate-200/90 bg-white overflow-hidden transition-all duration-300 ${
+                !isFirst
+                  ? "shadow-[0_-16px_36px_rgba(0,0,0,0.14),0_24px_48px_rgba(0,0,0,0.1)]"
+                  : "shadow-[0_16px_40px_rgba(0,0,0,0.08)]"
+              }`}
+            >
+              {/* Mobile & Tablet (< lg): Dedicated 4:5 Portrait Poster (Full Frame) */}
+              <Image
+                src={card.mobileImageSrc}
+                alt={card.imageAlt}
+                fill
+                priority
+                loading="eager"
+                className="object-cover object-center lg:hidden select-none pointer-events-none"
+                sizes="(max-width: 1023px) 440px, 1px"
+              />
+
+              {/* Desktop (lg+): Dedicated 2000x857 Widescreen Banner (Full Frame) */}
+              <Image
+                src={card.desktopImageSrc}
+                alt={card.imageAlt}
+                fill
+                priority
+                loading="eager"
+                className="hidden lg:block object-cover object-center select-none pointer-events-none"
+                sizes="(min-width: 1024px) 1280px, 1px"
+              />
+            </div>
+          );
 
           return (
             <div
               key={card.id}
-              className={`sticky top-24 sm:top-28 md:top-32 ${
-                isLast ? "mb-0" : "mb-4 sm:mb-6"
+              className={`sticky top-[220px] sm:top-[224px] ${
+                isLast ? "mb-0" : "mb-5 sm:mb-7"
               }`}
               style={{ zIndex: card.zIndex }}
             >
-              {/* The Card Box with Curtain Cover Effect */}
-              <div
-                className={`relative w-full rounded-2xl sm:rounded-3xl border border-slate-200 bg-white overflow-hidden ${
-                  !isFirst
-                    ? "shadow-[0_-16px_36px_rgba(0,0,0,0.14),0_24px_48px_rgba(0,0,0,0.08)]"
-                    : "shadow-[0_16px_40px_rgba(0,0,0,0.08)]"
-                }`}
-              >
-                {/* Worker Image Cutout Container */}
-                <div className="relative mx-auto h-[220px] sm:h-[300px] md:h-[370px] lg:h-[600px] flex items-end justify-center bg-white">
-                  <Image
-                    src={card.imageSrc}
-                    alt={card.imageAlt}
-                    fill
-                    priority={index === 0}
-                    className="object-cover object-bottom select-none pointer-events-none"
-                    sizes="(max-width: 1024px) 100vw, 1024px"
-                  />
-
-                  {/* FLOATING CTA BUTTON (Horizontally Centered at Bottom Edge) */}
-                  {card.id !== "find-job" && card.id !== "find-workers" && card.id !== "find-business" && (
-                  <div className="absolute bottom-3 sm:bottom-6 left-1/2 -translate-x-1/2 z-20">
-                    <Link
-                      href={card.buttonHref}
-                      className={`inline-flex items-center gap-2 px-8 sm:px-11 py-3 sm:py-3.5 rounded-full ${card.buttonColor} ${card.buttonHoverColor} text-white font-extrabold text-xs sm:text-sm md:text-base tracking-wider uppercase shadow-xl ${card.buttonShadow} transform hover:scale-105 active:scale-95 transition-all duration-200 focus:outline-none focus:ring-4 focus:ring-slate-300`}
-                    >
-                      <span>{card.buttonText}</span>
-                      <ArrowRight className="w-4 h-4 ml-0.5" />
-                    </Link>
-                  </div>
-                  )}
-                </div>
-              </div>
+              {isExternal ? (
+                <a
+                  href={card.buttonHref}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label={card.imageAlt}
+                  className="block group max-w-[440px] lg:max-w-none mx-auto"
+                >
+                  {frameContent}
+                </a>
+              ) : (
+                <Link
+                  href={card.buttonHref}
+                  aria-label={card.imageAlt}
+                  className="block group max-w-[440px] lg:max-w-none mx-auto"
+                >
+                  {frameContent}
+                </Link>
+              )}
             </div>
           );
         })}

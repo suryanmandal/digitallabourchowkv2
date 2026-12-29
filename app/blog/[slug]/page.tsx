@@ -19,7 +19,7 @@ import {
   Eye,
   Check,
 } from "lucide-react";
-import { BlogPost } from "@/app/api/blogs/route";
+import { BlogPost } from "@/lib/content-types";
 
 export default function SingleBlogPage() {
   const params = useParams();

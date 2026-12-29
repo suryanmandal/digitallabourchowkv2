@@ -233,7 +233,7 @@ export default function AboutUsPage() {
       {/* ========================================================================= */}
       {/* 2. THE BENTO GRID SHOWCASE                                                */}
       {/* ========================================================================= */}
-      <section className="w-full py-10 sm:py-16 lg:py-24 px-4 sm:px-8 lg:px-12 max-w-7xl mx-auto">
+      <section id="about-story" className="w-full py-10 sm:py-16 lg:py-24 px-4 sm:px-8 lg:px-12 max-w-7xl mx-auto scroll-mt-24">
         <div className="mb-6 sm:mb-10 lg:mb-12">
           <span className="text-xs font-black tracking-widest text-[#2120EA] uppercase">
             The Digital Labour Chowk Model
