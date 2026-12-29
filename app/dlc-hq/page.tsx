@@ -13,9 +13,12 @@ import {
   BookOpen,
   PhoneCall,
   ShieldCheck,
+  Activity,
 } from "lucide-react";
 import { BlogPost } from "@/lib/content-types";
 import { hasPermission, SafeAdminUser } from "@/lib/admin-permissions";
+import type { LatencySummary } from "@/lib/latency-tracker";
+import { AdminCardsSkeleton, AdminTableSkeleton } from "@/components/ui/Skeleton";
 
 interface LeadPreview {
   id: string;
@@ -30,9 +33,12 @@ interface LeadPreview {
 
 export default function AdminDashboardPage() {
   const [authUser, setAuthUser] = useState<SafeAdminUser | null>(null);
+  const [loading, setLoading] = useState(true);
   const [blogs, setBlogs] = useState<BlogPost[]>([]);
   const [leads, setLeads] = useState<LeadPreview[]>([]);
+  const [totalLeads, setTotalLeads] = useState(0);
   const [leadSource, setLeadSource] = useState<string>("supabase");
+  const [latencySummary, setLatencySummary] = useState<LatencySummary | null>(null);
 
   useEffect(() => {
     fetch("/api/dlc-hq/auth", { cache: "no-store" })
@@ -42,27 +48,48 @@ export default function AdminDashboardPage() {
         setAuthUser(user);
         if (!user) return;
 
+        const tasks: Promise<void>[] = [];
+
         if (hasPermission(user, "blogs") || hasPermission(user, "overview")) {
-          fetch("/api/blogs")
-            .then((res) => res.json())
-            .then((d) => {
-              if (d.blogs) setBlogs(d.blogs);
-            })
-            .catch(() => {});
+          tasks.push(
+            fetch("/api/blogs?status=all", { cache: "no-store" })
+              .then((res) => res.json())
+              .then((d) => {
+                if (d.blogs) setBlogs(d.blogs);
+              })
+              .catch(() => {})
+          );
         }
 
         if (hasPermission(user, "inquiries")) {
-          fetch("/api/contact", { cache: "no-store" })
-            .then((res) => res.json())
-            .then((d) => {
-              if (d.inquiries) {
-                setLeads(d.inquiries);
-                setLeadSource(d.source || "supabase");
-              }
-            })
-            .catch(() => {});
+          tasks.push(
+            fetch("/api/contact?page=1&limit=5", { cache: "no-store" })
+              .then((res) => res.json())
+              .then((d) => {
+                if (d.inquiries) {
+                  setLeads(d.inquiries);
+                  setTotalLeads(typeof d.total === "number" ? d.total : d.inquiries.length);
+                  setLeadSource(d.source || "supabase");
+                }
+              })
+              .catch(() => {})
+          );
         }
-      });
+
+        if (hasPermission(user, "overview")) {
+          tasks.push(
+            fetch("/api/dlc-hq/latency", { cache: "no-store" })
+              .then((res) => res.json())
+              .then((d) => {
+                if (d.summary) setLatencySummary(d.summary);
+              })
+              .catch(() => {})
+          );
+        }
+
+        return Promise.all(tasks).then(() => undefined);
+      })
+      .finally(() => setLoading(false));
   }, []);
 
   const canBlogs = hasPermission(authUser, "blogs");
@@ -120,6 +147,9 @@ export default function AdminDashboardPage() {
       </div>
 
       {/* Metric Cards Row */}
+      {loading ? (
+        <AdminCardsSkeleton count={4} />
+      ) : (
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
         <div className="p-5 rounded-2xl bg-[#0F172A] border border-slate-800 flex items-center justify-between">
           <div>
@@ -179,7 +209,7 @@ export default function AdminDashboardPage() {
                 Site Callback Leads
               </span>
               <div className="text-2xl sm:text-3xl font-black text-emerald-400 mt-1">
-                {leads.length}
+                {totalLeads || leads.length}
               </div>
               <Link
                 href="/dlc-hq/inquiries"
@@ -194,6 +224,87 @@ export default function AdminDashboardPage() {
           </div>
         )}
       </div>
+      )}
+
+      {/* API P95 Latency Telemetry Card */}
+      {latencySummary && (
+        <div className="p-6 rounded-2xl bg-[#0F172A] border border-slate-800 space-y-4">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div className="flex items-center gap-2">
+              <Activity className="w-4 h-4 text-cyan-400" />
+              <h2 className="text-base font-bold text-white">API P95 Latency &amp; SLA Monitor</h2>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2 text-[11px] font-mono">
+              <span className="px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-800 text-slate-300">
+                P50: <strong className="text-white">{latencySummary.overallP50Ms} ms</strong>
+              </span>
+              <span
+                className={`px-2.5 py-1 rounded-lg border ${
+                  latencySummary.overallP95Ms <= 200
+                    ? "bg-emerald-500/10 border-emerald-500/30 text-emerald-300"
+                    : latencySummary.overallP95Ms <= 500
+                    ? "bg-amber-500/10 border-amber-500/30 text-amber-300"
+                    : "bg-rose-500/10 border-rose-500/30 text-rose-300"
+                }`}
+              >
+                P95: <strong>{latencySummary.overallP95Ms} ms</strong>
+              </span>
+              <span className="px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-800 text-slate-300">
+                P99: <strong className="text-white">{latencySummary.overallP99Ms} ms</strong>
+              </span>
+              <span className="px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-800 text-slate-400">
+                {latencySummary.totalRequests} reqs
+              </span>
+            </div>
+          </div>
+
+          {latencySummary.routes.length > 0 && (
+            <div className="overflow-x-auto">
+              <table className="w-full text-left text-xs">
+                <thead>
+                  <tr className="border-b border-slate-800 text-slate-400 text-[10px] uppercase font-mono tracking-wider">
+                    <th className="py-2.5 px-3">Endpoint</th>
+                    <th className="py-2.5 px-3">Samples</th>
+                    <th className="py-2.5 px-3">P50</th>
+                    <th className="py-2.5 px-3">P95</th>
+                    <th className="py-2.5 px-3">P99</th>
+                    <th className="py-2.5 px-3">Max</th>
+                    <th className="py-2.5 px-3 text-right">5xx Errors</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-800/60 font-mono text-[11px] text-slate-300">
+                  {latencySummary.routes.map((r) => (
+                    <tr key={r.route} className="hover:bg-slate-800/30 transition">
+                      <td className="py-2.5 px-3 font-bold text-white">{r.route}</td>
+                      <td className="py-2.5 px-3 text-slate-400">{r.count}</td>
+                      <td className="py-2.5 px-3">{r.p50Ms} ms</td>
+                      <td
+                        className={`py-2.5 px-3 font-bold ${
+                          r.p95Ms <= 200
+                            ? "text-emerald-400"
+                            : r.p95Ms <= 500
+                            ? "text-amber-400"
+                            : "text-rose-400"
+                        }`}
+                      >
+                        {r.p95Ms} ms
+                      </td>
+                      <td className="py-2.5 px-3 text-slate-300">{r.p99Ms} ms</td>
+                      <td className="py-2.5 px-3 text-slate-400">{r.maxMs} ms</td>
+                      <td className="py-2.5 px-3 text-right">
+                        <span className={r.errorCount > 0 ? "text-rose-400 font-bold" : "text-slate-500"}>
+                          {r.errorCount}
+                        </span>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
+        </div>
+      )}
 
       {/* Recent Site Leads Table (Only rendered if user has "inquiries" grant) */}
       {canInquiries && (
@@ -267,6 +378,9 @@ export default function AdminDashboardPage() {
         </div>
 
         <div className="overflow-x-auto">
+          {loading ? (
+            <AdminTableSkeleton rows={5} />
+          ) : (
           <table className="w-full text-left text-xs">
             <thead>
               <tr className="border-b border-slate-800 text-slate-400 text-[10px] uppercase font-mono tracking-wider">
@@ -315,6 +429,7 @@ export default function AdminDashboardPage() {
               ))}
             </tbody>
           </table>
+          )}
         </div>
       </div>
     </div>

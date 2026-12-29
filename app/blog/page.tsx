@@ -22,6 +22,7 @@ import {
   Search,
 } from "lucide-react";
 import { BlogPost } from "@/lib/content-types";
+import { BlogPageSkeleton } from "@/components/ui/Skeleton";
 
 export default function BlogListingPage() {
   const [blogs, setBlogs] = useState<BlogPost[]>([]);
@@ -50,7 +51,7 @@ export default function BlogListingPage() {
   const storiesScrollRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    fetch("/api/blogs")
+    fetch("/api/blogs?status=published&fields=summary")
       .then((res) => res.json())
       .then((data) => {
         if (data.blogs) setBlogs(data.blogs);
@@ -89,6 +90,8 @@ export default function BlogListingPage() {
     updateCountdown();
     const interval = setInterval(updateCountdown, 1000);
     return () => clearInterval(interval);
+
+  return () => clearInterval(interval);
   }, [eventBanner.countdownTarget]);
 
   // Filtered stories & posts
@@ -128,6 +131,10 @@ export default function BlogListingPage() {
     }
     return true;
   });
+
+  if (loading && blogs.length === 0) {
+    return <BlogPageSkeleton />;
+  }
 
   return (
     <div className="w-full bg-[#FAFAFC] min-h-screen text-slate-900 font-sans">
@@ -417,7 +424,10 @@ export default function BlogListingPage() {
 
             {/* Load More Button */}
             {visibleLatestCount < filteredLatest.length && (
-              <div className="text-center pt-4">
+              <div className="text-center pt-4 space-y-2">
+                <p className="text-[11px] font-medium text-slate-500">
+                  Showing {Math.min(visibleLatestCount, filteredLatest.length)} of {filteredLatest.length} articles
+                </p>
                 <button
                   onClick={() => setVisibleLatestCount((prev) => prev + 4)}
                   className="px-6 py-2.5 rounded-full border border-slate-300 bg-white hover:bg-slate-50 text-xs font-bold text-slate-800 shadow-xs transition hover:scale-105 cursor-pointer"

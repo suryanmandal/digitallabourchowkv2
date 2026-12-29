@@ -20,6 +20,7 @@ import {
   Check,
 } from "lucide-react";
 import { BlogPost } from "@/lib/content-types";
+import { BlogPostSkeleton } from "@/components/ui/Skeleton";
 
 export default function SingleBlogPage() {
   const params = useParams();
@@ -77,14 +78,7 @@ export default function SingleBlogPage() {
   };
 
   if (loading) {
-    return (
-      <div className="w-full min-h-[60vh] flex items-center justify-center bg-[#FAFAFC]">
-        <div className="text-center space-y-3">
-          <div className="w-10 h-10 border-4 border-blue-600 border-t-transparent rounded-full animate-spin mx-auto" />
-          <p className="text-xs font-mono text-slate-500">Loading article...</p>
-        </div>
-      </div>
-    );
+    return <BlogPostSkeleton />;
   }
 
   if (!blog) {

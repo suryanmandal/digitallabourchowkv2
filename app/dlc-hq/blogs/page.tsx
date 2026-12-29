@@ -23,8 +23,11 @@ import {
   SlidersHorizontal,
   Calendar,
   Upload,
+  ChevronLeft,
+  ChevronRight,
 } from "lucide-react";
 import { BlogPost } from "@/lib/content-types";
+import { AdminTableSkeleton } from "@/components/ui/Skeleton";
 
 const PRESET_COVERS = [
   { label: "Chenab Bridge", url: "/images/blogs/chenab-bridge.jpg" },
@@ -62,6 +65,8 @@ function AdminBlogsContent() {
   );
   const [search, setSearch] = useState("");
   const [categoryFilter, setCategoryFilter] = useState("all");
+  const [currentPage, setCurrentPage] = useState(1);
+  const BLOG_PAGE_SIZE = 10;
 
   // Modal State
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -87,7 +92,7 @@ function AdminBlogsContent() {
   const fetchBlogs = async () => {
     setLoading(true);
     try {
-      const res = await fetch("/api/blogs");
+      const res = await fetch("/api/blogs?status=all", { cache: "no-store" });
       const data = await res.json();
       if (data.blogs) {
         setBlogs(data.blogs);
@@ -288,6 +293,17 @@ function AdminBlogsContent() {
   const postCount = blogs.filter((b) => b.postType === "post").length;
   const draftCount = blogs.filter((b) => b.status === "draft").length;
 
+  const totalBlogPages = Math.max(1, Math.ceil(filteredBlogs.length / BLOG_PAGE_SIZE));
+  const safeBlogPage = Math.min(currentPage, totalBlogPages);
+  const paginatedBlogs = useMemo(() => {
+    const start = (safeBlogPage - 1) * BLOG_PAGE_SIZE;
+    return filteredBlogs.slice(start, start + BLOG_PAGE_SIZE);
+  }, [filteredBlogs, safeBlogPage]);
+
+  useEffect(() => {
+    setCurrentPage(1);
+  }, [activeTab, categoryFilter, search]);
+
   return (
     <div className="p-6 sm:p-8 lg:p-10 max-w-7xl mx-auto space-y-7">
       
@@ -431,9 +447,7 @@ function AdminBlogsContent() {
       {/* Articles Cards / Table View */}
       <div className="rounded-2xl bg-[#0F172A] border border-slate-800 overflow-hidden shadow-xl">
         {loading ? (
-          <div className="p-16 text-center text-slate-400 text-xs font-mono">
-            Loading articles database...
-          </div>
+          <AdminTableSkeleton rows={6} />
         ) : filteredBlogs.length === 0 ? (
           <div className="p-16 text-center space-y-3">
             <FileText className="w-10 h-10 text-slate-600 mx-auto" />
@@ -457,7 +471,7 @@ function AdminBlogsContent() {
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-800/60 text-slate-300">
-                {filteredBlogs.map((b) => (
+                {paginatedBlogs.map((b) => (
                   <tr key={b.id} className="hover:bg-slate-800/40 transition">
                     <td className="py-4 px-4 whitespace-nowrap">
                       {b.postType === "story" ? (
@@ -541,6 +555,43 @@ function AdminBlogsContent() {
           </div>
         )}
       </div>
+
+      {/* Pagination Footer */}
+      {filteredBlogs.length > BLOG_PAGE_SIZE && (
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-slate-400">
+          <span>
+            Showing{" "}
+            <strong className="text-white">
+              {(safeBlogPage - 1) * BLOG_PAGE_SIZE + 1}–{Math.min(safeBlogPage * BLOG_PAGE_SIZE, filteredBlogs.length)}
+            </strong>{" "}
+            of <strong className="text-white">{filteredBlogs.length}</strong> articles
+          </span>
+
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
+              disabled={safeBlogPage <= 1}
+              className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-[#0F172A] border border-slate-800 text-slate-200 hover:border-slate-600 disabled:opacity-40 disabled:cursor-not-allowed transition cursor-pointer"
+            >
+              <ChevronLeft className="w-3.5 h-3.5" />
+              Prev
+            </button>
+            <span className="px-2.5 py-1 rounded-md bg-slate-900 border border-slate-800 font-mono text-[11px] text-white">
+              Page {safeBlogPage} / {totalBlogPages}
+            </span>
+            <button
+              type="button"
+              onClick={() => setCurrentPage((p) => Math.min(totalBlogPages, p + 1))}
+              disabled={safeBlogPage >= totalBlogPages}
+              className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-[#0F172A] border border-slate-800 text-slate-200 hover:border-slate-600 disabled:opacity-40 disabled:cursor-not-allowed transition cursor-pointer"
+            >
+              Next
+              <ChevronRight className="w-3.5 h-3.5" />
+            </button>
+          </div>
+        </div>
+      )}
 
       {/* ===================================================================== */}
       {/* CREATION & EDITING MODAL                                              */}

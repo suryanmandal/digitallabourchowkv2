@@ -58,6 +58,7 @@ export default function GoogleTranslateProvider({
   const [currentLang, setCurrentLang] = useState<string>("en");
   const [isTranslating, setIsTranslating] = useState<boolean>(false);
   const [scriptLoaded, setScriptLoaded] = useState<boolean>(false);
+  const [shouldLoadTranslate, setShouldLoadTranslate] = useState<boolean>(false);
   const pathname = usePathname();
 
   // Helper to read active cookie
@@ -133,6 +134,11 @@ export default function GoogleTranslateProvider({
       }
     };
 
+    // Only load Google Translate third-party script when a non-English preference is active
+    if (initial !== "en") {
+      setShouldLoadTranslate(true);
+    }
+
     // If script already loaded before useEffect
     if (window.google?.translate?.TranslateElement && !document.querySelector(".goog-te-combo")) {
       window.googleTranslateElementInit();
@@ -157,8 +163,9 @@ export default function GoogleTranslateProvider({
       return;
     }
 
-    // Set cookie for target language (e.g., /en/hi)
+    // Set cookie for target language (e.g., /en/hi) and load translator script on demand
     setCookie("googtrans", `/en/${langCode}`);
+    setShouldLoadTranslate(true);
 
     // Trigger select dropdown using HTMLEvents for robust Google Translate Closure compatibility
     const select = document.querySelector(".goog-te-combo") as HTMLSelectElement | null;
@@ -175,11 +182,10 @@ export default function GoogleTranslateProvider({
         setIsTranslating(false);
       }, 500);
     } else {
-      // If widget is not initialized in DOM yet, reload to let Google Translate read the cookie
+      // Wait for on-demand script load & widget mount without forcing an extra reload
       setTimeout(() => {
         setIsTranslating(false);
-        window.location.reload();
-      }, 200);
+      }, 1500);
     }
   };
 
@@ -210,32 +216,36 @@ export default function GoogleTranslateProvider({
         className="fixed -top-[9999px] -left-[9999px] pointer-events-none opacity-0 z-[-1]"
       />
 
-      {/* Pre-define the initialization callback before script execution */}
-      <Script id="google-translate-init" strategy="afterInteractive">
-        {`
-          window.googleTranslateElementInit = function() {
-            try {
-              if (window.google && window.google.translate && window.google.translate.TranslateElement) {
-                new window.google.translate.TranslateElement({
-                  pageLanguage: 'en',
-                  includedLanguages: 'hi,bho,mai,en,bn,mr,pa,gu,te,ta,or,ur',
-                  autoDisplay: false
-                }, 'google_translate_element');
-              }
-            } catch (e) {}
-          };
-        `}
-      </Script>
+      {/* Load Google Translate scripts on demand only when translation is needed */}
+      {shouldLoadTranslate && (
+        <>
+          <Script id="google-translate-init" strategy="afterInteractive">
+            {`
+              window.googleTranslateElementInit = function() {
+                try {
+                  if (window.google && window.google.translate && window.google.translate.TranslateElement) {
+                    new window.google.translate.TranslateElement({
+                      pageLanguage: 'en',
+                      includedLanguages: 'hi,bho,mai,en,bn,mr,pa,gu,te,ta,or,ur',
+                      autoDisplay: false
+                    }, 'google_translate_element');
+                  }
+                } catch (e) {}
+              };
+            `}
+          </Script>
 
-      {/* Load Google Translate Element script asynchronously */}
-      <Script
-        id="google-translate-script"
-        src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"
-        strategy="afterInteractive"
-        onLoad={() => {
-          setScriptLoaded(true);
-        }}
-      />
+          <Script
+            id="google-translate-script"
+            src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"
+            strategy="afterInteractive"
+            onLoad={() => {
+              setScriptLoaded(true);
+              window.googleTranslateElementInit?.();
+            }}
+          />
+        </>
+      )}
 
       {children}
     </LanguageContext.Provider>

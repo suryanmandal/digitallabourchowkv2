@@ -71,7 +71,7 @@ export default function AdminEventBannerPage() {
   const fetchConfig = async () => {
     setLoading(true);
     try {
-      const res = await fetch("/api/event-banner");
+      const res = await fetch("/api/event-banner?fresh=1", { cache: "no-store" });
       const data = await res.json();
       if (data.banner) {
         setConfig(data.banner);

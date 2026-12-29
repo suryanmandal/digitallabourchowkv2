@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import Image from "next/image";
 import { Sparkles, ArrowRight, ChevronDown } from "lucide-react";
 import WorkerTradesGrid from "@/components/WorkerTradesGrid";
 import WorkerReelsCarousel from "@/components/WorkerReelsCarousel";
@@ -63,11 +64,14 @@ export default function WorkerPage() {
                 aria-hidden="true"
                 className="pointer-events-none absolute inset-4 rounded-full bg-[radial-gradient(circle,rgba(33,32,234,0.08)_0%,rgba(0,162,255,0.05)_48%,transparent_75%)] blur-2xl"
               />
-              <img
+              <Image
                 src="/images/worker-hero-site.webp"
                 alt="Digital Labour Chowk interactive construction site workforce overview"
                 width={640}
                 height={360}
+                priority
+                quality={85}
+                sizes="(max-width: 1024px) 100vw, 58vw"
                 className="relative z-10 w-full h-auto object-contain mix-blend-multiply select-none pointer-events-none"
               />
             </div>

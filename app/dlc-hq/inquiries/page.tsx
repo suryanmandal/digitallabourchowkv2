@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState, useMemo } from "react";
+import React, { useEffect, useState, useCallback } from "react";
 import {
   PhoneCall,
   Search,
@@ -12,7 +12,11 @@ import {
   Users,
   Hammer,
   Clock,
+  ChevronLeft,
+  ChevronRight,
 } from "lucide-react";
+
+import { AdminTableSkeleton } from "@/components/ui/Skeleton";
 
 export interface LeadInquiry {
   id: string;
@@ -45,76 +49,97 @@ function formatDate(iso?: string) {
   });
 }
 
+const PAGE_SIZE = 25;
+
 export default function AdminInquiriesPage() {
   const [inquiries, setInquiries] = useState<LeadInquiry[]>([]);
   const [source, setSource] = useState<string>("loading");
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState("");
+  const [debouncedSearch, setDebouncedSearch] = useState("");
   const [typeFilter, setTypeFilter] = useState("All");
+  const [page, setPage] = useState(1);
+  const [total, setTotal] = useState(0);
+  const [totalPages, setTotalPages] = useState(1);
+  const [exporting, setExporting] = useState(false);
 
-  const fetchLeads = async () => {
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setDebouncedSearch(search);
+      setPage(1);
+    }, 250);
+    return () => clearTimeout(timer);
+  }, [search]);
+
+  const fetchLeads = useCallback(async () => {
     setLoading(true);
     try {
-      const res = await fetch("/api/contact", { cache: "no-store" });
+      const params = new URLSearchParams({
+        page: String(page),
+        limit: String(PAGE_SIZE),
+      });
+      if (typeFilter !== "All") params.set("type", typeFilter);
+      if (debouncedSearch.trim()) params.set("search", debouncedSearch.trim());
+
+      const res = await fetch(`/api/contact?${params.toString()}`, { cache: "no-store" });
       const data = await res.json();
       if (data.inquiries) {
         setInquiries(data.inquiries);
         setSource(data.source || "supabase");
+        setTotal(typeof data.total === "number" ? data.total : data.inquiries.length);
+        setTotalPages(typeof data.totalPages === "number" ? data.totalPages : 1);
       }
     } catch (err) {
       console.error("Failed to fetch inquiries:", err);
     } finally {
       setLoading(false);
     }
-  };
+  }, [page, typeFilter, debouncedSearch]);
 
   useEffect(() => {
     fetchLeads();
-  }, []);
+  }, [fetchLeads]);
 
-  const filtered = useMemo(() => {
-    const q = search.trim().toLowerCase();
-    return inquiries.filter((item) => {
-      if (typeFilter !== "All" && item.type !== typeFilter) return false;
-      if (!q) return true;
-      return (
-        item.name?.toLowerCase().includes(q) ||
-        item.phone?.toLowerCase().includes(q) ||
-        item.city?.toLowerCase().includes(q) ||
-        item.trade?.toLowerCase().includes(q) ||
-        item.message?.toLowerCase().includes(q) ||
-        item.source?.toLowerCase().includes(q)
+  const handleExportCsv = async () => {
+    setExporting(true);
+    try {
+      const params = new URLSearchParams({ page: "1", limit: "500" });
+      if (typeFilter !== "All") params.set("type", typeFilter);
+      if (debouncedSearch.trim()) params.set("search", debouncedSearch.trim());
+
+      const res = await fetch(`/api/contact?${params.toString()}`, { cache: "no-store" });
+      const data = await res.json();
+      const exportRows: LeadInquiry[] = data.inquiries || inquiries;
+
+      const headers = ["Date", "Name", "Phone", "Type", "Trade", "Headcount", "City", "Source", "Message"];
+      const escape = (v?: string | null) => `"${String(v ?? "").replace(/"/g, '""')}"`;
+      const rows = exportRows.map((l) =>
+        [
+          formatDate(l.created_at || l.createdAt),
+          l.name,
+          l.phone,
+          l.type,
+          l.trade,
+          l.headcount,
+          l.city,
+          l.source,
+          l.message,
+        ]
+          .map(escape)
+          .join(",")
       );
-    });
-  }, [inquiries, search, typeFilter]);
-
-  const handleExportCsv = () => {
-    const headers = ["Date", "Name", "Phone", "Type", "Trade", "Headcount", "City", "Source", "Message"];
-    const escape = (v?: string | null) => `"${String(v ?? "").replace(/"/g, '""')}"`;
-    const rows = filtered.map((l) =>
-      [
-        formatDate(l.created_at || l.createdAt),
-        l.name,
-        l.phone,
-        l.type,
-        l.trade,
-        l.headcount,
-        l.city,
-        l.source,
-        l.message,
-      ]
-        .map(escape)
-        .join(",")
-    );
-    const blob = new Blob([[headers.join(","), ...rows].join("\n")], {
-      type: "text/csv;charset=utf-8;",
-    });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = `dlc-leads-${new Date().toISOString().slice(0, 10)}.csv`;
-    a.click();
-    URL.revokeObjectURL(url);
+      const blob = new Blob([[headers.join(","), ...rows].join("\n")], {
+        type: "text/csv;charset=utf-8;",
+      });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `dlc-leads-${new Date().toISOString().slice(0, 10)}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+    } finally {
+      setExporting(false);
+    }
   };
 
   return (
@@ -157,11 +182,11 @@ export default function AdminInquiriesPage() {
           <button
             type="button"
             onClick={handleExportCsv}
-            disabled={filtered.length === 0}
+            disabled={total === 0 || exporting}
             className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#2120EA] hover:bg-[#1A1ABB] disabled:opacity-50 text-white text-xs font-bold shadow-lg shadow-[#2120EA]/25 transition cursor-pointer"
           >
             <Download className="w-3.5 h-3.5" />
-            Export CSV ({filtered.length})
+            {exporting ? "Exporting..." : `Export CSV (${total})`}
           </button>
         </div>
       </div>
@@ -184,7 +209,10 @@ export default function AdminInquiriesPage() {
             <button
               key={t}
               type="button"
-              onClick={() => setTypeFilter(t)}
+              onClick={() => {
+                setTypeFilter(t);
+                setPage(1);
+              }}
               className={`px-3 py-1.5 rounded-lg text-[11px] font-bold border transition cursor-pointer ${
                 typeFilter === t
                   ? "bg-[#2120EA] text-white border-[#2120EA]"
@@ -200,10 +228,8 @@ export default function AdminInquiriesPage() {
       {/* Table */}
       <div className="rounded-2xl bg-[#0F172A] border border-slate-800 overflow-hidden">
         {loading ? (
-          <div className="p-12 text-center text-xs font-mono text-slate-400">
-            Loading leads from datastore...
-          </div>
-        ) : filtered.length === 0 ? (
+          <AdminTableSkeleton rows={6} />
+        ) : inquiries.length === 0 ? (
           <div className="p-12 text-center space-y-2">
             <PhoneCall className="w-8 h-8 text-slate-600 mx-auto" />
             <p className="text-sm font-bold text-white">No leads matching filter</p>
@@ -224,7 +250,7 @@ export default function AdminInquiriesPage() {
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-800/60 text-slate-300">
-                {filtered.map((lead) => (
+                {inquiries.map((lead) => (
                   <tr key={lead.id} className="hover:bg-slate-800/40 transition align-top">
                     <td className="py-3.5 px-4 whitespace-nowrap text-[11px] text-slate-400">
                       <span className="inline-flex items-center gap-1">
@@ -276,6 +302,43 @@ export default function AdminInquiriesPage() {
           </div>
         )}
       </div>
+
+      {/* Pagination Footer */}
+      {total > 0 && (
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1 text-xs text-slate-400">
+          <span>
+            Showing{" "}
+            <strong className="text-white">
+              {(page - 1) * PAGE_SIZE + 1}–{Math.min(page * PAGE_SIZE, total)}
+            </strong>{" "}
+            of <strong className="text-white">{total}</strong> inquiries
+          </span>
+
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() => setPage((p) => Math.max(1, p - 1))}
+              disabled={page <= 1 || loading}
+              className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-[#0F172A] border border-slate-800 text-slate-200 hover:border-slate-600 disabled:opacity-40 disabled:cursor-not-allowed transition cursor-pointer"
+            >
+              <ChevronLeft className="w-3.5 h-3.5" />
+              Prev
+            </button>
+            <span className="px-2.5 py-1 rounded-md bg-slate-900 border border-slate-800 font-mono text-[11px] text-white">
+              Page {page} / {totalPages}
+            </span>
+            <button
+              type="button"
+              onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
+              disabled={page >= totalPages || loading}
+              className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-[#0F172A] border border-slate-800 text-slate-200 hover:border-slate-600 disabled:opacity-40 disabled:cursor-not-allowed transition cursor-pointer"
+            >
+              Next
+              <ChevronRight className="w-3.5 h-3.5" />
+            </button>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

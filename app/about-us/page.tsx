@@ -3,9 +3,16 @@
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import dynamic from "next/dynamic";
 import AboutHeroFilmScroll from "@/components/AboutHeroFilmScroll";
-import LeadershipBookCarousel from "@/components/LeadershipBookCarousel";
-import CompanyArchitectureGrid from "@/components/CompanyArchitectureGrid";
+import { SectionSkeleton } from "@/components/ui/Skeleton";
+
+const LeadershipBookCarousel = dynamic(() => import("@/components/LeadershipBookCarousel"), {
+  loading: () => <SectionSkeleton heightClass="min-h-[420px]" />,
+});
+const CompanyArchitectureGrid = dynamic(() => import("@/components/CompanyArchitectureGrid"), {
+  loading: () => <SectionSkeleton heightClass="min-h-[420px]" />,
+});
 import {
   Sparkles,
   ArrowRight,
@@ -269,10 +276,12 @@ export default function AboutUsPage() {
             className="bento-card col-span-2 relative min-h-[360px] lg:min-h-[420px] rounded-2xl sm:rounded-3xl overflow-hidden border border-slate-200/80 shadow-md group cursor-pointer transition-all duration-500 hover:shadow-2xl"
           >
             {/* Background Image with Zoom on Hover */}
-            <img
+            <Image
               src="/images/about-us/bento-origin-story.webp"
               alt="The Origin Story - Daily Labour Chowk Struggle"
-              className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-108"
+              fill
+              sizes="(max-width: 1024px) 460px, 600px"
+              className="object-cover transition-transform duration-700 ease-out group-hover:scale-108"
             />
 
             {/* Resting Ambient Gradient */}
@@ -322,10 +331,12 @@ export default function AboutUsPage() {
             className="bento-card col-span-1 relative min-h-[360px] lg:min-h-[420px] rounded-2xl sm:rounded-3xl overflow-hidden border border-slate-200/80 shadow-md group cursor-pointer transition-all duration-500 hover:shadow-2xl"
           >
             {/* Background Image with Zoom on Hover */}
-            <img
+            <Image
               src="/images/about-us/bento-zero-commission.webp"
               alt="0% Commission Promise - Digital Labour Chowk"
-              className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-108"
+              fill
+              sizes="(max-width: 1024px) 230px, 300px"
+              className="object-cover transition-transform duration-700 ease-out group-hover:scale-108"
             />
 
             {/* Resting Ambient Gradient */}
@@ -363,10 +374,12 @@ export default function AboutUsPage() {
             className="bento-card col-span-1 relative min-h-[360px] lg:min-h-[420px] rounded-2xl sm:rounded-3xl overflow-hidden border border-slate-200/80 shadow-md group cursor-pointer transition-all duration-500 hover:shadow-2xl"
           >
             {/* Background Image with Zoom on Hover */}
-            <img
+            <Image
               src="/images/about-us/bento-rapid-sla.webp"
               alt="2-Hour Rapid SLA - Contractor Mobilization"
-              className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-108"
+              fill
+              sizes="(max-width: 1024px) 230px, 300px"
+              className="object-cover transition-transform duration-700 ease-out group-hover:scale-108"
             />
 
             {/* Resting Ambient Gradient */}
@@ -404,10 +417,12 @@ export default function AboutUsPage() {
             className="bento-card col-span-2 relative min-h-[320px] lg:min-h-[360px] rounded-2xl sm:rounded-3xl overflow-hidden border border-slate-200/80 shadow-md group cursor-pointer transition-all duration-500 hover:shadow-2xl"
           >
             {/* Background Image with Zoom on Hover */}
-            <img
+            <Image
               src="/images/about-us/bento-super-founders.webp"
               alt="Amazon MX Player Bharat Ke Super Founders"
-              className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-108"
+              fill
+              sizes="(max-width: 1024px) 460px, 600px"
+              className="object-cover transition-transform duration-700 ease-out group-hover:scale-108"
             />
 
             {/* Resting Ambient Gradient */}
@@ -456,10 +471,12 @@ export default function AboutUsPage() {
             className="bento-card col-span-2 relative min-h-[320px] lg:min-h-[360px] rounded-2xl sm:rounded-3xl overflow-hidden border border-slate-200/80 shadow-md group cursor-pointer transition-all duration-500 hover:shadow-2xl"
           >
             {/* Background Image with Zoom on Hover */}
-            <img
+            <Image
               src="/images/about-us/bento-innovation-awards.webp"
               alt="Hitachi Innovation Award & Startup India Recognized"
-              className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-108"
+              fill
+              sizes="(max-width: 1024px) 460px, 600px"
+              className="object-cover transition-transform duration-700 ease-out group-hover:scale-108"
             />
 
             {/* Resting Ambient Gradient */}
@@ -519,7 +536,7 @@ export default function AboutUsPage() {
       {/* ========================================================================= */}
       {/* 4. FREQUENTLY ASKED QUESTIONS (Compact Accordion & Video Assistant)       */}
       {/* ========================================================================= */}
-      <section className="w-full bg-[#08090C] py-10 sm:py-14 border-t border-white/[0.08] relative overflow-hidden font-sans">
+      <section className="cv-auto w-full bg-[#08090C] py-10 sm:py-14 border-t border-white/[0.08] relative overflow-hidden font-sans">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           
           {/* Top Header: Badge + Split Title & Subtitle */}

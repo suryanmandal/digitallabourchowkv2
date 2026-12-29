@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import fs from "fs";
 import path from "path";
 import { requireAdminPermission } from "@/lib/admin-store";
+import { withRouteLatency } from "@/lib/latency-tracker";
 
 import { EventBannerConfig } from "@/lib/content-types";
 export type { EventBannerConfig };
@@ -48,9 +49,22 @@ function saveEventConfig(config: EventBannerConfig): boolean {
 }
 
 // GET /api/event-banner
-export async function GET() {
-  const config = getEventConfig();
-  return NextResponse.json({ success: true, banner: config });
+export async function GET(request: Request) {
+  return withRouteLatency("GET /api/event-banner", async () => {
+    const { searchParams } = new URL(request.url);
+    const isFresh = searchParams.get("fresh") === "1";
+    const config = getEventConfig();
+    return NextResponse.json(
+      { success: true, banner: config },
+      {
+        headers: {
+          "Cache-Control": isFresh
+            ? "private, no-store"
+            : "public, s-maxage=300, stale-while-revalidate=3600",
+        },
+      }
+    );
+  });
 }
 
 // PUT /api/event-banner ("event_banner" permission required)

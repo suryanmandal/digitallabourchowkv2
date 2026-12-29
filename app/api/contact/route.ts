@@ -3,6 +3,7 @@ import fs from "fs";
 import path from "path";
 import { supabaseAdmin } from "@/lib/supabase";
 import { requireAdminPermission } from "@/lib/admin-store";
+import { withRouteLatency } from "@/lib/latency-tracker";
 
 export const dynamic = "force-dynamic";
 
@@ -67,6 +68,7 @@ function saveInquiries(inquiries: ContactInquiry[]): boolean {
 }
 
 export async function POST(request: Request) {
+  return withRouteLatency("POST /api/contact", async () => {
   try {
     // 1. IP extraction & Rate Limiting Check
     const ip =
@@ -276,26 +278,62 @@ export async function POST(request: Request) {
       { status: 500 }
     );
   }
+  });
 }
 
 // GET /api/contact - Protected Admin retrieval of inquiries ("inquiries" permission required)
-export async function GET() {
+export async function GET(request: Request) {
+  return withRouteLatency("GET /api/contact", async () => {
   const auth = await requireAdminPermission("inquiries");
   if ("errorResponse" in auth) return auth.errorResponse;
 
+  const { searchParams } = new URL(request.url);
+  const rawPage = parseInt(searchParams.get("page") || "1", 10);
+  const rawLimit = parseInt(searchParams.get("limit") || "25", 10);
+  const page = Number.isFinite(rawPage) && rawPage > 0 ? rawPage : 1;
+  const limit = Number.isFinite(rawLimit) && rawLimit > 0 ? Math.min(rawLimit, 500) : 25;
+  const typeFilter = (searchParams.get("type") || "").trim();
+  const search = (searchParams.get("search") || "").trim();
+  const offset = (page - 1) * limit;
+  const noStoreHeaders = { "Cache-Control": "private, no-store" };
+
   try {
-    const { data, error, count } = await supabaseAdmin
+    let query = supabaseAdmin
       .from("inquiries")
       .select("*", { count: "exact" })
       .order("created_at", { ascending: false });
 
+    if (typeFilter && typeFilter !== "All") {
+      query = query.eq("type", typeFilter);
+    }
+
+    if (search) {
+      const safeTerm = search.replace(/[%_,()]/g, " ").trim();
+      if (safeTerm) {
+        query = query.or(
+          `name.ilike.%${safeTerm}%,phone.ilike.%${safeTerm}%,city.ilike.%${safeTerm}%,trade.ilike.%${safeTerm}%,message.ilike.%${safeTerm}%,source.ilike.%${safeTerm}%`
+        );
+      }
+    }
+
+    const { data, error, count } = await query.range(offset, offset + limit - 1);
+
     if (!error && data) {
-      return NextResponse.json({
-        success: true,
-        source: "supabase",
-        total: count || data.length,
-        inquiries: data,
-      });
+      const total = count ?? data.length;
+      const totalPages = Math.max(1, Math.ceil(total / limit));
+      return NextResponse.json(
+        {
+          success: true,
+          source: "supabase",
+          total,
+          page,
+          limit,
+          totalPages,
+          hasMore: offset + data.length < total,
+          inquiries: data,
+        },
+        { headers: noStoreHeaders }
+      );
     }
   } catch (err) {
     console.error("Supabase fetch failed, falling back to local storage:", err);
@@ -303,12 +341,38 @@ export async function GET() {
 
   // Strip any legacy ipAddress/userAgent fields from local snapshot responses
   const rawInquiries = loadInquiries() as Array<ContactInquiry & { ipAddress?: string; userAgent?: string }>;
-  const safeInquiries = rawInquiries.map(({ ipAddress: _ip, userAgent: _ua, ...rest }) => rest);
+  const filtered = rawInquiries
+    .map(({ ipAddress: _ip, userAgent: _ua, ...rest }) => rest)
+    .filter((item) => {
+      if (typeFilter && typeFilter !== "All" && item.type !== typeFilter) return false;
+      if (!search) return true;
+      const q = search.toLowerCase();
+      return (
+        item.name?.toLowerCase().includes(q) ||
+        item.phone?.toLowerCase().includes(q) ||
+        item.city?.toLowerCase().includes(q) ||
+        item.trade?.toLowerCase().includes(q) ||
+        item.message?.toLowerCase().includes(q) ||
+        item.source?.toLowerCase().includes(q)
+      );
+    });
 
-  return NextResponse.json({
-    success: true,
-    source: "local_fallback",
-    total: safeInquiries.length,
-    inquiries: safeInquiries,
+  const total = filtered.length;
+  const totalPages = Math.max(1, Math.ceil(total / limit));
+  const paged = filtered.slice(offset, offset + limit);
+
+  return NextResponse.json(
+    {
+      success: true,
+      source: "local_fallback",
+      total,
+      page,
+      limit,
+      totalPages,
+      hasMore: offset + paged.length < total,
+      inquiries: paged,
+    },
+    { headers: noStoreHeaders }
+  );
   });
 }

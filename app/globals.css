@@ -162,3 +162,9 @@ iframe.goog-te-banner-frame,
   translate: no;
 }
 
+/* Skip off-screen layout/paint for non-sticky below-the-fold sections */
+.cv-auto {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 700px;
+}
+

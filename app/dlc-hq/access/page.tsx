@@ -19,6 +19,7 @@ import {
   PermissionKey,
   SafeAdminUser,
 } from "@/lib/admin-permissions";
+import { AdminTableSkeleton } from "@/components/ui/Skeleton";
 
 export default function AdminAccessControlPage() {
   const [users, setUsers] = useState<SafeAdminUser[]>([]);
@@ -386,8 +387,8 @@ export default function AdminAccessControlPage() {
       {/* Users List */}
       <div className="space-y-4">
         {loading ? (
-          <div className="p-10 rounded-2xl bg-[#0F172A] border border-slate-800 text-center text-xs font-mono text-slate-400">
-            Loading user access registry...
+          <div className="rounded-2xl bg-[#0F172A] border border-slate-800 overflow-hidden">
+            <AdminTableSkeleton rows={4} />
           </div>
         ) : (
           users.map((u) => (

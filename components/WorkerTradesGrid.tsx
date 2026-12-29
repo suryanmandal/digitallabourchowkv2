@@ -169,8 +169,7 @@ export default function WorkerTradesGrid() {
                             : "object-bottom"
                         }`}
                         unoptimized
-                        loading={idx < 3 ? "eager" : "lazy"}
-                        priority={idx < 3}
+                        loading="lazy"
                       />
                     </div>
                   </div>

@@ -4,6 +4,7 @@ import path from "path";
 import { supabaseAdmin } from "@/lib/supabase";
 import { getAuthenticatedAdminUser, requireAdminPermission } from "@/lib/admin-store";
 import { hasPermission } from "@/lib/admin-permissions";
+import { withRouteLatency } from "@/lib/latency-tracker";
 
 export const dynamic = "force-dynamic";
 
@@ -28,7 +29,7 @@ function mapDbRowToBlogPost(row: any): BlogPost {
     readTime: row.read_time,
     coverImage: row.cover_image,
     excerpt: row.excerpt,
-    content: row.content,
+    content: row.content ?? "",
     status: row.status,
     views: row.views || 0,
     tags: Array.isArray(row.tags) ? row.tags : [],
@@ -75,8 +76,17 @@ function slugify(text: string): string {
     .replace(/-+$/, "");
 }
 
+const PUBLIC_CACHE_HEADERS = {
+  "Cache-Control": "public, s-maxage=300, stale-while-revalidate=3600",
+};
+
+const PRIVATE_NO_STORE_HEADERS = {
+  "Cache-Control": "private, no-store",
+};
+
 // GET: Retrieve all blogs or single blog or smart recommendations
 export async function GET(req: NextRequest) {
+  return withRouteLatency("GET /api/blogs", async () => {
   try {
     const { searchParams } = new URL(req.url);
     const status = searchParams.get("status");
@@ -86,13 +96,20 @@ export async function GET(req: NextRequest) {
     const id = searchParams.get("id");
     const search = searchParams.get("search");
     const recommendFor = searchParams.get("recommendFor");
+    const fields = searchParams.get("fields");
+    const isSummary = fields === "summary" && !id && !slug;
+    const rawPage = searchParams.get("page");
+    const page = rawPage ? Math.max(1, parseInt(rawPage, 10) || 1) : undefined;
     const limit = searchParams.get("limit") ? parseInt(searchParams.get("limit")!, 10) : undefined;
 
     let blogs: BlogPost[] = [];
     try {
+      const selectCols = isSummary
+        ? "id,post_type,title,slug,category,author,read_time,cover_image,excerpt,status,views,tags,created_at,updated_at"
+        : "*";
       const { data: dbRows, error: dbError } = await supabaseAdmin
         .from("blogs")
-        .select("*")
+        .select(selectCols)
         .order("created_at", { ascending: false });
 
       if (!dbError && dbRows && dbRows.length > 0) {
@@ -104,38 +121,58 @@ export async function GET(req: NextRequest) {
 
     if (blogs.length === 0) {
       blogs = getStoredBlogs();
+      if (isSummary) {
+        blogs = blogs.map((b) => ({ ...b, content: "" }));
+      }
     }
 
     // Single post by ID
     if (id) {
       const single = blogs.find((b) => b.id === id);
       if (!single) {
-        return NextResponse.json({ error: "Blog post not found" }, { status: 404 });
+        return NextResponse.json({ error: "Blog post not found" }, { status: 404, headers: PRIVATE_NO_STORE_HEADERS });
       }
-      return NextResponse.json({ blog: single });
+      if (single.status !== "published") {
+        const authUser = await getAuthenticatedAdminUser();
+        if (!hasPermission(authUser, "blogs")) {
+          return NextResponse.json({ error: "Blog post not found" }, { status: 404, headers: PRIVATE_NO_STORE_HEADERS });
+        }
+        return NextResponse.json({ blog: single }, { headers: PRIVATE_NO_STORE_HEADERS });
+      }
+      return NextResponse.json({ blog: single }, { headers: PUBLIC_CACHE_HEADERS });
     }
 
     // Single post by Slug
     if (slug) {
       const single = blogs.find((b) => b.slug === slug);
       if (!single) {
-        return NextResponse.json({ error: "Blog post not found" }, { status: 404 });
+        return NextResponse.json({ error: "Blog post not found" }, { status: 404, headers: PRIVATE_NO_STORE_HEADERS });
       }
-      return NextResponse.json({ blog: single });
+      if (single.status !== "published") {
+        const authUser = await getAuthenticatedAdminUser();
+        if (!hasPermission(authUser, "blogs")) {
+          return NextResponse.json({ error: "Blog post not found" }, { status: 404, headers: PRIVATE_NO_STORE_HEADERS });
+        }
+        return NextResponse.json({ blog: single }, { headers: PRIVATE_NO_STORE_HEADERS });
+      }
+      return NextResponse.json({ blog: single }, { headers: PUBLIC_CACHE_HEADERS });
     }
 
-    // Smart Recommendations for a specific slug
+    // Smart Recommendations for a specific slug (published posts only)
     if (recommendFor) {
       const current = blogs.find((b) => b.slug === recommendFor);
       const targetLimit = limit || 4;
+      const publishedBlogs = blogs.filter((b) => b.status === "published");
 
       if (!current) {
-        // Return first N blogs
-        return NextResponse.json({ recommendations: blogs.slice(0, targetLimit) });
+        return NextResponse.json(
+          { recommendations: publishedBlogs.slice(0, targetLimit) },
+          { headers: PUBLIC_CACHE_HEADERS }
+        );
       }
 
       // Filter out the current post
-      const candidates = blogs.filter((b) => b.id !== current.id && b.status === "published");
+      const candidates = publishedBlogs.filter((b) => b.id !== current.id);
       const currentTags = current.tags || [];
 
       // Score candidates by tag match + category match
@@ -161,7 +198,7 @@ export async function GET(req: NextRequest) {
       }
 
       const combined = [...matched, ...remaining].slice(0, targetLimit);
-      return NextResponse.json({ recommendations: combined });
+      return NextResponse.json({ recommendations: combined }, { headers: PUBLIC_CACHE_HEADERS });
     }
 
     // Filter list (non-published drafts require authenticated "blogs" permission)
@@ -197,15 +234,38 @@ export async function GET(req: NextRequest) {
       );
     }
 
+    const total = filtered.length;
+    const responseHeaders =
+      status === "published" ? PUBLIC_CACHE_HEADERS : PRIVATE_NO_STORE_HEADERS;
+
+    if (page !== undefined) {
+      const pageLimit = Math.min(100, Math.max(1, limit || 12));
+      const totalPages = Math.max(1, Math.ceil(total / pageLimit));
+      const offset = (page - 1) * pageLimit;
+      const paged = filtered.slice(offset, offset + pageLimit);
+      return NextResponse.json(
+        {
+          blogs: paged,
+          total,
+          page,
+          limit: pageLimit,
+          totalPages,
+          hasMore: offset + paged.length < total,
+        },
+        { headers: responseHeaders }
+      );
+    }
+
     if (limit && limit > 0) {
       filtered = filtered.slice(0, limit);
     }
 
-    return NextResponse.json({ blogs: filtered, total: filtered.length });
+    return NextResponse.json({ blogs: filtered, total }, { headers: responseHeaders });
   } catch (error) {
     console.error("GET /api/blogs error:", error);
     return NextResponse.json({ error: "Failed to retrieve blogs" }, { status: 500 });
   }
+  });
 }
 
 // POST: Create a new blog post / story ("blogs" permission required)
